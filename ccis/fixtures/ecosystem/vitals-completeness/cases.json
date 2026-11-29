@@ -1,0 +1,15 @@
+{
+  "note": "Synthetic cases only. No value here is a clinical value, band or threshold. Counts are worked by hand from the rules in each line.",
+  "viaContext": [
+    { "case": "none-recorded", "records": [], "expectedCount": 0, "tests": "No vital-sign record at all: 0 of 6, never an error and never a normal value." },
+    { "case": "all-entered-in-error", "records": [{ "key": "hr", "status": "entered-in-error" }, { "key": "spo2", "status": "entered-in-error" }], "expectedCount": 0, "tests": "Entered-in-error records are excluded before binding, so they are not documented." },
+    { "case": "explicit-unknown-and-not-collected", "records": [{ "key": "hr", "state": "unknown" }, { "key": "rr", "state": "not-collected" }], "expectedCount": 0, "tests": "A stated unknown or not-collected is not a recorded value." },
+    { "case": "two-readings-count-once", "records": [{ "key": "hr", "value": 70 }, { "key": "hr", "value": 72 }], "expectedCount": 1, "tests": "Two heart-rate records are one documented concept, not zero and not two." }
+  ],
+  "viaSupplied": [
+    { "case": "all-six", "states": { "hr": "present", "bpSys": "present", "bpDia": "present", "rr": "present", "temp": "present", "spo2": "present" }, "expectedCount": 6, "tests": "Six present: 6." },
+    { "case": "three-present", "states": { "hr": "present", "bpSys": "present", "bpDia": "present", "rr": "absent", "temp": "absent", "spo2": "absent" }, "expectedCount": 3, "tests": "Three present, three absent: 3." },
+    { "case": "mixed-states", "states": { "hr": "present", "bpSys": "conflicting", "bpDia": "unknown", "rr": "absent", "temp": "not-collected", "spo2": "present" }, "expectedCount": 3, "tests": "present 1 + conflicting (several readings) 1 + present 1 = 3; unknown, absent and not-collected add nothing." }
+  ],
+  "knownGap": "A single present integer or quantity record is refused by the binder (B-005). Row E5a."
+}

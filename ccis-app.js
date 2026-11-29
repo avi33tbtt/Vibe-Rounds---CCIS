@@ -10,11 +10,12 @@ import { makeFetchText } from './ccis-app-fetch.js';
 import { mountImportView } from './ccis-app-import-view.js';
 import { mountSelectorView } from './ccis-app-selector-view.js';
 import { mountCatalogueView } from './ccis-app-catalogue-view.js';
+import { mountPathwayFilterView } from './ccis-app-pathway-filter-view.js';
 import { mountRunView } from './ccis-app-run-view.js';
 import { mountResultsView } from './ccis-app-results-view.js';
 import { mountExportView } from './ccis-app-export-view.js';
 import { runForPage } from './ccis-app-run.js';
-import { compatibilityFor, catalogueModel } from './ccis-app-catalogue.js';
+import { compatibilityFor, catalogueModel, analyticsForPathway } from './ccis-app-catalogue.js';
 import { mountDraftView } from './ccis-app-draft-view.js';
 import { draftForPage } from './ccis-app-draft.js';
 import { makeAiClient } from './ccis-app-ai.js';
@@ -32,6 +33,7 @@ const app = { marketLoaded: false, entries: 0, runs: 0, refused: false };
 const imp = { imported: false, refused: false, accepted: 0, rejected: 0, unmapped: 0, ambiguous: 0 };
 const sel = { contextChosen: false, pathwayChosen: false, mismatch: false, ready: false };
 const cat = { shown: false, rows: 0, needsData: 0, incompatible: 0, other: 0 };
+const pf = { shown: false, rows: 0, visible: 0, filter: 'all' };
 const results = { shown: false, state: 'none', groups: 0, items: 0, trace: 0, missing: 0 };
 const remote = { available: false, loaded: false, refused: false, source: 'none' };
 const exported = { shown: false, verified: false, saved: false };
@@ -45,6 +47,7 @@ let runView = null; // declared before any mount: the other views call back at m
 let lastRecord = null; // in this closure only, for row 3.9a; never on window
 let lastSkipped = [];
 let catalogueView = null; // declared before any mount: the selector calls back at mount
+let pathwayFilterView = null;
 let selectorView = null;
 let importView = null;
 // A changed market, import or choice never leaves a stale record.
@@ -61,7 +64,15 @@ const refreshRun = () => {
   runView.setChoices(rows);
   runView.setReady(rows.length > 0 && importView?.getResult() != null);
 };
+// E4 (ED-134): the pathway filter reads the market only, never the imported context.
+const refreshPathwayFilter = () => {
+  if (!pathwayFilterView) return;
+  const result = analyticsForPathway({ market, pathwayKey: selectorView?.selectedPathwayKey() ?? null });
+  if (result.ok === true) pathwayFilterView.show(result);
+  else pathwayFilterView.showSentence(result.sentence);
+};
 const refreshCatalogue = () => {
+  refreshPathwayFilter();
   if (!catalogueView) return;
   const result = compatibilityFor({ market, pathwayKey: selectorView?.selectedPathwayKey() ?? null, context: importView?.getContext() ?? null });
   if (result.ok === true) catalogueView.showResult(result.result);
@@ -121,6 +132,15 @@ if (compatRoot) {
     document,
     root: compatRoot,
     onState: (s) => { for (const k of Object.keys(cat)) cat[k] = s[k]; },
+  });
+}
+
+const pathFilterRoot = document.getElementById('pathfilter');
+if (pathFilterRoot) {
+  pathwayFilterView = mountPathwayFilterView({
+    document,
+    root: pathFilterRoot,
+    onState: (s) => { for (const k of Object.keys(pf)) pf[k] = s[k]; },
   });
 }
 

@@ -229,7 +229,7 @@ test('(c) every refusal id is reached once, with a fixed sentence that quotes no
   note(runAnalytic({ prepared: p, context: normalCtx(), supplied: {}, evaluationTime: '2026-11-20T12:00:00' }));
   const kind = normalCtx(); kind.observations.find((o) => o.concept.id === concept('biteTime')).kind = 'code';
   note(runAnalytic({ prepared: p, context: kind, supplied: {}, evaluationTime: T }));
-  const quantity = tiny(INTERVAL.outputs, INTERVAL.computation, INTERVAL.inputs.map((i) => (i.key === 'biteTime' ? { ...i, type: 'quantity' } : i)));
+  const quantity = tiny(INTERVAL.outputs, INTERVAL.computation, INTERVAL.inputs.map((i) => (i.key === 'biteTime' ? { ...i, type: 'string' } : i)));
   note(runAnalytic({ prepared: prep(quantity), context: normalCtx(), supplied: {}, evaluationTime: T }));
   note(runAnalytic({ prepared: p, context: normalCtx(), supplied: { nope: { value: 1 } }, evaluationTime: T }));
   note(runAnalytic({ prepared: p, context: normalCtx(), supplied: { populationScope: { value: 'x' } }, evaluationTime: T }));

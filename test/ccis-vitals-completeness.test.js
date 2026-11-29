@@ -65,9 +65,11 @@ test('E5: supplied input states give the hand-calculated count', () => {
   }
 });
 
-test('E5: known gap pinned: one present integer record is refused by the binder (B-005), never counted as zero', () => {
-  const r = runAnalytic({ prepared: prep.prepared, context: context([{ key: 'hr', value: 70 }]), supplied: {}, evaluationTime: '2026-03-02T12:00:00Z' });
-  assert.deepEqual([r.ok, r.refusal.id], [false, 'B-005']);
+test('E5a: one present integer record with its unit is counted (the E5 gap is closed)', () => {
+  const ctx = context([{ key: 'hr', value: 70 }]);
+  ctx.observations[0].unit = '/min';
+  const r = runAnalytic({ prepared: prep.prepared, context: ctx, supplied: {}, evaluationTime: '2026-03-02T12:00:00Z' });
+  assert.deepEqual([r.ok, r.results[0].value], [true, { amount: 1, unit: '1' }]);
 });
 
 test('E5: text is plain and says the count is not about quality of care or a recommendation', () => {

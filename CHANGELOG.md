@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-010 (2026-11-29): binder reads numeric records (0.2.0)
+
+- **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder only.
+- **Change:** `ccis-bind.js` binds one present `integer` or `quantity` record as a number with its unit. A kind mismatch, a non-integer or non-finite value, or a unit not declared by the input is refused `B-004`; no conversion. An integer record without a unit takes the input's single declared unit, and with several declared units is refused. Types `string`, `boolean` and `date` stay `B-005`. Additive: inputs of type `datetime` and `code` read as before.
+- **Reason:** found in row E5: a vital-sign record could not run from an envelope.
+- **Raised by:** row E5a (`plan-chunks/chunk-E5a-ccis-bind-numbers.md` in the Studio repo).
+- **Approved:** by the project owner on 2026-11-29, by approving `plan-chunks/chunk-E5a-ccis-bind-numbers.md` ("do next").
+
 ## A-009 (2026-11-28): operators and standard 0.2.0 (0.2.0)
 
 - **Requirements affected:** CCIS-REQ-107 and CCIS-REQ-108; CCIS-REQ-019 (the amendment rule applied).

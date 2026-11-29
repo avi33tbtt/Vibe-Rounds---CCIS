@@ -116,6 +116,14 @@ function readContext(analytic, context) {
       } else if (inp.type === 'code') {
         if (o.kind !== 'code' || !isObj(o.value) || typeof o.value.code !== 'string') fail('B-004');
         bound = { state: 'present', value: { t: 'text', v: o.value.code } };
+      } else if (inp.type === 'integer' || inp.type === 'quantity') {
+        if (o.kind !== inp.type) fail('B-004');
+        if (inp.type === 'integer' ? !Number.isInteger(o.value) : typeof o.value !== 'number' || !Number.isFinite(o.value)) fail('B-004');
+        const declared = Array.isArray(inp.units) ? inp.units : [];
+        let unit = o.unit;
+        if (unit === undefined && inp.type === 'integer' && declared.length === 1) [unit] = declared; // the one declared unit; never invented (ED-138)
+        if (typeof unit !== 'string' || !declared.includes(unit)) fail('B-004');
+        bound = { state: 'present', value: { t: 'number', v: o.value, unit } };
       } else fail('B-005');
     }
     inputs[inp.key] = bound;

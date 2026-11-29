@@ -4,7 +4,8 @@
 // bundle-safe modules. Unknown never becomes compatible: an outcome or reason this page does not know is
 // shown as unrecognised and grouped apart (D-161). Findings name ids, keys and versions, never patient values.
 
-import { resolveCompatibility, COMPAT_REASONS, OUTCOMES, PREVIEW_BANNER } from './ccis-compat.js';
+import { resolveCompatibility, resolveStaticCompat, COMPAT_REASONS, OUTCOMES, PREVIEW_BANNER } from './ccis-compat.js';
+import { compareSemver } from './ccis-validator.js';
 import { heldFromMarket } from './ccis-app-import-report.js';
 
 // A copy of CLI_RUNTIME (ccis-cli-flow.js is not bundle-safe, D-141); a test keeps the two equal.
@@ -84,4 +85,55 @@ export function catalogueModel(result) {
   const policy = isObj(result) && isObj(result.pathway) && isObj(result.pathway.policy) ? result.pathway.policy : {};
   const banners = [...new Set([PREVIEW_BANNER, ...(Array.isArray(policy.banners) ? policy.banners.map((b) => text(b?.text)).filter(Boolean) : [])])];
   return { rows, groups, counts, banners };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ecosystem row E2 (ED-131, ED-132): which analytics packages line up with a pathway, before any data exists.
+// Input concepts come from each analytics file (as the binder reads them); the pathway's concepts come from the
+// index entries of its member elements. A result says what lines up, never that anything may run.
+// ---------------------------------------------------------------------------------------------
+const BLOCKED = ['rejected', 'withdrawn']; // a test keeps this equal to ccis-app-import-report.js
+const kebab = (k) => k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
+const GROUPS = ['contextual-element', 'element-group'];
+const sameRef = (e, r) => e.id === r.id && (typeof r.version === 'string' ? e.version === r.version : true);
+
+export function analyticsForPathway({ market, pathwayKey } = {}) {
+  const entries = isObj(market) && isObj(market.index) && Array.isArray(market.index.entries) ? market.index.entries.filter(isObj) : null;
+  if (entries === null) return { ok: false, sentence: S_NO_MARKET };
+  if (typeof pathwayKey !== 'string' || pathwayKey === '') return { ok: false, sentence: S_NO_KEY };
+  const hit = entries.find((e) => e.type === 'pathway' && `${e.id}@${e.version}` === pathwayKey);
+  if (!hit || typeof market.files?.[hit.path] !== 'string') return { ok: false, sentence: S_NOT_FOUND };
+  const pathway = JSON.parse(market.files[hit.path]);
+
+  const concepts = new Set();
+  const addFrom = (e) => { for (const c of [...strings(e.provides), ...strings(e.requires)]) concepts.add(c); };
+  for (const r of Array.isArray(hit.references) ? hit.references : []) {
+    if (!isObj(r) || !GROUPS.includes(r.type)) continue;
+    for (const e of entries.filter((x) => x.type === r.type && sameRef(x, r))) {
+      addFrom(e);
+      if (e.type === 'element-group') for (const g of Array.isArray(e.references) ? e.references : []) if (isObj(g)) for (const m of entries.filter((x) => GROUPS.includes(x.type) && sameRef(x, g))) addFrom(m);
+    }
+  }
+
+  const best = new Map();
+  for (const e of entries) {
+    if (e.type !== 'analytics-package' || BLOCKED.includes(e.status)) continue;
+    const c = best.get(e.id);
+    if (!c || (compareSemver(e.version, c.version) ?? 0) > 0) best.set(e.id, e);
+  }
+  const listed = new Map((Array.isArray(pathway.analytics) ? pathway.analytics : []).filter((a) => isObj(a) && isObj(a.ref)).map((a) => [a.ref.id, a.requirement]));
+  const held = heldFromMarket(market);
+
+  const rows = [...best.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map((e) => {
+    const doc = JSON.parse(market.files[e.path]);
+    const inputs = [...new Set((Array.isArray(doc.inputs) ? doc.inputs : []).filter((i) => isObj(i) && typeof i.element === 'string' && typeof i.field === 'string').map((i) => `${i.element}.${kebab(i.field)}`))].sort();
+    const missing = inputs.filter((c) => !concepts.has(c));
+    const filter = inputs.length === 0 || missing.length === inputs.length ? 'no-overlap' : missing.length === 0 ? 'fits' : 'partial';
+    const asked = listed.has(e.id) ? pathway : { ...pathway, analytics: [...(Array.isArray(pathway.analytics) ? pathway.analytics : []), { ref: { id: e.id, type: 'analytics-package', version: e.version }, requirement: 'optional' }] };
+    const res = resolveStaticCompat({ pathway: asked, held, runtime: APP_RUNTIME, request: { mode: 'preview' } });
+    const mine = res.packages.find((p) => p.ref?.id === e.id);
+    const reasons = (mine ? mine.checks : []).flatMap((c) => c.findings.map((f) => ({ reason: text(f.reason), meaning: MEANING.has(f.reason) ? MEANING.get(f.reason) : S_UNKNOWN_REASON })));
+    return { id: e.id, version: e.version, listed: listed.get(e.id) ?? null, inputs, missing, filter, staticOutcome: mine && Object.hasOwn(OUTCOMES, mine.outcome) ? mine.outcome : OTHER, reasons };
+  });
+  return { ok: true, pathway: { id: hit.id, version: hit.version }, concepts: [...concepts].sort(), rows };
 }

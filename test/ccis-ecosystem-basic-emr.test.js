@@ -10,11 +10,11 @@ import { text } from '../scripts/build-ecosystem-terms.js';
 const read = (n) => readFileSync(new URL(`../ccis/examples/ecosystem/${n}`, import.meta.url), 'utf8');
 const file = () => read('basic-emr.pathway.json');
 const path = () => JSON.parse(file());
-const known = () => ELEMENT_IDS.map((id) => JSON.parse(read(`${id}.element.json`)));
+const known = () => [...ELEMENT_IDS.map((id) => JSON.parse(read(`${id}.element.json`))), JSON.parse(read('core.vitals-documentation-completeness.analytics.json'))];
 const rules = (r) => r.diagnostics.map((x) => x.ruleId);
 const items = (p) => p.entryForm.sections.flatMap((s) => s.items);
 
-test('1 with the six elements known: no error and no entryForm, context or reference row', () => {
+test('1 with the six elements and the analytics known: no error and no entryForm, context or reference row', () => {
   const r = validateArtefact(path(), { known: known() });
   assert.deepEqual(r.diagnostics.filter((x) => x.severity === 'error'), []);
   assert.deepEqual(rules(r).filter((x) => /^CCIS-V5-0(3\d|4\d)$|^CCIS-V3-00[45]$/.test(x)), []);
@@ -29,7 +29,7 @@ test('3 manifest, element references and ranges, and the one stage match the chu
   const p = path();
   assert.deepEqual([p.manifest.id, p.manifest.type, p.manifest.version, p.manifest.standard.version, p.manifest.status], ['basic-emr', 'pathway', '0.1.0', '0.2.0', 'draft']);
   assert.deepEqual(p.elements, ELEMENT_IDS.map((id) => ({ id, type: 'contextual-element', range: '0.1.0' })));
-  assert.deepEqual(p.manifest.references, ELEMENT_IDS.map((id) => ({ id, type: 'contextual-element', version: '0.1.0' })));
+  assert.deepEqual(p.manifest.references, [...ELEMENT_IDS.map((id) => ({ id, type: 'contextual-element', version: '0.1.0' })), { id: 'core.vitals-documentation-completeness', type: 'analytics-package', version: '0.1.0' }]);
   assert.equal(p.stages.length, 1);
   assert.deepEqual([p.stages[0].id, p.stages[0].kind], ['documentation', 'report']); // ED-70
 });
@@ -58,9 +58,9 @@ test('6 in memory: a removed element gives V5-036, an unknown section V5-041, a 
   assert.ok(run((p) => { p.entryForm.sections[1].id = 'history'; }).includes('CCIS-V5-042'));
 });
 
-test('7 no contexts, analytics, rules, nodes, transitions or timing; the scope says it does not authorise treatment', () => {
+test('7 no contexts, rules, nodes, transitions or timing; the scope says it does not authorise treatment', () => {
   const p = path();
-  for (const k of ['contexts', 'analytics', 'rules', 'nodes', 'transitions', 'timing']) assert.ok(!(k in p), k);
+  for (const k of ['contexts', 'rules', 'nodes', 'transitions', 'timing']) assert.ok(!(k in p), k);
   assert.match(p.intendedUse, /does not authorise/);
   assert.deepEqual(Object.keys(SPEC).includes('rules'), false);
 });

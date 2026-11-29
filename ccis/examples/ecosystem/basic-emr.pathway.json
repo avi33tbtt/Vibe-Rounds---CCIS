@@ -1,4 +1,14 @@
 {
+  "analytics": [
+    {
+      "ref": {
+        "id": "core.vitals-documentation-completeness",
+        "range": "^0.1.0",
+        "type": "analytics-package"
+      },
+      "requirement": "optional"
+    }
+  ],
   "elements": [
     {
       "id": "core.presentation",
@@ -143,6 +153,11 @@
       {
         "id": "core.event-times",
         "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "core.vitals-documentation-completeness",
+        "type": "analytics-package",
         "version": "0.1.0"
       }
     ],

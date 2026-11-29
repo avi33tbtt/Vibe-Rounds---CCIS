@@ -197,6 +197,19 @@ Standard 0.2.0 adds: local concept keys with one owner per concept, `entryForm` 
 node --test test/ccis-contract-fixtures.test.js test/ccis-contract-fixtures-2.test.js test/ccis-standard-0-2-0.test.js
 ```
 
+## Ecosystem content (ecosystem rows C to E)
+
+Prototype. Synthetic data only. Not for clinical use.
+
+`ccis/examples/ecosystem/` holds the demo content for the Vibe Rounds ecosystem: eleven elements, six analytics, and the pathways `basic-emr`, `dm`, `ckd` and `dm-ckd` (composed from `dm` and `ckd`). `market-ecosystem/` is the published form of the same files. Rebuild or check it, and prove the whole path from an envelope to a run record:
+
+```
+node scripts/market-build.js --set ecosystem --check
+node scripts/accept.js --set ecosystem
+```
+
+The second command runs a hand-written DM+CKD envelope through the real command line and compares every analytic with a hand-calculated value. Monitoring intervals ship disabled, so a run without parameters says `parameter-not-enabled`. For a browser build that loads from a Marketplace address, see "Ecosystem market and the distribution build" above. What the content is and is not: `docs/LIMITATIONS-ECOSYSTEM.md`.
+
 ## Limitations
 
 Prototype. Synthetic data only. Not for clinical use.

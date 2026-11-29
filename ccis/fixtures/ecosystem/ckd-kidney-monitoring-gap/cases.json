@@ -1,0 +1,602 @@
+{
+  "note": "Synthetic cases only. No interval here is a clinical value or a suggestion; the numbers are test inputs. Evaluation time 2026-03-02T12:00:00Z. Expected values are worked by hand: minutes are the evaluation time minus the effective time of the latest record (2026-03-01T12:00Z is 1440 min; 2026-02-01T12:00Z is 29 days, 41760 min; 2025-12-02T12:00Z is 31 + 31 + 28 = 90 days, 129600 min). A number is minutes; a word is an output state or label.",
+  "evaluationTime": "2026-03-02T12:00:00Z",
+  "cases": [
+    {
+      "case": "defaults-no-interval",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "sinceEgfr": 1440,
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "parameter-not-enabled",
+        "creatGap": "parameter-not-enabled",
+        "uacrGap": "parameter-not-enabled"
+      },
+      "tests": "All three intervals ship disabled: elapsed minutes are given and every gap says parameter-not-enabled."
+    },
+    {
+      "case": "interval-equal-is-within",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129600,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": 1440,
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "within-interval",
+        "creatGap": "within-interval",
+        "uacrGap": "within-interval"
+      },
+      "tests": "Equal to the interval is within."
+    },
+    {
+      "case": "interval-one-minute-short",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 1439,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41761,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129599,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": 1440,
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "beyond-interval",
+        "creatGap": "within-interval",
+        "uacrGap": "beyond-interval"
+      },
+      "tests": "1440 > 1439 beyond; 41760 not > 41761 within; 129600 > 129599 beyond."
+    },
+    {
+      "case": "offset-time-same-instant",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-03-02T17:30:00+05:30",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 0,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129600,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": 0,
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "within-interval",
+        "creatGap": "within-interval",
+        "uacrGap": "within-interval"
+      },
+      "tests": "17:30 at +05:30 is 12:00Z, so 0 min; 0 equals an interval of 0, which is within."
+    },
+    {
+      "case": "latest-of-two-egfr",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-02-27T12:00:00Z",
+          "value": 55,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129600,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": 1440,
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "within-interval",
+        "creatGap": "within-interval",
+        "uacrGap": "within-interval"
+      },
+      "tests": "The later effective time is picked (1440), not the earlier (4320)."
+    },
+    {
+      "case": "tie-for-latest",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 58,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129600,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": "indeterminate",
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "indeterminate",
+        "creatGap": "within-interval",
+        "uacrGap": "within-interval"
+      },
+      "tests": "Two eGFR records share the latest time: never guessed, so indeterminate."
+    },
+    {
+      "case": "unreadable-time-among-several",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T13:00:00",
+          "value": 58,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129600,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": "indeterminate",
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "indeterminate",
+        "creatGap": "within-interval",
+        "uacrGap": "within-interval"
+      },
+      "tests": "One of two records has no zone, so its time is unreadable: indeterminate."
+    },
+    {
+      "case": "newer-entered-in-error-ignored",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-02T11:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}",
+          "status": "entered-in-error"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129600,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": 1440,
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "within-interval",
+        "creatGap": "within-interval",
+        "uacrGap": "within-interval"
+      },
+      "tests": "The newer record is excluded before binding."
+    },
+    {
+      "case": "future-dated-egfr",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-03-03T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129600,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": "conflict",
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "conflict",
+        "creatGap": "within-interval",
+        "uacrGap": "within-interval"
+      },
+      "tests": "A record dated after the evaluation time is a conflict, never a negative or small number."
+    },
+    {
+      "case": "none-recorded-interval-disabled",
+      "records": [],
+      "supplied": {},
+      "expect": {
+        "sinceEgfr": "indeterminate",
+        "sinceCreat": "indeterminate",
+        "sinceUacr": "indeterminate",
+        "egfrGap": "parameter-not-enabled",
+        "creatGap": "parameter-not-enabled",
+        "uacrGap": "parameter-not-enabled"
+      },
+      "tests": "No record: elapsed is indeterminate; gaps say parameter-not-enabled because no interval is enabled."
+    },
+    {
+      "case": "none-recorded-interval-enabled",
+      "records": [],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129600,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": "indeterminate",
+        "sinceCreat": "indeterminate",
+        "sinceUacr": "indeterminate",
+        "egfrGap": "indeterminate",
+        "creatGap": "indeterminate",
+        "uacrGap": "indeterminate"
+      },
+      "tests": "No record with intervals enabled: indeterminate, never within."
+    },
+    {
+      "case": "egfr-not-collected",
+      "records": [
+        {
+          "key": "egfr",
+          "state": "not-collected",
+          "effective": "2026-03-01T12:00:00Z"
+        },
+        {
+          "key": "creat",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 1,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "uacr",
+          "effective": "2025-12-02T12:00:00Z",
+          "value": 20,
+          "unit": "mg/g"
+        }
+      ],
+      "supplied": {
+        "egfrInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "creatInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        },
+        "uacrInterval": {
+          "value": {
+            "amount": 129600,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceEgfr": "indeterminate",
+        "sinceCreat": 41760,
+        "sinceUacr": 129600,
+        "egfrGap": "indeterminate",
+        "creatGap": "within-interval",
+        "uacrGap": "within-interval"
+      },
+      "tests": "A stated not-collected is not a recorded value."
+    }
+  ],
+  "undeclaredUnit": {
+    "records": [
+      {
+        "key": "egfr",
+        "effective": "2026-03-01T12:00:00Z",
+        "value": 60,
+        "unit": "mL/min/{1.73_m2}"
+      },
+      {
+        "key": "creat",
+        "effective": "2026-02-01T12:00:00Z",
+        "value": 80,
+        "unit": "umol/L"
+      },
+      {
+        "key": "uacr",
+        "effective": "2025-12-02T12:00:00Z",
+        "value": 20,
+        "unit": "mg/g"
+      }
+    ],
+    "refusal": "B-004",
+    "tests": "A creatinine record in a unit the element does not declare refuses the whole run (ED-141), never a zero."
+  }
+}

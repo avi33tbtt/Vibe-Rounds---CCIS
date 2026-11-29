@@ -376,7 +376,8 @@ export function bindParameters({ prepared, supplied } = {}) {
 export function runAnalytic({ prepared, context, supplied, evaluationTime } = {}) {
   return wrap(() => {
     checkPrepared(prepared);
-    if (typeof evaluationTime !== 'string' || instantOf({ value: evaluationTime, zone: 'stated' }) === null) fail('B-003');
+    const nowMs = typeof evaluationTime === 'string' ? instantOf({ value: evaluationTime, zone: 'stated' }) : null;
+    if (nowMs === null) fail('B-003');
     const analytic = prepared.analytic;
     const { inputs, readings } = readContext(analytic, context);
     const { parameters, view } = readSupplied(analytic, supplied);
@@ -387,7 +388,7 @@ export function runAnalytic({ prepared, context, supplied, evaluationTime } = {}
     const results = [];
     for (const out of analytic.outputs) {
       if (gone.has(out.id)) continue;
-      const ev = evaluateOutput({ prepared, outputId: out.id, inputs, parameters });
+      const ev = evaluateOutput({ prepared, outputId: out.id, inputs, parameters, evaluationTime: { t: 'instant', ms: nowMs } });
       if (!ev.ok) fail('B-009', ev.refusal.id);
       results.push(buildResult(prepared, out, ev.value, ctx));
     }

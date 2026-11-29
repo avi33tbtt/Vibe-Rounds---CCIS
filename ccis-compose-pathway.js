@@ -92,6 +92,19 @@ export function composePathway(input) {
       notes.push(`The analytics "${id}" is required in one source pathway, so it stays required.`);
     }
   }));
+  const extra = inp.extraAnalytics;
+  if (extra !== undefined && !Array.isArray(extra)) blockers.push(block('analytics-extra-invalid', 'The extra analytics must be a list.'));
+  arr(extra).forEach((x) => {
+    const ok = isObj(x) && isObj(x.ref) && txt(x.ref.id) && txt(x.ref.range) && txt(x.version) && ['required', 'optional'].includes(x.requirement);
+    if (!ok) { blockers.push(block('analytics-extra-invalid', 'An extra analytics entry needs ref.id, ref.range, version and a requirement of required or optional.')); return; }
+    const cur = anaAt.get(x.ref.id);
+    if (cur === undefined) { anaAt.set(x.ref.id, { entry: { ref: { id: x.ref.id, range: x.ref.range, type: 'analytics-package' }, requirement: x.requirement }, version: x.version }); return; }
+    if (cur.entry.ref.range !== x.ref.range) { blockers.push(block('analytics-conflict', `The analytics "${x.ref.id}" has two different ranges.`)); return; }
+    if (cur.entry.requirement !== x.requirement) {
+      if (x.requirement === 'required') cur.entry.requirement = 'required';
+      notes.push(`The analytics "${x.ref.id}" is required in one place, so it stays required.`);
+    }
+  });
   if (blockers.length > 0) return { ok: false, blockers };
   const anaIds = [...anaAt.keys()].sort();
   const refs = [group.manifest, ...arr(inp.pathways).map((p) => (isObj(p) ? p.manifest : undefined))].filter(isObj).map((x) => ({ id: x.id, type: x.type, version: x.version }));

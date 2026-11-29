@@ -81,11 +81,11 @@ test('E12b: each file equals its script output; nothing else changed; versions s
   }
 });
 
-test('E12c1: dm-ckd lists the five analytics of its sources, all optional (the paired one is E12c2)', () => {
+test('E12c2: dm-ckd lists the six analytics (five of its sources and the paired one), all optional', () => {
   const d = JSON.parse(read('dm-ckd.pathway.json'));
-  assert.equal(d.analytics.length, 5);
+  assert.equal(d.analytics.length, 6);
   assert.ok(d.analytics.every((a) => a.requirement === 'optional'));
-  assert.ok(!d.analytics.some((a) => a.ref.id === 'dm-ckd.paired-renal-glycaemic-documentation'));
+  assert.ok(d.analytics.some((a) => a.ref.id === 'dm-ckd.paired-renal-glycaemic-documentation'));
 });
 
 test('E12b: no number in the lists, no markup or link in any text', () => {

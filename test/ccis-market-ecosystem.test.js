@@ -14,9 +14,9 @@ const walk = (d, base = '') => readdirSync(d, { withFileTypes: true }).flatMap((
 });
 const index = () => JSON.parse(text(new URL('index.json', dir)));
 const quiet = (f) => { const e = console.error, l = console.log; console.error = console.log = () => {}; try { return f(); } finally { console.error = e; console.log = l; } };
-const IDS = ['core.presentation', 'core.examination', 'core.assessment-plan', 'core.vitals', 'core.fluid-balance', 'core.event-times', 'dm.core', 'dm.glycaemic-monitoring', 'ckd.core', 'ckd.kidney-function', 'htn.core', 'core.vitals-documentation-completeness', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap', 'ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap', 'basic-emr', 'dm', 'ckd', 'dm-ckd.group', 'dm-ckd'];
+const IDS = ['core.presentation', 'core.examination', 'core.assessment-plan', 'core.vitals', 'core.fluid-balance', 'core.event-times', 'dm.core', 'dm.glycaemic-monitoring', 'ckd.core', 'ckd.kidney-function', 'htn.core', 'core.vitals-documentation-completeness', 'dm-ckd.paired-renal-glycaemic-documentation', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap', 'ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap', 'basic-emr', 'dm', 'ckd', 'dm-ckd.group', 'dm-ckd'];
 
-test('1 twenty-one entries: the ids and versions as listed, all passed, all draft', () => {
+test('1 twenty-two entries: the ids and versions as listed, all passed, all draft', () => {
   const got = buildMarket('ecosystem').index.entries.map((e) => `${e.id}@${e.version}`).sort();
   assert.deepEqual(got, IDS.map((i) => `${i}@0.1.0`).sort());
   for (const e of index().entries) { assert.equal(e.validation.outcome, 'passed', e.id); assert.equal(e.status, 'draft', e.id); }
@@ -43,7 +43,7 @@ test('4 every entry checksum equals the checksum of its published file', () => {
 test('5 every reference in the index resolves to an entry with the same id, type and version', () => {
   const entries = index().entries;
   for (const e of entries) for (const r of e.references) assert.ok(entries.some((x) => x.id === r.id && x.type === r.type && x.version === r.version), `${e.id} -> ${r.id}`);
-  assert.deepEqual(entries.find((e) => e.id === 'dm-ckd').references.map((r) => r.id), ['dm-ckd.group', 'dm', 'ckd', 'ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap', 'core.vitals-documentation-completeness', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap']);
+  assert.deepEqual(entries.find((e) => e.id === 'dm-ckd').references.map((r) => r.id), ['dm-ckd.group', 'dm', 'ckd', 'ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap', 'core.vitals-documentation-completeness', 'dm-ckd.paired-renal-glycaemic-documentation', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap']);
 });
 
 test('6 the terminology package is absent from the order, the index and the folder', () => {

@@ -16,6 +16,7 @@ const publisher = { name: 'Synthetic test publisher' };
 export function build(elements = IDS.map((id) => read(`${id}.element.json`))) {
   const dm = read('dm.pathway.json');
   const ckd = read('ckd.pathway.json');
+  const paired = read('dm-ckd.paired-renal-glycaemic-documentation.analytics.json');
   const report = conflictReport([dm, ckd], elements);
   const g = composeGroup({
     manifest: { id: 'dm-ckd.group', name: 'Diabetes and kidney disease elements', version: '0.1.0', publisher, standardVersion: '0.2.0' },
@@ -31,6 +32,7 @@ export function build(elements = IDS.map((id) => read(`${id}.element.json`))) {
     exclusions: dm.exclusions,
     stages: dm.stages,
     group: g.group, pathways: [dm, ckd], elements,
+    extraAnalytics: [{ ref: { id: paired.manifest.id, range: '^0.1.0', type: 'analytics-package' }, requirement: 'optional', version: paired.manifest.version }],
   });
   return { report, group: g, pathway: p };
 }

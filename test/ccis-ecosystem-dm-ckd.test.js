@@ -14,7 +14,7 @@ const group = () => JSON.parse(eco('dm-ckd.group.json'));
 const path = () => JSON.parse(eco('dm-ckd.pathway.json'));
 const dm = () => JSON.parse(eco('dm.pathway.json'));
 const ckd = () => JSON.parse(eco('ckd.pathway.json'));
-const ANA = ['ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap', 'core.vitals-documentation-completeness', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap'];
+const ANA = ['ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap', 'core.vitals-documentation-completeness', 'dm-ckd.paired-renal-glycaemic-documentation', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap'];
 const analytics = () => ANA.map((id) => JSON.parse(eco(`${id}.analytics.json`)));
 const rules = (r) => r.diagnostics.map((x) => x.ruleId);
 

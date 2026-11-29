@@ -1,0 +1,452 @@
+{
+  "note": "Synthetic cases only. No interval here is a clinical value or a suggestion; the numbers are test inputs. Evaluation time 2026-03-02T12:00:00Z. Expected values are worked by hand: minutes are the evaluation time minus the effective time of the latest record (2026-03-01T12:00Z is 1440 min; 2026-02-01T12:00Z is 29 days, 41760 min). A number is minutes; a word is an output state or label.",
+  "evaluationTime": "2026-03-02T12:00:00Z",
+  "cases": [
+    {
+      "case": "defaults-no-interval",
+      "records": [
+        {
+          "key": "glu",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "sinceGlucose": 1440,
+        "sinceHba1c": 41760,
+        "glucoseGap": "parameter-not-enabled",
+        "hba1cGap": "parameter-not-enabled"
+      },
+      "tests": "Both intervals ship disabled: the elapsed minutes are given and both gaps say parameter-not-enabled."
+    },
+    {
+      "case": "interval-equal-is-within",
+      "records": [
+        {
+          "key": "glu",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": 1440,
+        "sinceHba1c": 41760,
+        "glucoseGap": "within-interval",
+        "hba1cGap": "within-interval"
+      },
+      "tests": "Equal to the interval is within."
+    },
+    {
+      "case": "interval-one-minute-short",
+      "records": [
+        {
+          "key": "glu",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 1439,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41761,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": 1440,
+        "sinceHba1c": 41760,
+        "glucoseGap": "beyond-interval",
+        "hba1cGap": "within-interval"
+      },
+      "tests": "1440 is longer than 1439 (beyond); 41760 is not longer than 41761 (within)."
+    },
+    {
+      "case": "offset-time-same-instant",
+      "records": [
+        {
+          "key": "glu",
+          "effective": "2026-03-02T17:30:00+05:30",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 0,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": 0,
+        "sinceHba1c": 41760,
+        "glucoseGap": "within-interval",
+        "hba1cGap": "within-interval"
+      },
+      "tests": "17:30 at +05:30 is 12:00Z, so 0 min; 0 equals an interval of 0, which is within."
+    },
+    {
+      "case": "latest-of-two-glucose",
+      "records": [
+        {
+          "key": "glu",
+          "effective": "2026-02-27T12:00:00Z",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "glu",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": 1440,
+        "sinceHba1c": 41760,
+        "glucoseGap": "within-interval",
+        "hba1cGap": "within-interval"
+      },
+      "tests": "The later effective time is picked (1440), not the earlier (4320)."
+    },
+    {
+      "case": "tie-for-latest",
+      "records": [
+        {
+          "key": "glu",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "glu",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 95,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": "indeterminate",
+        "sinceHba1c": 41760,
+        "glucoseGap": "indeterminate",
+        "hba1cGap": "within-interval"
+      },
+      "tests": "Two glucose records share the latest time: never guessed, so indeterminate."
+    },
+    {
+      "case": "unreadable-time-among-several",
+      "records": [
+        {
+          "key": "glu",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "glu",
+          "effective": "2026-03-01T13:00:00",
+          "value": 95,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": "indeterminate",
+        "sinceHba1c": 41760,
+        "glucoseGap": "indeterminate",
+        "hba1cGap": "within-interval"
+      },
+      "tests": "One of two records has no zone, so its time is unreadable: indeterminate."
+    },
+    {
+      "case": "newer-entered-in-error-ignored",
+      "records": [
+        {
+          "key": "glu",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "glu",
+          "effective": "2026-03-02T11:00:00Z",
+          "value": 90,
+          "unit": "mg/dL",
+          "status": "entered-in-error"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": 1440,
+        "sinceHba1c": 41760,
+        "glucoseGap": "within-interval",
+        "hba1cGap": "within-interval"
+      },
+      "tests": "The newer record is excluded before binding."
+    },
+    {
+      "case": "future-dated-glucose",
+      "records": [
+        {
+          "key": "glu",
+          "effective": "2026-03-03T12:00:00Z",
+          "value": 90,
+          "unit": "mg/dL"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": "conflict",
+        "sinceHba1c": 41760,
+        "glucoseGap": "conflict",
+        "hba1cGap": "within-interval"
+      },
+      "tests": "A record dated after the evaluation time is a conflict, never a negative or small number."
+    },
+    {
+      "case": "none-recorded-interval-disabled",
+      "records": [],
+      "supplied": {},
+      "expect": {
+        "sinceGlucose": "indeterminate",
+        "sinceHba1c": "indeterminate",
+        "glucoseGap": "parameter-not-enabled",
+        "hba1cGap": "parameter-not-enabled"
+      },
+      "tests": "No record: elapsed is indeterminate; gaps say parameter-not-enabled because no interval is enabled."
+    },
+    {
+      "case": "none-recorded-interval-enabled",
+      "records": [],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": "indeterminate",
+        "sinceHba1c": "indeterminate",
+        "glucoseGap": "indeterminate",
+        "hba1cGap": "indeterminate"
+      },
+      "tests": "No record with an interval enabled: indeterminate, never within."
+    },
+    {
+      "case": "glucose-not-collected",
+      "records": [
+        {
+          "key": "glu",
+          "state": "not-collected",
+          "effective": "2026-03-01T12:00:00Z"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-01T12:00:00Z",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "supplied": {
+        "glucoseInterval": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        },
+        "hba1cInterval": {
+          "value": {
+            "amount": 41760,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "sinceGlucose": "indeterminate",
+        "sinceHba1c": 41760,
+        "glucoseGap": "indeterminate",
+        "hba1cGap": "within-interval"
+      },
+      "tests": "A stated not-collected is not a recorded value."
+    }
+  ],
+  "undeclaredUnit": {
+    "records": [
+      {
+        "key": "glu",
+        "effective": "2026-03-01T12:00:00Z",
+        "value": 5,
+        "unit": "mmol/L"
+      },
+      {
+        "key": "hba1c",
+        "effective": "2026-02-01T12:00:00Z",
+        "value": 5,
+        "unit": "%"
+      }
+    ],
+    "refusal": "B-004",
+    "tests": "A glucose record in a unit the element does not declare refuses the whole run (ED-141), never a zero."
+  }
+}

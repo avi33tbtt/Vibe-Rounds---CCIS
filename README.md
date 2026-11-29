@@ -43,6 +43,22 @@ node ccis-cli.js show run.json
 
 `node scripts/build-app.js` bundles `ccis-app.js` into one inline script (esbuild, with a pure SHA-256 standing in for `node:crypto` in the bundle only) and writes `index.html` with its script and style hashes in a strict CSP; `--check` fails if the committed file is stale. Open `index.html` in a browser: for now it shows only the banners and a ready line. It loads no market, reads no file and makes no network request; rows 3.8a onward add those one at a time.
 
+## Ecosystem market and the distribution build (ecosystem row E13)
+
+`market-ecosystem/` is the ecosystem content as a market folder: eleven elements, six analytics packages (including the paired `dm-ckd` one), the pathways `basic-emr`, `dm`, `ckd` and `dm-ckd`, and the `dm-ckd` group. Rebuild or check it with `node scripts/market-build.js --set ecosystem` and `--check`. It is the same folder the Marketplace repo serves, so the analytics reach the browser app the same way as the pathways. Synthetic demo content only, all `draft`.
+
+To let a browser build load from a Marketplace address, make a **distribution build**. The committed `index.html` is never changed by this: it keeps `connect-src 'none'`.
+
+```
+node scripts/build-app.js --out dist.html --market-base https://<owner>.github.io/<repo>/
+```
+
+- The address must be `https://`, end with `/`, and have no user, query or fragment. Anything else is refused. `--market-base` works only with `--out`.
+- The page fetches `<address>index.json` first and then each listed `artefacts/` file, so the address must be the folder that holds `index.json` and `artefacts/` (the contents of `market-ecosystem/`). If the Marketplace repo keeps them in a sub-folder, put the sub-folder in the address.
+- The strict CSP allows requests to that one address and nothing else; the script and style hashes are recomputed.
+- Confirm the real Pages address of the Marketplace repo (tracker row C0) before you publish a build. The address in the example is a placeholder.
+- Every file is checked again on load (checksums, validation). A change to a published file changes its checksum, so refresh anything that pins an old one.
+
 ## Validate an artefact (rows 2.1 to 2.3)
 
 All eight layers of the validator are built: syntax, structural, reference integrity (row 2.1), semantic, and graph and compatibility (rows 2.2, 2.2b), executable safety, test verification and governance (row 2.3). A layer that did not run is listed as **not run** with its reason, and "not run" is never a pass.

@@ -1,0 +1,148 @@
+{
+  "case": "dm-ckd-acceptance-01",
+  "class": "normal",
+  "tests": "Hand-written against the CCIS import contract, not a real EMR export (ED-150). Two HbA1c records: the later one is the latest. One kidney item (uacr) and three vitals are not documented.",
+  "parameters": {
+    "glucoseInterval": {
+      "value": {
+        "amount": 10080,
+        "unit": "min"
+      },
+      "testOnly": true,
+      "note": "test-only placeholder, not a clinical value"
+    },
+    "hba1cInterval": {
+      "value": {
+        "amount": 20160,
+        "unit": "min"
+      },
+      "testOnly": true,
+      "note": "test-only placeholder, not a clinical value"
+    },
+    "egfrInterval": {
+      "value": {
+        "amount": 20160,
+        "unit": "min"
+      },
+      "testOnly": true,
+      "note": "test-only placeholder, not a clinical value"
+    },
+    "creatInterval": {
+      "value": {
+        "amount": 10080,
+        "unit": "min"
+      },
+      "testOnly": true,
+      "note": "test-only placeholder, not a clinical value"
+    },
+    "uacrInterval": {
+      "value": {
+        "amount": 20160,
+        "unit": "min"
+      },
+      "testOnly": true,
+      "note": "test-only placeholder, not a clinical value"
+    },
+    "pairWindow": {
+      "value": {
+        "amount": 20160,
+        "unit": "min"
+      },
+      "testOnly": true,
+      "note": "test-only placeholder, not a clinical value"
+    }
+  },
+  "evaluationTime": "2026-03-10T12:00:00Z",
+  "results": [
+    {
+      "analytic": "core.vitals-documentation-completeness",
+      "outputId": "documentedCount",
+      "value": 3,
+      "how": "hr, bpSys, bpDia documented; rr, temp, spo2 not: 3"
+    },
+    {
+      "analytic": "dm.glycaemic-documentation-completeness",
+      "outputId": "documentedCount",
+      "value": 2,
+      "how": "glu and hba1c documented: 2"
+    },
+    {
+      "analytic": "ckd.kidney-function-completeness",
+      "outputId": "documentedCount",
+      "value": 2,
+      "how": "egfr and creat documented, uacr not: 2"
+    },
+    {
+      "analytic": "dm.glycaemic-monitoring-gap",
+      "outputId": "sinceGlucose",
+      "value": 7440,
+      "how": "2026-03-05T08:00 to 2026-03-10T12:00 is 5 days 4 hours: 7200+240"
+    },
+    {
+      "analytic": "dm.glycaemic-monitoring-gap",
+      "outputId": "sinceHba1c",
+      "value": 25920,
+      "how": "latest 2026-02-20T12:00 to 2026-03-10T12:00 is 18 days: 18*1440"
+    },
+    {
+      "analytic": "dm.glycaemic-monitoring-gap",
+      "outputId": "glucoseGap",
+      "label": "within-interval",
+      "how": "7440 <= 10080"
+    },
+    {
+      "analytic": "dm.glycaemic-monitoring-gap",
+      "outputId": "hba1cGap",
+      "label": "beyond-interval",
+      "how": "25920 > 20160"
+    },
+    {
+      "analytic": "ckd.kidney-function-monitoring-gap",
+      "outputId": "sinceEgfr",
+      "value": 12960,
+      "how": "2026-03-01T12:00 to 2026-03-10T12:00 is 9 days: 9*1440"
+    },
+    {
+      "analytic": "ckd.kidney-function-monitoring-gap",
+      "outputId": "sinceCreat",
+      "value": 12960,
+      "how": "same time as egfr: 9*1440"
+    },
+    {
+      "analytic": "ckd.kidney-function-monitoring-gap",
+      "outputId": "egfrGap",
+      "label": "within-interval",
+      "how": "12960 <= 20160"
+    },
+    {
+      "analytic": "ckd.kidney-function-monitoring-gap",
+      "outputId": "creatGap",
+      "label": "beyond-interval",
+      "how": "12960 > 10080"
+    },
+    {
+      "analytic": "dm-ckd.paired-renal-glycaemic-documentation",
+      "outputId": "pairSpan",
+      "value": 12960,
+      "how": "hba1c 2026-02-20T12:00 and egfr 2026-03-01T12:00: 9 days"
+    },
+    {
+      "analytic": "dm-ckd.paired-renal-glycaemic-documentation",
+      "outputId": "pairWindowCheck",
+      "label": "within-window",
+      "how": "12960 <= 20160"
+    },
+    {
+      "analytic": "ckd.kidney-function-monitoring-gap",
+      "outputId": "sinceUacr",
+      "state": "indeterminate",
+      "how": "no uacr record"
+    },
+    {
+      "analytic": "ckd.kidney-function-monitoring-gap",
+      "outputId": "uacrGap",
+      "state": "indeterminate",
+      "how": "no uacr record"
+    }
+  ]
+}

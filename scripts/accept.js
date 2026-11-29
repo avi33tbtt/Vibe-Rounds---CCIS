@@ -1,6 +1,6 @@
 // Row 3.11: `npm run accept`. Runs the whole slice through the real command line as child processes over the committed market,
 // and checks the run record against the hand-calculated expected file of the fixture. Prototype. Synthetic data only. Not for clinical use.
-// Usage: node scripts/accept.js [--market <dir>]. Exit 0 when every step passes, 1 at the first failed step.
+// Usage: node scripts/accept.js [--market <dir>] [--set ecosystem] (ecosystem rows E14: the hand-written DM+CKD envelope against market-ecosystem/). Exit 0 when every step passes, 1 at the first failed step.
 // It prints step names and one reason, never a temp path, an observation value or the time. Fixed evaluation time; no clock, no randomness.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -12,13 +12,16 @@ import { heldFromMarket, importReportView } from '../ccis-app-import-report.js';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const at = process.argv.indexOf('--market');
-const MARKET = at > 0 && process.argv[at + 1] ? resolve(process.argv[at + 1]) : join(ROOT, 'market');
-const FX = join(ROOT, 'ccis/fixtures/snake');
-const IMPORT_ENV = join(FX, 'boundary/boundary-01-edge-inside.envelope.json');
-const RUN_ENV = join(FX, 'normal/normal-01-all-enabled.envelope.json');
-const WANT = JSON.parse(readFileSync(join(FX, 'normal/normal-01-all-enabled.expected.json'), 'utf8'));
-const PATHWAY = 'snake.documentation-path';
-const AT = '2026-11-24T12:00:00Z';
+const sw = process.argv.indexOf('--set');
+const ECO = sw > 0 && process.argv[sw + 1] === 'ecosystem';
+if (sw > 0 && !ECO) { console.log('FAIL usage: --set takes ecosystem'); process.exit(2); }
+const MARKET = at > 0 && process.argv[at + 1] ? resolve(process.argv[at + 1]) : join(ROOT, ECO ? 'market-ecosystem' : 'market');
+const FX = join(ROOT, ECO ? 'ccis/fixtures/ecosystem/dm-ckd-acceptance' : 'ccis/fixtures/snake');
+const IMPORT_ENV = join(FX, ECO ? 'case.envelope.json' : 'boundary/boundary-01-edge-inside.envelope.json');
+const RUN_ENV = join(FX, ECO ? 'case.envelope.json' : 'normal/normal-01-all-enabled.envelope.json');
+const WANT = JSON.parse(readFileSync(join(FX, ECO ? 'case.expected.json' : 'normal/normal-01-all-enabled.expected.json'), 'utf8'));
+const PATHWAY = ECO ? 'dm-ckd' : 'snake.documentation-path';
+const AT = ECO ? WANT.evaluationTime : '2026-11-24T12:00:00Z';
 const tmp = mkdtempSync(join(tmpdir(), 'ccis-accept-'));
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
@@ -57,8 +60,11 @@ const STEPS = [
     const rec = json(first);
     if (rec.status !== 'completed') throw new Error('the record is not completed');
     for (const w of WANT.results) {
-      const hit = rec.results.find((r) => r.outputId === w.outputId);
-      if (!hit || (w.value !== undefined && !isDeepStrictEqual(hit.value, w.value))) throw new Error(`output ${w.outputId} differs from the hand-calculated value`);
+      const hit = rec.results.find((r) => r.outputId === w.outputId && (w.analytic === undefined || r['x-analytic'] === w.analytic));
+      if (!hit) throw new Error(`output ${w.outputId} is missing`);
+      const ok = !ECO ? (w.value === undefined || isDeepStrictEqual(hit.value, w.value))
+        : (w.label !== undefined ? hit.value?.label === w.label : w.state !== undefined ? hit.state === w.state : hit.value?.amount === w.value);
+      if (!ok) throw new Error(`output ${w.outputId} differs from the hand-calculated value`);
     }
   }],
   ['rerun', () => {

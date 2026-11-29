@@ -1,0 +1,290 @@
+{
+  "envelope": {
+    "version": "0.1.0",
+    "exportedAt": "2026-03-10T10:00:00Z",
+    "producer": {
+      "system": "synthetic-emr",
+      "version": "0.1.0"
+    }
+  },
+  "inclusions": {
+    "identity": false,
+    "narrative": false,
+    "enteredInError": false
+  },
+  "case": {
+    "ref": "case-dm-ckd-acceptance-01"
+  },
+  "applied": {
+    "elements": [
+      {
+        "id": "core.presentation",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "core.examination",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "core.assessment-plan",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "core.vitals",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "core.fluid-balance",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "core.event-times",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "dm.core",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "dm.glycaemic-monitoring",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ckd.core",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ckd.kidney-function",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      }
+    ],
+    "pathways": [
+      {
+        "id": "dm-ckd",
+        "type": "pathway",
+        "version": "0.1.0"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "o1",
+      "concept": {
+        "id": "core.vitals.hr",
+        "codes": []
+      },
+      "kind": "integer",
+      "effective": {
+        "value": "2026-03-10T09:00:00Z",
+        "zone": "stated"
+      },
+      "recorded": {
+        "value": "2026-03-10T09:00:00Z",
+        "zone": "stated"
+      },
+      "status": "final",
+      "sourceClass": "clinician-entered",
+      "provenance": {
+        "roleClass": "synthetic-clinical-system",
+        "origin": "synthetic-source",
+        "verified": false,
+        "corrected": false
+      },
+      "value": 78,
+      "unit": "/min"
+    },
+    {
+      "id": "o2",
+      "concept": {
+        "id": "core.vitals.bp-sys",
+        "codes": []
+      },
+      "kind": "integer",
+      "effective": {
+        "value": "2026-03-10T09:00:00Z",
+        "zone": "stated"
+      },
+      "recorded": {
+        "value": "2026-03-10T09:00:00Z",
+        "zone": "stated"
+      },
+      "status": "final",
+      "sourceClass": "clinician-entered",
+      "provenance": {
+        "roleClass": "synthetic-clinical-system",
+        "origin": "synthetic-source",
+        "verified": false,
+        "corrected": false
+      },
+      "value": 128,
+      "unit": "mm[Hg]"
+    },
+    {
+      "id": "o3",
+      "concept": {
+        "id": "core.vitals.bp-dia",
+        "codes": []
+      },
+      "kind": "integer",
+      "effective": {
+        "value": "2026-03-10T09:00:00Z",
+        "zone": "stated"
+      },
+      "recorded": {
+        "value": "2026-03-10T09:00:00Z",
+        "zone": "stated"
+      },
+      "status": "final",
+      "sourceClass": "clinician-entered",
+      "provenance": {
+        "roleClass": "synthetic-clinical-system",
+        "origin": "synthetic-source",
+        "verified": false,
+        "corrected": false
+      },
+      "value": 82,
+      "unit": "mm[Hg]"
+    },
+    {
+      "id": "o4",
+      "concept": {
+        "id": "dm.glycaemic-monitoring.glu",
+        "codes": []
+      },
+      "kind": "quantity",
+      "effective": {
+        "value": "2026-03-05T08:00:00Z",
+        "zone": "stated"
+      },
+      "recorded": {
+        "value": "2026-03-05T08:00:00Z",
+        "zone": "stated"
+      },
+      "status": "final",
+      "sourceClass": "clinician-entered",
+      "provenance": {
+        "roleClass": "synthetic-clinical-system",
+        "origin": "synthetic-source",
+        "verified": false,
+        "corrected": false
+      },
+      "value": 140,
+      "unit": "mg/dL"
+    },
+    {
+      "id": "o5",
+      "concept": {
+        "id": "dm.glycaemic-monitoring.hba1c",
+        "codes": []
+      },
+      "kind": "quantity",
+      "effective": {
+        "value": "2026-01-10T12:00:00Z",
+        "zone": "stated"
+      },
+      "recorded": {
+        "value": "2026-01-10T12:00:00Z",
+        "zone": "stated"
+      },
+      "status": "final",
+      "sourceClass": "clinician-entered",
+      "provenance": {
+        "roleClass": "synthetic-clinical-system",
+        "origin": "synthetic-source",
+        "verified": false,
+        "corrected": false
+      },
+      "value": 7.1,
+      "unit": "%"
+    },
+    {
+      "id": "o6",
+      "concept": {
+        "id": "dm.glycaemic-monitoring.hba1c",
+        "codes": []
+      },
+      "kind": "quantity",
+      "effective": {
+        "value": "2026-02-20T12:00:00Z",
+        "zone": "stated"
+      },
+      "recorded": {
+        "value": "2026-02-20T12:00:00Z",
+        "zone": "stated"
+      },
+      "status": "final",
+      "sourceClass": "clinician-entered",
+      "provenance": {
+        "roleClass": "synthetic-clinical-system",
+        "origin": "synthetic-source",
+        "verified": false,
+        "corrected": false
+      },
+      "value": 6.8,
+      "unit": "%"
+    },
+    {
+      "id": "o7",
+      "concept": {
+        "id": "ckd.kidney-function.egfr",
+        "codes": []
+      },
+      "kind": "quantity",
+      "effective": {
+        "value": "2026-03-01T12:00:00Z",
+        "zone": "stated"
+      },
+      "recorded": {
+        "value": "2026-03-01T12:00:00Z",
+        "zone": "stated"
+      },
+      "status": "final",
+      "sourceClass": "clinician-entered",
+      "provenance": {
+        "roleClass": "synthetic-clinical-system",
+        "origin": "synthetic-source",
+        "verified": false,
+        "corrected": false
+      },
+      "value": 55,
+      "unit": "mL/min/{1.73_m2}"
+    },
+    {
+      "id": "o8",
+      "concept": {
+        "id": "ckd.kidney-function.creat",
+        "codes": []
+      },
+      "kind": "quantity",
+      "effective": {
+        "value": "2026-03-01T12:00:00Z",
+        "zone": "stated"
+      },
+      "recorded": {
+        "value": "2026-03-01T12:00:00Z",
+        "zone": "stated"
+      },
+      "status": "final",
+      "sourceClass": "clinician-entered",
+      "provenance": {
+        "roleClass": "synthetic-clinical-system",
+        "origin": "synthetic-source",
+        "verified": false,
+        "corrected": false
+      },
+      "value": 1.4,
+      "unit": "mg/dL"
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,16 @@
+{
+  "note": "Synthetic cases only. No value here is a clinical value, band or threshold. Counts are worked by hand from the rules in each line.",
+  "viaContext": [
+    { "case": "none-recorded", "records": [], "expectedCount": 0, "tests": "No glycaemic record at all: 0 of 2, never an error and never a normal value." },
+    { "case": "both-entered-in-error", "records": [{ "key": "glu", "status": "entered-in-error", "value": 90, "unit": "mg/dL" }, { "key": "hba1c", "status": "entered-in-error", "value": 5, "unit": "%" }], "expectedCount": 0, "tests": "Entered-in-error records are excluded before binding, so they are not documented." },
+    { "case": "explicit-not-collected-and-unknown", "records": [{ "key": "glu", "state": "not-collected" }, { "key": "hba1c", "state": "unknown" }], "expectedCount": 0, "tests": "A stated not-collected or unknown is not a recorded value." },
+    { "case": "one-glucose", "records": [{ "key": "glu", "value": 95, "unit": "mg/dL" }], "expectedCount": 1, "tests": "One glucose record with the declared unit: 1." },
+    { "case": "two-hba1c-count-once", "records": [{ "key": "hba1c", "value": 6, "unit": "%" }, { "key": "hba1c", "value": 7, "unit": "%" }], "expectedCount": 1, "tests": "Two HbA1c records are one documented concept." },
+    { "case": "both-present", "records": [{ "key": "glu", "value": 95, "unit": "mg/dL" }, { "key": "hba1c", "value": 6, "unit": "%" }], "expectedCount": 2, "tests": "Both present with declared units: 2." }
+  ],
+  "viaSupplied": [
+    { "case": "present-and-absent", "states": { "glu": "present", "hba1c": "absent" }, "expectedCount": 1, "tests": "present 1 + absent 0 = 1." },
+    { "case": "conflicting-and-present", "states": { "glu": "conflicting", "hba1c": "present" }, "expectedCount": 2, "tests": "conflicting (several readings) 1 + present 1 = 2." }
+  ],
+  "undeclaredUnit": { "case": "glucose-in-mmol-per-l", "records": [{ "key": "glu", "value": 5, "unit": "mmol/L" }], "refusal": "B-004", "tests": "A unit the element does not declare refuses the whole run: no count, never zero." }
+}

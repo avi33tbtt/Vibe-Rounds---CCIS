@@ -1,0 +1,405 @@
+{
+  "note": "Synthetic cases only. No window here is a clinical value or a suggestion; the numbers are test inputs. Evaluation time 2026-03-02T12:00:00Z. Expected values are worked by hand: the span is the minutes between the effective times of the latest HbA1c and the latest eGFR (2026-02-20T12:00Z to 2026-03-01T12:00Z is 8 days to 28 Feb plus 1 day, 9 days, 12960 min). A number is minutes; a word is an output state or label.",
+  "evaluationTime": "2026-03-02T12:00:00Z",
+  "cases": [
+    {
+      "case": "defaults-no-window",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "pairSpan": 12960,
+        "pairWindowCheck": "parameter-not-enabled"
+      },
+      "tests": "The window ships disabled: the span is given and the check says parameter-not-enabled."
+    },
+    {
+      "case": "window-equal-is-within",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12960,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": 12960,
+        "pairWindowCheck": "within-window"
+      },
+      "tests": "A gap equal to the window is within."
+    },
+    {
+      "case": "window-one-minute-short",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12959,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": 12960,
+        "pairWindowCheck": "outside-window"
+      },
+      "tests": "A gap one minute longer than the window is outside."
+    },
+    {
+      "case": "reversed-order-same-span",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12960,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": 12960,
+        "pairWindowCheck": "within-window"
+      },
+      "tests": "The span does not depend on which record came first."
+    },
+    {
+      "case": "same-instant-zero-window",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 0,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": 0,
+        "pairWindowCheck": "within-window"
+      },
+      "tests": "Both at the same instant: span 0, within a window of 0."
+    },
+    {
+      "case": "latest-of-two-hba1c",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-01-01T12:00:00Z",
+          "value": 7.0,
+          "unit": "%"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12960,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": 12960,
+        "pairWindowCheck": "within-window"
+      },
+      "tests": "The older HbA1c is not used."
+    },
+    {
+      "case": "tie-for-latest-hba1c",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "hba1c",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 6.9,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12960,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": "indeterminate",
+        "pairWindowCheck": "indeterminate"
+      },
+      "tests": "Two HbA1c records share the latest time: never guessed, so indeterminate."
+    },
+    {
+      "case": "unreadable-time-among-several",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T13:00:00",
+          "value": 58,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12960,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": "indeterminate",
+        "pairWindowCheck": "indeterminate"
+      },
+      "tests": "One of two eGFR records has no zone, so its time is unreadable: indeterminate."
+    },
+    {
+      "case": "newer-entered-in-error-ignored",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-02T11:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}",
+          "status": "entered-in-error"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12960,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": 12960,
+        "pairWindowCheck": "within-window"
+      },
+      "tests": "The newer record is excluded before binding."
+    },
+    {
+      "case": "future-dated-hba1c",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-03-03T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12960,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": "conflict",
+        "pairWindowCheck": "conflict"
+      },
+      "tests": "A record dated after the evaluation time is a conflict, never a small number."
+    },
+    {
+      "case": "hba1c-missing-window-enabled",
+      "records": [
+        {
+          "key": "egfr",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 60,
+          "unit": "mL/min/{1.73_m2}"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12960,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": "indeterminate",
+        "pairWindowCheck": "indeterminate"
+      },
+      "tests": "One side missing with the window enabled: indeterminate, never within."
+    },
+    {
+      "case": "egfr-not-collected",
+      "records": [
+        {
+          "key": "hba1c",
+          "effective": "2026-02-20T12:00:00Z",
+          "value": 6.5,
+          "unit": "%"
+        },
+        {
+          "key": "egfr",
+          "state": "not-collected",
+          "effective": "2026-03-01T12:00:00Z"
+        }
+      ],
+      "supplied": {
+        "pairWindow": {
+          "value": {
+            "amount": 12960,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "pairSpan": "indeterminate",
+        "pairWindowCheck": "indeterminate"
+      },
+      "tests": "A stated not-collected is not a recorded value."
+    },
+    {
+      "case": "none-recorded-no-window",
+      "records": [],
+      "supplied": {},
+      "expect": {
+        "pairSpan": "indeterminate",
+        "pairWindowCheck": "parameter-not-enabled"
+      },
+      "tests": "No records and no window: the span is indeterminate and the window is still not enabled."
+    }
+  ],
+  "undeclaredUnit": {
+    "records": [
+      {
+        "key": "hba1c",
+        "effective": "2026-02-20T12:00:00Z",
+        "value": 48,
+        "unit": "mmol/mol"
+      },
+      {
+        "key": "egfr",
+        "effective": "2026-03-01T12:00:00Z",
+        "value": 60,
+        "unit": "mL/min/{1.73_m2}"
+      }
+    ],
+    "refusal": "B-004",
+    "tests": "An HbA1c record in a unit the element does not declare refuses the whole run (ED-141), never a zero."
+  }
+}

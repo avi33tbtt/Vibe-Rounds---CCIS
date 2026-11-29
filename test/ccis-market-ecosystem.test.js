@@ -43,7 +43,7 @@ test('4 every entry checksum equals the checksum of its published file', () => {
 test('5 every reference in the index resolves to an entry with the same id, type and version', () => {
   const entries = index().entries;
   for (const e of entries) for (const r of e.references) assert.ok(entries.some((x) => x.id === r.id && x.type === r.type && x.version === r.version), `${e.id} -> ${r.id}`);
-  assert.deepEqual(entries.find((e) => e.id === 'dm-ckd').references.map((r) => r.id), ['dm-ckd.group', 'dm', 'ckd']);
+  assert.deepEqual(entries.find((e) => e.id === 'dm-ckd').references.map((r) => r.id), ['dm-ckd.group', 'dm', 'ckd', 'ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap', 'core.vitals-documentation-completeness', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap']);
 });
 
 test('6 the terminology package is absent from the order, the index and the folder', () => {

@@ -14,6 +14,8 @@ const group = () => JSON.parse(eco('dm-ckd.group.json'));
 const path = () => JSON.parse(eco('dm-ckd.pathway.json'));
 const dm = () => JSON.parse(eco('dm.pathway.json'));
 const ckd = () => JSON.parse(eco('ckd.pathway.json'));
+const ANA = ['ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap', 'core.vitals-documentation-completeness', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap'];
+const analytics = () => ANA.map((id) => JSON.parse(eco(`${id}.analytics.json`)));
 const rules = (r) => r.diagnostics.map((x) => x.ruleId);
 
 test('1 the conflict report equals the hand-written fixture', () => {
@@ -28,7 +30,7 @@ test('2 group and pathway files equal the script output; the group validates wit
 });
 
 test('3 the pathway validates with no error and no entryForm, context or reference row', () => {
-  const r = validateArtefact(path(), { known: [group(), dm(), ckd(), ...elements()] });
+  const r = validateArtefact(path(), { known: [group(), dm(), ckd(), ...elements(), ...analytics()] });
   assert.deepEqual(r.diagnostics.filter((x) => x.severity === 'error'), []);
   assert.deepEqual(rules(r).filter((x) => /^CCIS-V5-0(3\d|4[0-7])$/.test(x)), []);
 });
@@ -42,7 +44,8 @@ test('4 ten members, six required and four not; no shared concept', () => {
 
 test('5 references, sections, contexts and placements', () => {
   const p = path();
-  assert.deepEqual(p.manifest.references.map((r) => r.id), ['dm-ckd.group', 'dm', 'ckd']);
+  assert.deepEqual(p.manifest.references.map((r) => r.id), ['dm-ckd.group', 'dm', 'ckd', ...ANA]);
+  assert.deepEqual(p.analytics.map((a) => [a.ref.id, a.requirement]), ANA.map((id) => [id, 'optional']));
   assert.deepEqual(p.entryForm.sections.map((s) => s.id), ['history', 'examination', 'assessment', 'diabetes', 'ckd']);
   assert.deepEqual(p.contexts.map((c) => c.id), ['diabetes', 'ckd']);
   const placed = p.entryForm.sections.flatMap((s) => s.items).filter((i) => i.kind === 'element').map((i) => i.element);

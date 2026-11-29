@@ -75,8 +75,27 @@ export function composePathway(input) {
     if (cur.label !== c.label) { blockers.push(block('section-conflict', `The context "${c.id}" has two different labels in the source pathways.`)); return; }
     arr(c.elements).forEach((e) => { if (!cur.elements.includes(e)) cur.elements.push(e); });
   }));
+  const anaAt = new Map(); // analytics id -> { entry, version }
+  arr(inp.pathways).forEach((p) => arr(isObj(p) ? p.analytics : []).forEach((a) => {
+    const id = isObj(a) && isObj(a.ref) ? a.ref.id : undefined;
+    if (typeof id !== 'string') return;
+    const cur = anaAt.get(id);
+    if (cur === undefined) {
+      const v = arr(isObj(p.manifest) ? p.manifest.references : []).find((r) => isObj(r) && r.id === id && r.type === 'analytics-package');
+      if (!isObj(v) || typeof v.version !== 'string') { blockers.push(block('analytics-reference-missing', `The analytics "${id}" is listed by a source pathway but has no version in its references.`)); return; }
+      anaAt.set(id, { entry: { ref: { ...a.ref }, requirement: a.requirement }, version: v.version });
+      return;
+    }
+    if (cur.entry.ref.range !== a.ref.range) { blockers.push(block('analytics-conflict', `The analytics "${id}" has two different ranges in the source pathways.`)); return; }
+    if (cur.entry.requirement !== a.requirement) {
+      if (a.requirement === 'required') cur.entry.requirement = 'required';
+      notes.push(`The analytics "${id}" is required in one source pathway, so it stays required.`);
+    }
+  }));
   if (blockers.length > 0) return { ok: false, blockers };
+  const anaIds = [...anaAt.keys()].sort();
   const refs = [group.manifest, ...arr(inp.pathways).map((p) => (isObj(p) ? p.manifest : undefined))].filter(isObj).map((x) => ({ id: x.id, type: x.type, version: x.version }));
+  anaIds.forEach((id) => refs.push({ id, type: 'analytics-package', version: anaAt.get(id).version }));
   const forms = sections.filter((s) => s.items.length > 0);
   const pathway = {
     manifest: { id: m.id, name: m.name, type: 'pathway', version: m.version, publisher: { name: m.publisher.name }, standard: { version: m.standardVersion }, status: 'draft', references: refs },
@@ -86,6 +105,7 @@ export function composePathway(input) {
   };
   if (forms.length > 0) pathway.entryForm = { sections: forms };
   if (contexts.length > 0) pathway.contexts = contexts;
+  if (anaIds.length > 0) pathway.analytics = anaIds.map((id) => anaAt.get(id).entry);
   const c = canonicalize(pathway);
   if (!c.ok) return { ok: false, blockers: [block('not-canonical', 'The pathway could not be written in canonical form.')] };
   return { ok: true, pathway, bytes: c.text, notes };

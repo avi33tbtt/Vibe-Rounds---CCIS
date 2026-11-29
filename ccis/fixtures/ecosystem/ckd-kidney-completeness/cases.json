@@ -1,0 +1,16 @@
+{
+  "note": "Synthetic cases only. No value here is a clinical value, stage, band or threshold. Counts are worked by hand from the rules in each line.",
+  "viaContext": [
+    { "case": "none-recorded", "records": [], "expectedCount": 0, "tests": "No kidney-function record at all: 0 of 3, never an error and never a normal value." },
+    { "case": "all-entered-in-error", "records": [{ "key": "egfr", "status": "entered-in-error", "value": 60, "unit": "mL/min/{1.73_m2}" }, { "key": "creat", "status": "entered-in-error", "value": 1, "unit": "mg/dL" }, { "key": "uacr", "status": "entered-in-error", "value": 20, "unit": "mg/g" }], "expectedCount": 0, "tests": "Entered-in-error records are excluded before binding, so they are not documented." },
+    { "case": "explicit-not-collected-and-unknown", "records": [{ "key": "creat", "state": "not-collected" }, { "key": "egfr", "state": "unknown" }], "expectedCount": 0, "tests": "A stated not-collected or unknown is not a recorded value." },
+    { "case": "one-creatinine", "records": [{ "key": "creat", "value": 1, "unit": "mg/dL" }], "expectedCount": 1, "tests": "One creatinine record with the declared unit: 1." },
+    { "case": "two-egfr-count-once", "records": [{ "key": "egfr", "value": 60, "unit": "mL/min/{1.73_m2}" }, { "key": "egfr", "value": 55, "unit": "mL/min/{1.73_m2}" }], "expectedCount": 1, "tests": "Two eGFR records are one documented concept." },
+    { "case": "all-three-present", "records": [{ "key": "egfr", "value": 60, "unit": "mL/min/{1.73_m2}" }, { "key": "creat", "value": 1, "unit": "mg/dL" }, { "key": "uacr", "value": 20, "unit": "mg/g" }], "expectedCount": 3, "tests": "All three present with declared units: 3." }
+  ],
+  "viaSupplied": [
+    { "case": "present-absent-present", "states": { "egfr": "present", "creat": "absent", "uacr": "present" }, "expectedCount": 2, "tests": "present 1 + absent 0 + present 1 = 2." },
+    { "case": "conflicting-conflicting-absent", "states": { "egfr": "conflicting", "creat": "conflicting", "uacr": "absent" }, "expectedCount": 2, "tests": "conflicting 1 + conflicting 1 + absent 0 = 2." }
+  ],
+  "undeclaredUnit": { "case": "creatinine-in-umol-per-l", "records": [{ "key": "creat", "value": 88, "unit": "umol/L" }], "refusal": "B-004", "tests": "A unit the element does not declare refuses the whole run: no count, never zero." }
+}

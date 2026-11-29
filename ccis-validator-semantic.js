@@ -235,6 +235,7 @@ export function semanticLayer(doc, kind) {
   function walk(e, path) {
     if (!isObj(e)) return text(null);
     if (typeof e.ref === 'string') {
+      if (e.ref === 'evaluation-time') return text('datetime');
       if (e.ref === 'input') {
         const x = inputs.get(e.id);
         if (!x) {

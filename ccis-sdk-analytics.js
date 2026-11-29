@@ -6,6 +6,7 @@
 import { shape, need, list, keyText, textOf, artefactId, semver, manifest, withPath, SdkError } from './ccis-sdk.js';
 import { FIELD_TYPES } from './ccis-sdk-element.js';
 import { elementRange } from './ccis-sdk-pathway.js';
+import { TIME_REF } from './ccis-exec.js';
 
 export const PARAMETER_KINDS = Object.freeze(['duration', 'choice', 'set', 'criteria']);
 export const NON_VALUE_STATES = Object.freeze(['needs-data', 'indeterminate', 'not-applicable', 'conflict', 'parameter-not-enabled']);
@@ -59,7 +60,7 @@ export function conversion(spec) {
 export const contextEntry = (spec) => shape(spec, { allowed: { ref: elementRange, fields: keys(1) }, required: ['ref', 'fields'] }, '');
 
 export const OPERATORS = Object.freeze(['and', 'or', 'not', 'is-present', 'state-of', 'eq', 'ne', 'lt', 'le', 'gt', 'ge', 'add', 'sub', 'time-diff', 'convert', 'if', 'count', 'select']);
-export const REF_KINDS = Object.freeze(['input', 'parameter', 'conversion']);
+export const REF_KINDS = Object.freeze(['input', 'parameter', 'conversion', TIME_REF]);
 const MAX_DEPTH = 100; // stack safety only; the run-time limit is executionProfile.maxDepth
 
 // A closed expression tree: operator, reference or literal nodes. No number can be built. Arity, type fit and unknown ids stay with the validator.
@@ -72,7 +73,7 @@ export const exprWith = (operators, refKinds) => {
     const child = (y, r) => exprAt(y, r, depth + 1);
     const allowed = {
       op: { op: oneOf(operators), args: (x, q) => list(x, q, 1, child) },
-      ref: { ref: oneOf(refKinds), id: keyText },
+      ref: v.ref === TIME_REF ? { ref: oneOf(refKinds) } : { ref: oneOf(refKinds), id: keyText },
       literal: { literal: (x, q) => { need(typeof x === 'boolean' || typeof x === 'string', q); return x; } },
     }[kind];
     return shape(v, { closed: true, allowed, required: Object.keys(allowed) }, p);
@@ -83,6 +84,7 @@ export const expr = exprWith(OPERATORS, REF_KINDS);
 export const input = (id) => expr({ ref: 'input', id });
 export const param = (id) => expr({ ref: 'parameter', id });
 export const conv = (id) => expr({ ref: 'conversion', id });
+export const runTime = () => expr({ ref: TIME_REF });
 export const lit = (literal) => expr({ literal });
 export const op = (name, ...args) => expr({ op: name, args });
 

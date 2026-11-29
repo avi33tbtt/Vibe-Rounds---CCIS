@@ -25,6 +25,8 @@ import { canonicalize, checksumOf } from './ccis-compile.js';
 
 export const ENGINE = Object.freeze({ name: 'ccis-exec', version: '0.1.0' });
 export const OPERATOR_SET = Object.freeze({ name: 'ccis-core-ops', version: '0.2.0' });
+// The one reserved reference name for the run's evaluation time (ED-142). Analytics only; a rule pack refuses it.
+export const TIME_REF = 'evaluation-time';
 export const RUNTIME_LIMIT_FIELDS = Object.freeze(['maxSteps', 'maxDepth', 'maxOutputBytes']);
 export const UNKNOWN_KIND = Object.freeze(['input', 'parameter']);
 
@@ -63,6 +65,7 @@ export const EXEC_REFUSALS = Object.freeze([
   ['X-016', 'A select is not a valid membership test or table row for its output.'],
   ['X-017', 'An operator needs a newer operator-set version than the package declares.'],
   ['X-018', 'A coalesce has a literal argument, which could turn an unknown into a value.'],
+  ['X-019', 'The evaluation-time reference is used but no valid evaluation time was supplied.'],
 ].map(([id, meaning]) => Object.freeze({ id, meaning })));
 const MEANING = new Map(EXEC_REFUSALS.map((r) => [r.id, r.meaning]));
 const refusalOf = (id) => ({ id, meaning: MEANING.get(id) });
@@ -147,6 +150,7 @@ export function prepareAnalytic({ analytic, checksum, runtime } = {}) {
       return;
     }
     if (Object.hasOwn(e, 'ref')) {
+      if (e.ref === 'evaluation-time') { if (Object.keys(e).length !== 1) add('X-012', output, path); return; }
       if (typeof e.id !== 'string' || !['input', 'parameter', 'conversion'].includes(e.ref)) { add('X-012', output, path); return; }
       const declared = e.ref === 'input' ? inputs.has(e.id) : e.ref === 'parameter' ? paramKind.has(e.id) : convs.has(e.id);
       if (!declared) { add('X-004', output, path); return; }
@@ -284,7 +288,7 @@ function compareKnown(op, a, b) {
   return x >= y;
 }
 
-export function evaluateOutput({ prepared, outputId, inputs, parameters } = {}) {
+export function evaluateOutput({ prepared, outputId, inputs, parameters, evaluationTime } = {}) {
   try {
     if (!isObj(prepared) || !PREPARED.has(prepared)) fail('X-012');
     const tree = prepared.trees.find((t) => t.output === outputId);
@@ -298,6 +302,10 @@ export function evaluateOutput({ prepared, outputId, inputs, parameters } = {}) 
     const tick = () => { steps += 1; if (steps > maxSteps) fail('X-009'); };
 
     const refValue = (e) => {
+      if (e.ref === 'evaluation-time') {
+        if (!isObj(evaluationTime) || evaluationTime.t !== 'instant' || !Number.isSafeInteger(evaluationTime.ms)) fail('X-019');
+        return { t: 'instant', ms: evaluationTime.ms };
+      }
       if (e.ref === 'input') {
         const b = inMap.get(e.id);
         if (b.state !== 'present') return unknownOf([{ kind: 'input', id: e.id, state: b.state }]);

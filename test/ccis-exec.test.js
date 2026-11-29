@@ -45,7 +45,7 @@ const refusalOf = (expr, inputs, parameters) => { const r = run(base({ o: expr }
 
 // ---------------------------------------------------------------------------------------------
 test('catalogue and constants', () => {
-  assert.deepEqual(EXEC_REFUSALS.map((r) => r.id), Array.from({ length: 18 }, (_, i) => `X-${String(i + 1).padStart(3, '0')}`));
+  assert.deepEqual(EXEC_REFUSALS.map((r) => r.id), Array.from({ length: 19 }, (_, i) => `X-${String(i + 1).padStart(3, '0')}`));
   assert.ok(EXEC_REFUSALS.every((r) => r.meaning.endsWith('.') && Object.isFrozen(r)));
   assert.equal(WHITELIST_OPS.length, 21);
   assert.equal(IMPLEMENTED_OPS.length, 21); // row 3.4: every whitelisted operator is implemented

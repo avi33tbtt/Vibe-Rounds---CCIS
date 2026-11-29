@@ -8,6 +8,13 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-011 (2026-11-29): reserved reference `evaluation-time` (0.2.0)
+
+- **Requirements affected:** CCIS-REQ-063 (the executor stays pure: evaluation time is an input); CCIS-REQ-019 (the amendment rule applied).
+- **Change:** Analytics expressions may use the leaf `{ "ref": "evaluation-time" }` (no id), which reads as an instant for `time-diff`. The analytics schema, the SDK (`runTime`), the validator typing and the executor accept it; `evaluateOutput` takes an optional `evaluationTime` instant, and a run that uses the reference without a valid one is refused (X-019). Additive in 0.2.0: an artefact that does not use it is byte-identical. A rule pack still refuses it.
+- **Reason:** Monitoring-gap analytics (rows E6, E8, E10) need the time since a record; the engine could not read the evaluation time.
+- **Raised by:** row E6a1 (`plan-chunks/chunk-E6a1-ccis-evaluation-time-language.md` in the Studio repo). The binder wiring is row E6a2.
+
 ## A-010 (2026-11-29): binder reads numeric records (0.2.0)
 
 - **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder only.

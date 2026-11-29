@@ -1,4 +1,30 @@
 {
+  "analytics": [
+    {
+      "ref": {
+        "id": "core.vitals-documentation-completeness",
+        "range": "^0.1.0",
+        "type": "analytics-package"
+      },
+      "requirement": "optional"
+    },
+    {
+      "ref": {
+        "id": "ckd.kidney-function-completeness",
+        "range": "^0.1.0",
+        "type": "analytics-package"
+      },
+      "requirement": "optional"
+    },
+    {
+      "ref": {
+        "id": "ckd.kidney-function-monitoring-gap",
+        "range": "^0.1.0",
+        "type": "analytics-package"
+      },
+      "requirement": "optional"
+    }
+  ],
   "contexts": [
     {
       "elements": [
@@ -188,6 +214,21 @@
       {
         "id": "ckd.kidney-function",
         "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "core.vitals-documentation-completeness",
+        "type": "analytics-package",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ckd.kidney-function-completeness",
+        "type": "analytics-package",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ckd.kidney-function-monitoring-gap",
+        "type": "analytics-package",
         "version": "0.1.0"
       }
     ],

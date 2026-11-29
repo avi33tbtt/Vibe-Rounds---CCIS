@@ -39,7 +39,7 @@ export const DC_ORDER = [
 export const ECO_ORDER = [
   'core.presentation', 'core.examination', 'core.assessment-plan', 'core.vitals', 'core.fluid-balance', 'core.event-times',
   'dm.core', 'dm.glycaemic-monitoring', 'ckd.core', 'ckd.kidney-function', 'htn.core',
-].map((id) => `${id}.element.json`).concat(['core.vitals-documentation-completeness.analytics.json', 'basic-emr.pathway.json', 'dm.pathway.json', 'ckd.pathway.json', 'dm-ckd.group.json', 'dm-ckd.pathway.json']);
+].map((id) => `${id}.element.json`).concat(['core.vitals-documentation-completeness', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap', 'ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap'].map((id) => `${id}.analytics.json`).concat(['basic-emr.pathway.json', 'dm.pathway.json', 'ckd.pathway.json', 'dm-ckd.group.json', 'dm-ckd.pathway.json']));
 export const SETS = {
   snake: { order: ORDER, ex: EX, fix: FIX, dir: MARKET_DIR },
   ecosystem: { order: ECO_ORDER, ex: new URL('../ccis/examples/ecosystem/', import.meta.url), fix: null, dir: new URL('../market-ecosystem/', import.meta.url) },

@@ -1,4 +1,30 @@
 {
+  "analytics": [
+    {
+      "ref": {
+        "id": "core.vitals-documentation-completeness",
+        "range": "^0.1.0",
+        "type": "analytics-package"
+      },
+      "requirement": "optional"
+    },
+    {
+      "ref": {
+        "id": "dm.glycaemic-documentation-completeness",
+        "range": "^0.1.0",
+        "type": "analytics-package"
+      },
+      "requirement": "optional"
+    },
+    {
+      "ref": {
+        "id": "dm.glycaemic-monitoring-gap",
+        "range": "^0.1.0",
+        "type": "analytics-package"
+      },
+      "requirement": "optional"
+    }
+  ],
   "contexts": [
     {
       "elements": [
@@ -188,6 +214,21 @@
       {
         "id": "dm.glycaemic-monitoring",
         "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "core.vitals-documentation-completeness",
+        "type": "analytics-package",
+        "version": "0.1.0"
+      },
+      {
+        "id": "dm.glycaemic-documentation-completeness",
+        "type": "analytics-package",
+        "version": "0.1.0"
+      },
+      {
+        "id": "dm.glycaemic-monitoring-gap",
+        "type": "analytics-package",
         "version": "0.1.0"
       }
     ],

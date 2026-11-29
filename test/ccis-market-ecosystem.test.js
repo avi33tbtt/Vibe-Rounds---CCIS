@@ -14,9 +14,9 @@ const walk = (d, base = '') => readdirSync(d, { withFileTypes: true }).flatMap((
 });
 const index = () => JSON.parse(text(new URL('index.json', dir)));
 const quiet = (f) => { const e = console.error, l = console.log; console.error = console.log = () => {}; try { return f(); } finally { console.error = e; console.log = l; } };
-const IDS = ['core.presentation', 'core.examination', 'core.assessment-plan', 'core.vitals', 'core.fluid-balance', 'core.event-times', 'dm.core', 'dm.glycaemic-monitoring', 'ckd.core', 'ckd.kidney-function', 'htn.core', 'core.vitals-documentation-completeness', 'basic-emr', 'dm', 'ckd', 'dm-ckd.group', 'dm-ckd'];
+const IDS = ['core.presentation', 'core.examination', 'core.assessment-plan', 'core.vitals', 'core.fluid-balance', 'core.event-times', 'dm.core', 'dm.glycaemic-monitoring', 'ckd.core', 'ckd.kidney-function', 'htn.core', 'core.vitals-documentation-completeness', 'dm.glycaemic-documentation-completeness', 'dm.glycaemic-monitoring-gap', 'ckd.kidney-function-completeness', 'ckd.kidney-function-monitoring-gap', 'basic-emr', 'dm', 'ckd', 'dm-ckd.group', 'dm-ckd'];
 
-test('1 seventeen entries: the ids and versions as listed, all passed, all draft', () => {
+test('1 twenty-one entries: the ids and versions as listed, all passed, all draft', () => {
   const got = buildMarket('ecosystem').index.entries.map((e) => `${e.id}@${e.version}`).sort();
   assert.deepEqual(got, IDS.map((i) => `${i}@0.1.0`).sort());
   for (const e of index().entries) { assert.equal(e.validation.outcome, 'passed', e.id); assert.equal(e.status, 'draft', e.id); }

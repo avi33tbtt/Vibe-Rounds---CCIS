@@ -4,17 +4,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateArtefact } from '../ccis-validator.js';
 import { compareRoutes } from '../ccis-compile.js';
-import { SPEC, ELEMENT_IDS, DM_IDS, build } from '../scripts/build-ecosystem-dm-pathway.js';
+import { SPEC, ELEMENT_IDS, DM_IDS, ANALYTICS_IDS, build } from '../scripts/build-ecosystem-dm-pathway.js';
 import { text } from '../scripts/build-ecosystem-terms.js';
 
 const read = (n) => readFileSync(new URL(`../ccis/examples/ecosystem/${n}`, import.meta.url), 'utf8');
 const file = () => read('dm.pathway.json');
 const path = () => JSON.parse(file());
-const known = () => ELEMENT_IDS.map((id) => JSON.parse(read(`${id}.element.json`)));
+const known = () => [...ELEMENT_IDS.map((id) => JSON.parse(read(`${id}.element.json`))), ...ANALYTICS_IDS.map((id) => JSON.parse(read(`${id}.analytics.json`)))];
 const rules = (r) => r.diagnostics.map((x) => x.ruleId);
 const items = (p) => p.entryForm.sections.flatMap((s) => s.items);
 
-test('1 with the eight elements known: no error and no entryForm, context or reference row', () => {
+test('1 with the eight elements and the analytics known: no error and no entryForm, context or reference row', () => {
   const r = validateArtefact(path(), { known: known() });
   assert.deepEqual(r.diagnostics.filter((x) => x.severity === 'error'), []);
   assert.deepEqual(rules(r).filter((x) => /^CCIS-V5-0(3\d|4[0-7])$|^CCIS-V3-00[45]$/.test(x)), []);
@@ -30,7 +30,7 @@ test('3 manifest, the eight references and ranges, and the one stage match the c
   assert.deepEqual([p.manifest.id, p.manifest.type, p.manifest.version, p.manifest.standard.version, p.manifest.status], ['dm', 'pathway', '0.1.0', '0.2.0', 'draft']);
   assert.equal(ELEMENT_IDS.length, 8);
   assert.deepEqual(p.elements, ELEMENT_IDS.map((id) => ({ id, type: 'contextual-element', range: '0.1.0' })));
-  assert.deepEqual(p.manifest.references, ELEMENT_IDS.map((id) => ({ id, type: 'contextual-element', version: '0.1.0' })));
+  assert.deepEqual(p.manifest.references, [...ELEMENT_IDS.map((id) => ({ id, type: 'contextual-element', version: '0.1.0' })), ...ANALYTICS_IDS.map((id) => ({ id, type: 'analytics-package', version: '0.1.0' }))]);
   assert.equal(p.stages.length, 1);
   assert.deepEqual([p.stages[0].id, p.stages[0].kind], ['documentation', 'report']); // ED-70
 });
@@ -63,9 +63,9 @@ test('6 in memory: a context naming an absent element gives V5-044, an unknown c
   assert.ok(run((p) => { p.elements = p.elements.filter((e) => e.id !== 'dm.core'); }).includes('CCIS-V5-036'));
 });
 
-test('7 no analytics, rules, nodes, transitions or timing; intendedUse says it does not authorise treatment', () => {
+test('7 no rules, nodes, transitions or timing; intendedUse says it does not authorise treatment', () => {
   const p = path();
-  for (const k of ['analytics', 'rules', 'nodes', 'transitions', 'timing']) assert.ok(!(k in p), k);
+  for (const k of ['rules', 'nodes', 'transitions', 'timing']) assert.ok(!(k in p), k);
   assert.match(p.intendedUse, /does not authorise/);
   assert.equal('rules' in SPEC, false);
 });

@@ -571,3 +571,34 @@ export function resolveCompatibility(input) {
   const pathwayEntry = finish({ id: pm.id, type: pm.type, version: pm.version }, undefined, checks, assuranceOf(pm), missingData);
   return { resultForm: RESULT_FORM, compatVersion: COMPAT_VERSION, mode: mode === 'preview' || mode === 'governed' ? mode : null, pathway: pathwayEntry, packages };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Static compatibility (ecosystem row E1, ED-130): a pathway and its analytics packages checked without
+// any patient data, for authoring and catalogue screens. Check 4 (data readiness) is "not-assessed", the
+// outcome never says "needs-data", and no execution policy is attached: a static result is never
+// permission to run. It reuses resolveCompatibility with the context left out and does not change it.
+// ---------------------------------------------------------------------------------------------
+export const STATIC_RESULT_FORM = 'ccis-compatibility-static/1';
+
+function staticEntry(e) {
+  const checks = e.checks.map((c) => (c.check === 4 ? { check: 4, name: CHECK_NAMES[3], state: 'not-assessed', satisfied: [], findings: [] } : c));
+  // Check 4 counts as met for the outcome only; every other check decides as in the full result.
+  const outcome = outcomeOf(checks.map((c) => (c.check === 4 ? { ...c, state: 'met' } : c)));
+  return {
+    ref: e.ref,
+    ...(e.requirement ? { requirement: e.requirement } : {}),
+    outcome,
+    outcomeLabel: OUTCOMES[outcome],
+    checks,
+    satisfied: checks.flatMap((c) => c.satisfied.map((s) => `${c.name}: ${s}`)),
+    missingData: [],
+    needed: [...new Set(checks.flatMap((c) => c.findings.map((f) => f.needs)))],
+    assurance: e.assurance,
+  };
+}
+
+export function resolveStaticCompat(input) {
+  const { pathway, held, runtime, request } = isObj(input) ? input : {};
+  const full = resolveCompatibility({ pathway, held, runtime, request });
+  return { resultForm: STATIC_RESULT_FORM, compatVersion: full.compatVersion, mode: full.mode, pathway: staticEntry(full.pathway), packages: full.packages.map(staticEntry) };
+}

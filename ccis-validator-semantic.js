@@ -236,6 +236,15 @@ export function semanticLayer(doc, kind) {
     if (!isObj(e)) return text(null);
     if (typeof e.ref === 'string') {
       if (e.ref === 'evaluation-time') return text('datetime');
+      if (e.ref === 'record-time') {
+        const x = inputs.get(e.id);
+        if (!x) out.push(diag('error', 'CCIS-V4-003', `${path}/id`, `The computation reads the record time of the input "${e.id}", which is not declared.`, 'Declare the input, or correct the id.'));
+        else {
+          usedInputs.add(e.id);
+          if (x.pick !== 'latest') out.push(diag('error', 'CCIS-V4-003', `${path}/id`, `The record time of the input "${e.id}" is read, but the input does not pick the latest record.`, 'Add "pick": "latest" to the input, or remove the reference.'));
+        }
+        return text('datetime');
+      }
       if (e.ref === 'input') {
         const x = inputs.get(e.id);
         if (!x) {
@@ -387,7 +396,7 @@ export function semanticLayer(doc, kind) {
     const reach = new Set(results.map(([, s]) => s));
     const reads = (e) => {
       if (!isObj(e)) return;
-      if (e.ref === 'input' && inputs.has(e.id)) reach.add(inputs.get(e.id).onMissing);
+      if ((e.ref === 'input' || e.ref === 'record-time') && inputs.has(e.id)) reach.add(inputs.get(e.id).onMissing);
       arr(e.args).forEach(reads);
     };
     reads(c.expr);

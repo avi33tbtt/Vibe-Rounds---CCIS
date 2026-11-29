@@ -27,6 +27,8 @@ export const ENGINE = Object.freeze({ name: 'ccis-exec', version: '0.1.0' });
 export const OPERATOR_SET = Object.freeze({ name: 'ccis-core-ops', version: '0.2.0' });
 // The one reserved reference name for the run's evaluation time (ED-142). Analytics only; a rule pack refuses it.
 export const TIME_REF = 'evaluation-time';
+// The reserved reference to the time of the record a `pick: latest` input chose (ED-143: the record's effective time).
+export const RECORD_TIME_REF = 'record-time';
 export const RUNTIME_LIMIT_FIELDS = Object.freeze(['maxSteps', 'maxDepth', 'maxOutputBytes']);
 export const UNKNOWN_KIND = Object.freeze(['input', 'parameter']);
 
@@ -123,6 +125,7 @@ export function prepareAnalytic({ analytic, checksum, runtime } = {}) {
   if (badLimits) add('X-008', null, 'executionProfile');
 
   const inputs = new Set(doc.inputs.map((i) => i.key));
+  const pickInputs = new Set(doc.inputs.filter((i) => i.pick === 'latest').map((i) => i.key));
   const paramKind = new Map(doc.parameters.map((p) => [p.id, p.kind]));
   const convs = new Set(convList.map((c) => c.id));
   const outputIds = new Set(doc.outputs.map((o) => o.id));
@@ -151,6 +154,12 @@ export function prepareAnalytic({ analytic, checksum, runtime } = {}) {
     }
     if (Object.hasOwn(e, 'ref')) {
       if (e.ref === 'evaluation-time') { if (Object.keys(e).length !== 1) add('X-012', output, path); return; }
+      if (e.ref === 'record-time') {
+        if (typeof e.id !== 'string' || Object.keys(e).length !== 2) add('X-012', output, path);
+        else if (!inputs.has(e.id)) add('X-004', output, path);
+        else if (!pickInputs.has(e.id)) add('X-005', output, path);
+        return;
+      }
       if (typeof e.id !== 'string' || !['input', 'parameter', 'conversion'].includes(e.ref)) { add('X-012', output, path); return; }
       const declared = e.ref === 'input' ? inputs.has(e.id) : e.ref === 'parameter' ? paramKind.has(e.id) : convs.has(e.id);
       if (!declared) { add('X-004', output, path); return; }
@@ -238,6 +247,12 @@ function readValue(v, allowSet = false) {
   return fail('X-014');
 }
 
+// The optional time of a picked record: an instant, nothing else.
+function readTime(t) {
+  if (!isObj(t) || t.t !== 'instant' || !Number.isSafeInteger(t.ms)) fail('X-014');
+  return { t: 'instant', ms: t.ms };
+}
+
 function bindInputs(prepared, inputs) {
   if (!isObj(inputs)) fail('X-014');
   const map = new Map();
@@ -245,11 +260,12 @@ function bindInputs(prepared, inputs) {
     if (!Object.hasOwn(inputs, decl.key)) fail('X-014');
     const b = inputs[decl.key];
     if (!isObj(b) || typeof b.state !== 'string' || !STATES.has(b.state)) fail('X-014');
+    const time = Object.hasOwn(b, 'time') && b.time !== undefined ? readTime(b.time) : undefined;
     if (b.state !== 'present') {
-      if (Object.hasOwn(b, 'value') && b.value !== undefined) fail('X-014');
+      if ((Object.hasOwn(b, 'value') && b.value !== undefined) || time !== undefined) fail('X-014');
       map.set(decl.key, { state: b.state });
     } else if (!Object.hasOwn(b, 'value') || b.value === undefined) map.set(decl.key, { state: 'present', unreadable: true });
-    else map.set(decl.key, { state: 'present', value: readValue(b.value) });
+    else map.set(decl.key, { state: 'present', value: readValue(b.value), ...(time === undefined ? {} : { time }) });
   }
   return map;
 }
@@ -305,6 +321,12 @@ export function evaluateOutput({ prepared, outputId, inputs, parameters, evaluat
       if (e.ref === 'evaluation-time') {
         if (!isObj(evaluationTime) || evaluationTime.t !== 'instant' || !Number.isSafeInteger(evaluationTime.ms)) fail('X-019');
         return { t: 'instant', ms: evaluationTime.ms };
+      }
+      if (e.ref === 'record-time') {
+        const b = inMap.get(e.id);
+        if (b.state !== 'present') return unknownOf([{ kind: 'input', id: e.id, state: b.state }]);
+        if (b.unreadable || b.time === undefined) return unknownOf([{ kind: 'input', id: e.id, state: 'unreadable' }]);
+        return b.time;
       }
       if (e.ref === 'input') {
         const b = inMap.get(e.id);

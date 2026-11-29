@@ -6,7 +6,7 @@
 import { shape, need, list, keyText, textOf, artefactId, semver, manifest, withPath, SdkError } from './ccis-sdk.js';
 import { FIELD_TYPES } from './ccis-sdk-element.js';
 import { elementRange } from './ccis-sdk-pathway.js';
-import { TIME_REF } from './ccis-exec.js';
+import { TIME_REF, RECORD_TIME_REF } from './ccis-exec.js';
 
 export const PARAMETER_KINDS = Object.freeze(['duration', 'choice', 'set', 'criteria']);
 export const NON_VALUE_STATES = Object.freeze(['needs-data', 'indeterminate', 'not-applicable', 'conflict', 'parameter-not-enabled']);
@@ -22,7 +22,7 @@ const rule = (ok) => { if (!ok) throw new SdkError('S-004', ''); };
 // One declared input: which field of which element, its type and what happens when it is missing.
 export function analyticsInput(spec) {
   const i = shape(spec, {
-    allowed: { key: keyText, element: artefactId, field: keyText, type: oneOf(FIELD_TYPES), units, onMissing: oneOf(NON_VALUE_STATES) },
+    allowed: { key: keyText, element: artefactId, field: keyText, type: oneOf(FIELD_TYPES), units, onMissing: oneOf(NON_VALUE_STATES), pick: oneOf(['latest']) },
     required: ['key', 'element', 'field', 'type', 'onMissing'],
   }, '');
   rule(!['quantity', 'integer'].includes(i.type) || 'units' in i);
@@ -60,7 +60,7 @@ export function conversion(spec) {
 export const contextEntry = (spec) => shape(spec, { allowed: { ref: elementRange, fields: keys(1) }, required: ['ref', 'fields'] }, '');
 
 export const OPERATORS = Object.freeze(['and', 'or', 'not', 'is-present', 'state-of', 'eq', 'ne', 'lt', 'le', 'gt', 'ge', 'add', 'sub', 'time-diff', 'convert', 'if', 'count', 'select']);
-export const REF_KINDS = Object.freeze(['input', 'parameter', 'conversion', TIME_REF]);
+export const REF_KINDS = Object.freeze(['input', 'parameter', 'conversion', TIME_REF, RECORD_TIME_REF]);
 const MAX_DEPTH = 100; // stack safety only; the run-time limit is executionProfile.maxDepth
 
 // A closed expression tree: operator, reference or literal nodes. No number can be built. Arity, type fit and unknown ids stay with the validator.
@@ -85,6 +85,7 @@ export const input = (id) => expr({ ref: 'input', id });
 export const param = (id) => expr({ ref: 'parameter', id });
 export const conv = (id) => expr({ ref: 'conversion', id });
 export const runTime = () => expr({ ref: TIME_REF });
+export const recordTime = (id) => expr({ ref: RECORD_TIME_REF, id });
 export const lit = (literal) => expr({ literal });
 export const op = (name, ...args) => expr({ op: name, args });
 

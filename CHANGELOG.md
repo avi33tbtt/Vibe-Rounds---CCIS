@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-012 (2026-11-29): `pick: latest` input and reserved reference `record-time` (0.2.0)
+
+- **Requirements affected:** CCIS-REQ-063 (the executor stays pure: the record time is an input); CCIS-REQ-019 (the amendment rule applied).
+- **Change:** An analytics input may carry `"pick": "latest"`. Analytics expressions may use the leaf `{ "ref": "record-time", "id": "<input key>" }`, which reads as an instant for `time-diff`. The analytics schema, the SDK (`recordTime`), the validator typing (V4-003 when the input is undeclared or has no `pick`) and the executor accept it. `evaluateOutput` takes an optional `time` instant on a present input; without a valid time the reference gives an unknown (`unreadable`), never a number. Additive in 0.2.0: an artefact that does not use it is byte-identical. A rule pack still refuses it. The binder wiring is row E6b2.
+- **Reason:** Monitoring-gap analytics (rows E6, E8, E10) need the time of the latest record of an input.
+- **Raised by:** row E6b1 (`plan-chunks/chunk-E6b1-ccis-latest-record-language.md` in the Studio repo).
+- **Approved:** by the project owner on 2026-11-29, by approving `plan-chunks/chunk-E6b1-ccis-latest-record-language.md` ("do next").
+
 ## A-011 (2026-11-29): reserved reference `evaluation-time` (0.2.0)
 
 - **Requirements affected:** CCIS-REQ-063 (the executor stays pure: evaluation time is an input); CCIS-REQ-019 (the amendment rule applied).

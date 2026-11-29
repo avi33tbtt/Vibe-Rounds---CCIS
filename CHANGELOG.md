@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-013 (2026-11-29): binder picks the latest record for `pick: latest` inputs (0.2.0)
+
+- **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder only.
+- **Change:** For an input declared `"pick": "latest"`, `ccis-bind.js` binds the record with the latest `effective` time and passes that time to the executor, so `record-time` reads it. An unreadable effective time among several records, or a tie for the latest, gives `conflicting` and is never guessed. Entered-in-error records are ignored as before. Inputs without `pick` are unchanged: several records are `conflicting` (D-048). Additive: no existing analytic uses `pick`.
+- **Reason:** monitoring-gap analytics (rows E6, E8, E10) need the time of the latest record.
+- **Raised by:** row E6b2 (`plan-chunks/chunk-E6b2-ccis-latest-record-binder.md` in the Studio repo). Completes the language work of A-012.
+- **Approved:** by the project owner on 2026-11-29, by approving `plan-chunks/chunk-E6b2-ccis-latest-record-binder.md` ("do next").
+
 ## A-012 (2026-11-29): `pick: latest` input and reserved reference `record-time` (0.2.0)
 
 - **Requirements affected:** CCIS-REQ-063 (the executor stays pure: the record time is an input); CCIS-REQ-019 (the amendment rule applied).

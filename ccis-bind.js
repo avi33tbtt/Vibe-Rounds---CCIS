@@ -94,6 +94,44 @@ export function instantOf(t) {
 // Context to inputs
 // ---------------------------------------------------------------------------------------------
 
+// One record bound to one input (shared by the single-record and the picked-latest cases).
+function bindRecord(inp, o) {
+  if (o.state !== undefined) {
+    if (!EXPLICIT_STATES.has(o.state)) fail('B-004');
+    return { state: o.state };
+  }
+  if (inp.type === 'datetime') {
+    if (o.kind !== 'datetime') fail('B-004');
+    const ms = instantOf(o.value);
+    return ms === null ? { state: 'present' } : { state: 'present', value: { t: 'instant', ms } };
+  }
+  if (inp.type === 'code') {
+    if (o.kind !== 'code' || !isObj(o.value) || typeof o.value.code !== 'string') fail('B-004');
+    return { state: 'present', value: { t: 'text', v: o.value.code } };
+  }
+  if (inp.type === 'integer' || inp.type === 'quantity') {
+    if (o.kind !== inp.type) fail('B-004');
+    if (inp.type === 'integer' ? !Number.isInteger(o.value) : typeof o.value !== 'number' || !Number.isFinite(o.value)) fail('B-004');
+    const declared = Array.isArray(inp.units) ? inp.units : [];
+    let unit = o.unit;
+    if (unit === undefined && inp.type === 'integer' && declared.length === 1) [unit] = declared; // the one declared unit; never invented (ED-138)
+    if (typeof unit !== 'string' || !declared.includes(unit)) fail('B-004');
+    return { state: 'present', value: { t: 'number', v: o.value, unit } };
+  }
+  return fail('B-005');
+}
+
+// `pick: latest` (E6b2): the record with the latest effective time (ED-143). An unreadable time or a tie for the latest is
+// conflicting, never guessed (ED-144). Returns the record to bind, or null for conflicting.
+function latestOf(found) {
+  const times = found.map((o) => instantOf(o.effective));
+  if (found.length === 1) return { o: found[0], ms: times[0] };
+  if (found.length > 1 && times.some((t) => t === null)) return null;
+  const top = Math.max(...times.map((t) => t ?? -Infinity));
+  const at = times.flatMap((t, i) => (t === top ? [i] : []));
+  return at.length === 1 ? { o: found[at[0]], ms: times[at[0]] } : null;
+}
+
 function readContext(analytic, context) {
   if (!isObj(context) || context.contextForm !== CONTEXT_FORM || !Array.isArray(context.observations)) fail('B-002');
   const inputs = {};
@@ -103,29 +141,15 @@ function readContext(analytic, context) {
     const found = context.observations.filter((o) => isObj(o) && isObj(o.concept) && o.concept.id === concept && o.status !== 'entered-in-error');
     let bound;
     if (found.length === 0) bound = { state: 'absent' };
-    else if (found.length > 1) bound = { state: 'conflicting' };
-    else {
-      const o = found[0];
-      if (o.state !== undefined) {
-        if (!EXPLICIT_STATES.has(o.state)) fail('B-004');
-        bound = { state: o.state };
-      } else if (inp.type === 'datetime') {
-        if (o.kind !== 'datetime') fail('B-004');
-        const ms = instantOf(o.value);
-        bound = ms === null ? { state: 'present' } : { state: 'present', value: { t: 'instant', ms } };
-      } else if (inp.type === 'code') {
-        if (o.kind !== 'code' || !isObj(o.value) || typeof o.value.code !== 'string') fail('B-004');
-        bound = { state: 'present', value: { t: 'text', v: o.value.code } };
-      } else if (inp.type === 'integer' || inp.type === 'quantity') {
-        if (o.kind !== inp.type) fail('B-004');
-        if (inp.type === 'integer' ? !Number.isInteger(o.value) : typeof o.value !== 'number' || !Number.isFinite(o.value)) fail('B-004');
-        const declared = Array.isArray(inp.units) ? inp.units : [];
-        let unit = o.unit;
-        if (unit === undefined && inp.type === 'integer' && declared.length === 1) [unit] = declared; // the one declared unit; never invented (ED-138)
-        if (typeof unit !== 'string' || !declared.includes(unit)) fail('B-004');
-        bound = { state: 'present', value: { t: 'number', v: o.value, unit } };
-      } else fail('B-005');
-    }
+    else if (inp.pick === 'latest') {
+      const l = latestOf(found);
+      if (l === null) bound = { state: 'conflicting' };
+      else {
+        bound = bindRecord(inp, l.o);
+        if (bound.state === 'present' && bound.value !== undefined && l.ms !== null) bound.time = { t: 'instant', ms: l.ms };
+      }
+    } else if (found.length > 1) bound = { state: 'conflicting' };
+    else bound = bindRecord(inp, found[0]);
     inputs[inp.key] = bound;
     readings[inp.key] = { state: bound.state, unreadable: bound.state === 'present' && bound.value === undefined };
   }

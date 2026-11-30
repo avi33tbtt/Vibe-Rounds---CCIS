@@ -54,5 +54,5 @@ test('7 the word due appears only in the key and the label', () => {
 test('8 rebuild is byte identical and the id is new', () => {
   assert.equal(text(build()), text(build()));
   assert.ok(!ELEMENTS.some((e) => e.id === ELEMENT.id));
-  assert.equal(readdirSync(dir).filter((n) => n.startsWith('core.follow-up')).length, 1);
+  assert.equal(readdirSync(dir).filter((n) => n.startsWith('core.follow-up.')).length, 1);
 });

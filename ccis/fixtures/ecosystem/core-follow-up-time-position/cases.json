@@ -1,0 +1,174 @@
+{
+  "note": "Synthetic cases only. Every time is a test input: none is a clinical value or a suggestion. Evaluation time 2026-03-02T12:00:00Z. Expected labels are worked by hand: the recorded time at or before the evaluation time is reached (equal is reached); after it is not reached. A missing, unknown, not collected, not applicable, tied or unreadable record, gives indeterminate. A run with no evaluation time is refused (B-003).",
+  "evaluationTime": "2026-03-02T12:00:00Z",
+  "cases": [
+    {
+      "class": "normal",
+      "case": "ten-days-after",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "value": "2026-03-12T12:00:00Z"
+        }
+      ],
+      "expect": {
+        "followUpTimePosition": "recorded-time-not-reached"
+      },
+      "tests": "Recorded time 10 days after the evaluation time: not reached."
+    },
+    {
+      "class": "normal",
+      "case": "ten-days-before",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "value": "2026-02-20T12:00:00Z"
+        }
+      ],
+      "expect": {
+        "followUpTimePosition": "recorded-time-reached"
+      },
+      "tests": "Recorded time 10 days before the evaluation time: reached."
+    },
+    {
+      "class": "normal",
+      "case": "latest-by-time-not-order",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "value": "2026-03-12T12:00:00Z"
+        },
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": "2026-02-20T12:00:00Z"
+        }
+      ],
+      "expect": {
+        "followUpTimePosition": "recorded-time-reached"
+      },
+      "tests": "The latest record by effective time (03-02) holds 02-20, which is before the evaluation time, whatever the order of the records."
+    },
+    {
+      "class": "boundary",
+      "case": "equal",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "value": "2026-03-02T12:00:00Z"
+        }
+      ],
+      "expect": {
+        "followUpTimePosition": "recorded-time-reached"
+      },
+      "tests": "Recorded time equal to the evaluation time is reached."
+    },
+    {
+      "class": "boundary",
+      "case": "one-minute-after",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "value": "2026-03-02T12:01:00Z"
+        }
+      ],
+      "expect": {
+        "followUpTimePosition": "recorded-time-not-reached"
+      },
+      "tests": "One minute after the evaluation time is not reached."
+    },
+    {
+      "class": "missing",
+      "case": "absent",
+      "records": [],
+      "expect": {
+        "followUpTimePosition": "indeterminate"
+      },
+      "tests": "No record gives indeterminate."
+    },
+    {
+      "class": "missing",
+      "case": "not-collected",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "state": "not-collected"
+        }
+      ],
+      "expect": {
+        "followUpTimePosition": "indeterminate"
+      },
+      "tests": "A not-collected record gives indeterminate."
+    },
+    {
+      "class": "conflicting",
+      "case": "tie-for-latest",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "value": "2026-03-12T12:00:00Z"
+        },
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "value": "2026-02-20T12:00:00Z"
+        }
+      ],
+      "expect": {
+        "followUpTimePosition": "indeterminate"
+      },
+      "tests": "Two records with the same latest effective time and different values: never guessed."
+    },
+    {
+      "class": "out-of-scope",
+      "case": "not-applicable",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "state": "not-applicable"
+        }
+      ],
+      "expect": {
+        "followUpTimePosition": "indeterminate"
+      },
+      "tests": "A stated not-applicable record gives indeterminate, never reached or not reached."
+    },
+    {
+      "class": "unreadable-time",
+      "case": "unreadable-recorded-time",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "value": "next week"
+        }
+      ],
+      "expect": {
+        "followUpTimePosition": "indeterminate"
+      },
+      "tests": "A recorded time that cannot be read gives indeterminate."
+    },
+    {
+      "class": "no-evaluation-time",
+      "case": "no-evaluation-time",
+      "records": [
+        {
+          "key": "followUpDueTime",
+          "effective": "2026-03-01T00:00:00Z",
+          "value": "2026-03-12T12:00:00Z"
+        }
+      ],
+      "noEvaluationTime": true,
+      "expectRefusal": "B-003",
+      "tests": "A run with no evaluation time is refused by the binder (B-003): no label and no output."
+    }
+  ]
+}

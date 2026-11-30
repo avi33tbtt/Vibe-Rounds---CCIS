@@ -1,0 +1,130 @@
+{
+  "computation": [
+    {
+      "expr": {
+        "args": [
+          {
+            "args": [
+              {
+                "ref": "evaluation-time"
+              },
+              {
+                "id": "followUpDueTime",
+                "ref": "input"
+              }
+            ],
+            "op": "ge"
+          },
+          {
+            "literal": "recorded-time-reached"
+          },
+          {
+            "literal": "recorded-time-not-reached"
+          }
+        ],
+        "op": "if"
+      },
+      "output": "followUpTimePosition"
+    }
+  ],
+  "context": [
+    {
+      "fields": [
+        "followUpDueTime"
+      ],
+      "ref": {
+        "id": "core.follow-up",
+        "range": "^0.1.0",
+        "type": "contextual-element"
+      }
+    }
+  ],
+  "conversions": [],
+  "evidence": {
+    "sources": [],
+    "statement": "No evidence is claimed. None has been reviewed."
+  },
+  "executionProfile": {
+    "maxDepth": 24,
+    "maxOutputBytes": 65536,
+    "maxSteps": 1000
+  },
+  "inputs": [
+    {
+      "element": "core.follow-up",
+      "field": "followUpDueTime",
+      "key": "followUpDueTime",
+      "onMissing": "indeterminate",
+      "pick": "latest",
+      "type": "datetime"
+    }
+  ],
+  "intendedUsers": [
+    "Local reviewers of care processes"
+  ],
+  "interpretation": {
+    "meaning": "Whether the recorded follow-up time is at or before the evaluation time (recorded-time-reached; equal is reached) or after it (recorded-time-not-reached). A missing, unknown, not collected, not applicable, tied or unreadable record, or no evaluation time, gives indeterminate, never reached and never not reached.",
+    "prohibited": [
+      "Do not read either label as overdue, missed care, a duty, or a statement that follow-up is needed or has happened.",
+      "Do not read either label as normal, abnormal or a diagnosis.",
+      "Do not use any output as a recommendation, alert or order."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "No interval, schedule or default is part of this package. The recorded time is whatever was written down; nothing here says when follow-up should happen.",
+      "Only the latest record is read, by its effective time. Two records with the same latest time, or a missing, unknown, not collected or not applicable record, give indeterminate: unknown is never read as reached or not reached.",
+      "A recorded time that cannot be read, or a run with no evaluation time, gives indeterminate. Nothing is guessed."
+    ],
+    "statement": "Describes where a written-down time sits against the evaluation time. It is not decision support, not a reminder and not an alert."
+  },
+  "manifest": {
+    "id": "core.follow-up-recorded-time-position",
+    "name": "Follow-up: where the recorded follow-up time sits against the evaluation time",
+    "publisher": {
+      "name": "Synthetic test publisher"
+    },
+    "references": [
+      {
+        "id": "core.follow-up",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      }
+    ],
+    "standard": {
+      "version": "0.2.0"
+    },
+    "status": "draft",
+    "type": "analytics-package",
+    "version": "0.1.0"
+  },
+  "operatorSet": {
+    "name": "ccis-core-ops",
+    "version": "0.2.0"
+  },
+  "outputs": [
+    {
+      "carries": [
+        "warnings",
+        "limitations",
+        "missingDataNotes"
+      ],
+      "id": "followUpTimePosition",
+      "kind": "classification",
+      "labels": [
+        "recorded-time-not-reached",
+        "recorded-time-reached"
+      ],
+      "states": [
+        "indeterminate"
+      ]
+    }
+  ],
+  "parameters": [],
+  "population": "Any case with the follow-up element applied. Narrowing is for the local clinician to declare.",
+  "provenance": {
+    "basis": "None. No clinical source and no clinical review (ED-2 pending).",
+    "origin": "Synthetic demonstration for the prototype (row 5.2c1)."
+  },
+  "question": "For this case, is the recorded follow-up time at or before the evaluation time, or after it?"
+}

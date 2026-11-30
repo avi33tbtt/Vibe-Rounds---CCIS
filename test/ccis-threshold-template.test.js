@@ -14,7 +14,7 @@ const fileText = readFileSync(new URL('core.vitals-temperature-vs-limit.analytic
 const doc = JSON.parse(fileText);
 const element = JSON.parse(readFileSync(new URL('core.vitals.element.json', eco), 'utf8'));
 const fx = JSON.parse(readFileSync(new URL('../ccis/fixtures/ecosystem/core-vitals-temperature-vs-limit/cases.json', import.meta.url), 'utf8'));
-const PINNED = 'sha256:ee98724ffb5d7b0ccc373d0de3e5eba55c831e1d37a12af4a1ca5eb2f6d5690c';
+const PINNED = 'sha256:a098918cced59324b49fe9a633079c9a9f4352ce46e1fb64f2156c371cc07d0a';
 const sorted = (v) => (Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v);
 const walk = (v, fn) => { fn(v); if (Array.isArray(v)) v.forEach((x) => walk(x, fn)); else if (v && typeof v === 'object') Object.values(v).forEach((x) => walk(x, fn)); };
 const prep = prepareAnalytic({ analytic: doc, checksum: checksumOf(canonicalize(doc).text), runtime: { limits: { maxSteps: 1000, maxDepth: 24, maxOutputBytes: 65536 } } });
@@ -47,15 +47,16 @@ test('5.1b: exact element pin; the input is the element quantity field and picks
   assert.deepEqual([doc.manifest.id, doc.manifest.standard.version, doc.operatorSet.version, doc.manifest.status], ['core.vitals-temperature-vs-limit', '0.2.0', '0.2.0', 'draft']);
 });
 
-test('5.1b: the limit is disabled with no value, default or suggestion; the tree has no number; only whitelisted operators; no conversion', () => {
+test('5.1b: the limit is disabled with no value, default or suggestion; the tree has no number; only whitelisted operators; the one conversion is degF to Cel', () => {
   assert.equal(doc.parameters.length, 1);
   const [p] = doc.parameters;
-  assert.deepEqual([p.id, p.kind, p.enabledByDefault, p.units], ['limit', 'quantity', false, ['Cel']]);
+  assert.deepEqual([p.id, p.kind, p.enabledByDefault, p.units], ['limit', 'quantity', false, ['Cel', '[degF]']]);
   for (const k of ['value', 'default', 'suggested', 'suggestion', 'amount']) assert.equal(k in p, false, k);
   const ops = new Set();
   walk(doc.computation, (v) => { if (typeof v === 'number') assert.fail('number in tree'); if (v && typeof v === 'object' && 'op' in v) ops.add(v.op); });
   assert.ok([...ops].every((o) => WHITELIST_OPS.includes(o)));
-  assert.equal(doc.conversions, undefined);
+  assert.deepEqual(doc.conversions.map((c) => [c.id, c.kind, c.from, c.to]), [['degfToCel', 'linear', '[degF]', 'Cel']]);
+  assert.ok(ops.has('convert'));
 });
 
 test('5.1b: normal and boundary classes: below, above, latest of two, equal is at-or-above, 29.9 is below, the lowest limit is accepted', () => {
@@ -64,20 +65,23 @@ test('5.1b: normal and boundary classes: below, above, latest of two, equal is a
   assert.equal(ofClass('boundary').length, 3);
 });
 
-test('5.1b: missing, conflicting and out-of-scope classes: never below-limit; the limit not supplied is parameter-not-enabled', () => {
-  checkAll(ofClass('missing', 'conflicting', 'out-of-scope'));
+test('5.1b: missing, conflicting, out-of-scope and unit-conversion classes: never below-limit when unknown; a degF limit is converted (86 degF is exactly 30 Cel; 32 and 212 are the range ends)', () => {
+  checkAll(ofClass('missing', 'conflicting', 'out-of-scope', 'unit-conversion'));
+  assert.equal(ofClass('unit-conversion').length, 5);
   const states = new Set(ofClass('missing', 'conflicting', 'out-of-scope').map((c) => c.expect.tempVsLimit));
   assert.deepEqual([...states].sort(), ['indeterminate', 'parameter-not-enabled']);
-  assert.deepEqual([...new Set(fx.cases.map((c) => c.class))].sort(), ['boundary', 'conflicting', 'missing', 'normal', 'out-of-scope']);
+  assert.deepEqual([...new Set(fx.cases.map((c) => c.class))].sort(), ['boundary', 'conflicting', 'missing', 'normal', 'out-of-scope', 'unit-conversion']);
 });
 
-test('5.1b: an undeclared unit and an out-of-range or unlisted-unit limit refuse the whole run; the module refuses a value, a default, a suggestion, an enabled limit and a field that is not a quantity', () => {
+test('5.1b: an undeclared unit and an out-of-range or unlisted-unit limit refuse the whole run; the module refuses a value, a default, a suggestion, an enabled limit, a field that is not a quantity and a mismatched conversion', () => {
   const u = run(fx.undeclaredUnit);
   assert.deepEqual([u.ok, u.refusal.id], [false, fx.undeclaredUnit.refusal]);
   for (const c of fx.suppliedRefusals) { const r = run({ records: [], supplied: c.supplied }); assert.deepEqual([r.ok, r.refusal.id], [false, c.refusal], c.case); }
   const base = temperatureVsLimitSpec(element);
   for (const extra of [{ value: 1 }, { default: 1 }, { suggested: 1 }, { suggestion: 1 }, { amount: 1 }, { enabledByDefault: true }]) refused(() => thresholdAnalytic({ ...base, limit: { ...base.limit, ...extra } }));
   refused(() => thresholdAnalytic({ ...base, field: 'hr' }));
+  const cv = base.conversion;
+  for (const bad of [{ ...base, conversion: undefined }, { ...base, conversion: { ...cv, to: '[degF]', from: 'Cel' } }, { ...base, conversion: { ...cv, from: 'K' } }, { ...base, conversion: { ...cv, to: 'K' } }, { ...base, limit: { ...base.limit, units: ['Cel'] } }, { ...base, limit: { ...base.limit, units: ['[degF]', 'Cel'] } }]) refused(() => thresholdAnalytic(bad));
   refused(() => thresholdAnalytic({ ...base, field: 'nothere' }));
 });
 

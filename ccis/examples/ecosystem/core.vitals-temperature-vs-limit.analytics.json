@@ -29,8 +29,17 @@
                     "ref": "input"
                   },
                   {
-                    "id": "limit",
-                    "ref": "parameter"
+                    "args": [
+                      {
+                        "id": "limit",
+                        "ref": "parameter"
+                      },
+                      {
+                        "id": "degfToCel",
+                        "ref": "conversion"
+                      }
+                    ],
+                    "op": "convert"
                   }
                 ],
                 "op": "ge"
@@ -60,6 +69,17 @@
         "range": "^0.1.0",
         "type": "contextual-element"
       }
+    }
+  ],
+  "conversions": [
+    {
+      "factor": 0.5555555555555556,
+      "from": "[degF]",
+      "id": "degfToCel",
+      "kind": "linear",
+      "offset": -17.77777777777778,
+      "to": "Cel",
+      "version": "0.1.0"
     }
   ],
   "evidence": {
@@ -98,7 +118,7 @@
     "items": [
       "The limit ships disabled. No limit value is given or suggested by this package; a local clinician supplies and enables it.",
       "Only the latest record is read, by its effective time. Two records with the same latest time, or a missing, unknown or not collected record, give indeterminate.",
-      "A record whose unit is not Cel makes the whole run refuse, so no output is given. No unit conversion is part of this package."
+      "A record whose unit is not Cel makes the whole run refuse, so no output is given; no record is converted. The limit may be supplied in Cel or [degF] and is converted by the declared conversion. No rounding is added, so a value that equals the limit only after conversion could fall on either side."
     ],
     "statement": "Compares one recorded temperature with a limit. It is not decision support and not an alert."
   },
@@ -158,7 +178,8 @@
       "note": "The allowed range is a plausibility bound for entry. It is not a clinical value, not a band and not a suggestion.",
       "suppliedBy": "Local clinician (role, not yet named)",
       "units": [
-        "Cel"
+        "Cel",
+        "[degF]"
       ]
     }
   ],

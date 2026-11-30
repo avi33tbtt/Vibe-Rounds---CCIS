@@ -4,7 +4,7 @@
 // `quantity` limit that is declared, disabled and never given a value here. It writes no file and reads no clock.
 // A numeric limit, default or suggestion in the spec is refused (CCIS-REQ-029); so is a field that is not a `quantity` of the element.
 import { SdkError } from './ccis-sdk.js';
-import { analytics, analyticsInput, parameter, contextEntry, op, input, param, lit } from './ccis-sdk-analytics.js';
+import { analytics, analyticsInput, parameter, contextEntry, conversion, conv, op, input, param, lit } from './ccis-sdk-analytics.js';
 
 const refuse = (path) => { throw new SdkError('S-004', path); };
 const NO_VALUE = ['value', 'default', 'suggested', 'suggestion', 'amount'];
@@ -16,7 +16,14 @@ export function thresholdAnalytic(spec) {
   if (!f || f.type !== 'quantity' || !Array.isArray(f.units) || f.units.length !== 1) refuse('field');
   for (const k of NO_VALUE) if (k in limit) refuse(`limit.${k}`);
   if (limit.enabledByDefault !== undefined) refuse('limit.enabledByDefault');
+  // The limit is compared in the first unit, which is the reading's unit. Another listed unit needs a declared conversion into it, and only then.
+  const { conversion: cv } = spec;
+  if (limit.units[0] !== f.units[0]) refuse('limit.units');
+  const others = limit.units.slice(1);
+  if (others.length > 0 !== (cv !== undefined)) refuse('conversion');
+  if (cv !== undefined && (cv.to !== limit.units[0] || !others.includes(cv.from))) refuse('conversion');
   const [below, atOrAbove] = labels;
+  const limitIn = cv === undefined ? param(limit.id) : op('convert', param(limit.id), conv(cv.id));
   const states = ['parameter-not-enabled', 'indeterminate'];
   return analytics({
     manifest: { ...manifest, publisher: { name: 'Synthetic test publisher' }, references: [{ id: el.id, type: 'contextual-element', version: el.version }], standard: { version: '0.2.0' }, status: 'draft', type: 'analytics-package' },
@@ -27,11 +34,12 @@ export function thresholdAnalytic(spec) {
     context: [contextEntry({ ref: { id: el.id, range: `^${el.version}`, type: 'contextual-element' }, fields: [field] })],
     inputs: [analyticsInput({ key: field, element: el.id, field, type: 'quantity', units: f.units, onMissing: 'indeterminate', pick: 'latest' })],
     parameters: [parameter({ ...limit, kind: 'quantity', enabledByDefault: false, units: limit.units })],
+    conversions: cv === undefined ? [] : [conversion({ ...cv, kind: 'linear' })],
     operatorSet: { name: 'ccis-core-ops', version: '0.2.0' },
     computation: [{
       output: outputId,
       expr: op('if', op('not', op('is-present', param(limit.id))), lit('parameter-not-enabled'),
-        op('if', op('ge', input(field), param(limit.id)), lit(atOrAbove), lit(below))),
+        op('if', op('ge', input(field), limitIn), lit(atOrAbove), lit(below))),
     }],
     outputs: [{ id: outputId, kind: 'classification', labels: [below, atOrAbove], states, carries: ['warnings', 'limitations', 'missingDataNotes'] }],
     interpretation: texts.interpretation,
@@ -48,10 +56,11 @@ export const temperatureVsLimitSpec = (element) => ({
   outputId: 'tempVsLimit',
   labels: ['below-limit', 'at-or-above-limit'],
   manifest: { id: 'core.vitals-temperature-vs-limit', name: 'Vital signs: temperature compared with a local limit', version: '0.1.0' },
+  conversion: { id: 'degfToCel', version: '0.1.0', from: '[degF]', to: 'Cel', factor: 0.5555555555555556, offset: -17.77777777777778 }, // (F - 32) x 5/9, a unit definition
   limit: {
     id: 'limit',
     label: 'Temperature limit',
-    units: ['Cel'],
+    units: ['Cel', '[degF]'],
     allowedRange: { min: 0, max: 100 },
     suppliedBy: 'Local clinician (role, not yet named)',
     note: 'The allowed range is a plausibility bound for entry. It is not a clinical value, not a band and not a suggestion.',
@@ -65,7 +74,7 @@ export const temperatureVsLimitSpec = (element) => ({
       items: [
         'The limit ships disabled. No limit value is given or suggested by this package; a local clinician supplies and enables it.',
         'Only the latest record is read, by its effective time. Two records with the same latest time, or a missing, unknown or not collected record, give indeterminate.',
-        'A record whose unit is not Cel makes the whole run refuse, so no output is given. No unit conversion is part of this package.',
+        'A record whose unit is not Cel makes the whole run refuse, so no output is given; no record is converted. The limit may be supplied in Cel or [degF] and is converted by the declared conversion. No rounding is added, so a value that equals the limit only after conversion could fall on either side.',
       ],
     },
     interpretation: {

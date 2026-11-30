@@ -378,3 +378,4 @@ Max 3 rows per task. Append at the bottom.
 | 2026-12-01 | 5.2d1 | D-367 Population and setting match by exact text only; an artefact with no readable value is left out and counted. The filter reports what is stated, never suitability. |
 | 2026-12-01 | 5.2d2 | D-368 The static compatibility filter assesses pathways only and matches on the pathway-level static outcome; `needs-data` cannot be asked for because check 4 is never assessed statically. |
 | 2026-12-01 | 5.2d2 | D-369 The runtime is a required input (refused if absent) because without it every pathway reads incompatible; the filter module does not import the app's runtime. |
+| 2026-12-01 | 5.2d2 | D-370 The test uses the real `market-ecosystem/` folder as its fixture (4 pathways, 18 other entries) rather than a hand-built market; removing one element file gives the incompatible case. |

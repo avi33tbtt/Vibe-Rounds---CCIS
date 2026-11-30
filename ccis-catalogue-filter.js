@@ -4,6 +4,8 @@
 // Lists only: no ranking, no advice, nothing hidden. An entry with no value for a filtered facet is left out and
 // counted (unmatchedFacet), never treated as a match. An unknown filter key is refused, not ignored.
 
+import { resolveStaticCompat, OUTCOMES } from './ccis-compat.js';
+
 export const FILTER_VERSION = '0.1.0';
 export const TYPES = Object.freeze(['pathway', 'contextual-element', 'element-group', 'analytics-package']);
 export const STATUSES = Object.freeze(['draft', 'reviewed', 'validated', 'deprecated']);
@@ -76,4 +78,24 @@ export function filterByValidatedScope({ market, entries, filters = {} } = {}) {
     if (keys.every((k) => v[k] === filters[k])) out.push(e);
   }
   return { ok: true, entries: out, unmatchedFacet };
+}
+
+// Row 5.2d2: keep pathways whose static compatibility outcome is one asked for. A static outcome is never permission to run.
+export function filterByStaticCompat({ market, entries, runtime, request, outcomes } = {}) {
+  const ok = Object.keys(OUTCOMES).filter((k) => k !== 'needs-data');
+  if (!Array.isArray(outcomes) || outcomes.length === 0 || outcomes.some((o) => !ok.includes(o))) return refuse('CAT-F-008', 'The outcomes asked for are not allowed.');
+  if (!isObj(runtime)) return refuse('CAT-F-009', 'A runtime description is needed.');
+  if (!isObj(market) || !isObj(market.index) || !Array.isArray(market.index.entries) || !isObj(market.files) || (entries !== undefined && !Array.isArray(entries))) return refuse('CAT-F-010', 'The market or the entries are not readable.');
+  const parse = (t) => { try { const d = JSON.parse(t); return isObj(d) && isObj(d.manifest) ? d : null; } catch { return null; } };
+  const held = Object.values(market.files).map(parse).filter(Boolean);
+  const out = [];
+  const outcomeById = {};
+  let notAssessed = 0;
+  for (const e of (entries ?? market.index.entries).filter(isObj)) {
+    const doc = e.type === 'pathway' ? parse(market.files[e.path]) : null;
+    if (!doc) { notAssessed += 1; continue; }
+    const o = resolveStaticCompat({ pathway: doc, held, runtime, request }).pathway.outcome;
+    if (outcomes.includes(o)) { out.push(e); outcomeById[e.id] = o; }
+  }
+  return { ok: true, entries: out, outcomeById, notAssessed };
 }

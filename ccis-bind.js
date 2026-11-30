@@ -27,7 +27,7 @@ import { evaluateOutput } from './ccis-exec.js';
 import { canonicalize } from './ccis-compile.js';
 import { runResult as vResult } from './ccis/validators/ccis-validators.js';
 
-export const BINDER_VERSION = '0.1.1';
+export const BINDER_VERSION = '0.1.2';
 export const WORDING_VERSION = '0.1.0';
 const CONTEXT_FORM = 'ccis-context/1';
 const BASE_UNIT = 'min';
@@ -136,6 +136,17 @@ function latestOf(found) {
   return at.length === 1 ? { o: found[at[0]], ms: times[at[0]] } : null;
 }
 
+// `pick: previous` (row 5.1c2): the second-latest record by effective time. Fewer than two records is absent; an unreadable
+// time, a tie for the latest or a tie for second place is conflicting, never guessed (ED-144). Returns a record, 'absent' or null.
+function previousOf(found) {
+  if (found.length < 2) return 'absent';
+  const times = found.map((o) => instantOf(o.effective));
+  if (times.some((t) => t === null)) return null;
+  const order = times.map((t, i) => [t, i]).sort((a, b) => b[0] - a[0]);
+  if (order[0][0] === order[1][0] || (order.length > 2 && order[1][0] === order[2][0])) return null;
+  return found[order[1][1]];
+}
+
 function readContext(analytic, context) {
   if (!isObj(context) || context.contextForm !== CONTEXT_FORM || !Array.isArray(context.observations)) fail('B-002');
   const inputs = {};
@@ -152,6 +163,9 @@ function readContext(analytic, context) {
         bound = bindRecord(inp, l.o);
         if (bound.state === 'present' && bound.value !== undefined && l.ms !== null) bound.time = { t: 'instant', ms: l.ms };
       }
+    } else if (inp.pick === 'previous') {
+      const p = previousOf(found);
+      bound = p === 'absent' ? { state: 'absent' } : p === null ? { state: 'conflicting' } : bindRecord(inp, p);
     } else if (found.length > 1) bound = { state: 'conflicting' };
     else bound = bindRecord(inp, found[0]);
     inputs[inp.key] = bound;

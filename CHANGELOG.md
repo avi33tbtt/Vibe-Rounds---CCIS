@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-018 (2026-11-30): binder reads `pick: previous` (0.2.0)
+
+- **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder only (CCIS-REQ-019, the amendment rule, applied).
+- **Change:** for an input with `"pick": "previous"` the binder (0.1.2) binds the second-latest record of its field by effective time, with the same typing and unit rules as `latest`. Fewer than two records gives `absent`. An unreadable effective time among two or more records, a tie for the latest, or a tie for second place gives `conflicting`; an order is never guessed. Older ties do not matter. No time is attached. The executor is unchanged. No package uses `previous` yet.
+- **Reason:** a trend (row 5.1c3) compares two readings of one field; A-017 made the second reading declarable but nothing read it.
+- **Raised by:** row 5.1c2 (`plan-chunks/chunk-5.1c2-previous-pick-binder.md`).
+- **Approved:** by the project owner on 2026-11-30, by approving `plan-chunks/chunk-5.1c2-previous-pick-binder.md` ("do next").
+
 ## A-017 (2026-11-30): input member `pick: previous`, declaration side (0.2.0)
 
 - **Requirements affected:** none changed; no requirement text is edited (CCIS-REQ-019, the amendment rule, applied).

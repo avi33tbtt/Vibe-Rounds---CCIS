@@ -22,7 +22,7 @@ const arr = (v) => (Array.isArray(v) ? v : []);
 const text = (v) => (typeof v === 'string' ? v : v === undefined || v === null ? '' : String(v));
 const copy = (v) => JSON.parse(JSON.stringify(v));
 
-function displayOf(item) {
+export function displayOf(item) {
   const v = item.value;
   if (item.kind === 'value') {
     if (!isObj(v) || v.amount === undefined || v.amount === null) return S_NO_VALUE;

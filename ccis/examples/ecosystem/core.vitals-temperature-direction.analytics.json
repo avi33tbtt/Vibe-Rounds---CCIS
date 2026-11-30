@@ -1,0 +1,166 @@
+{
+  "computation": [
+    {
+      "expr": {
+        "args": [
+          {
+            "args": [
+              {
+                "id": "latest",
+                "ref": "input"
+              },
+              {
+                "id": "previous",
+                "ref": "input"
+              }
+            ],
+            "op": "gt"
+          },
+          {
+            "literal": "rose"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "latest",
+                    "ref": "input"
+                  },
+                  {
+                    "id": "previous",
+                    "ref": "input"
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "literal": "fell"
+              },
+              {
+                "literal": "unchanged"
+              }
+            ],
+            "op": "if"
+          }
+        ],
+        "op": "if"
+      },
+      "output": "tempDirection"
+    }
+  ],
+  "context": [
+    {
+      "fields": [
+        "temp"
+      ],
+      "ref": {
+        "id": "core.vitals",
+        "range": "^0.1.0",
+        "type": "contextual-element"
+      }
+    }
+  ],
+  "conversions": [],
+  "evidence": {
+    "sources": [],
+    "statement": "No evidence is claimed. None has been reviewed."
+  },
+  "executionProfile": {
+    "maxDepth": 24,
+    "maxOutputBytes": 65536,
+    "maxSteps": 1000
+  },
+  "inputs": [
+    {
+      "element": "core.vitals",
+      "field": "temp",
+      "key": "latest",
+      "onMissing": "indeterminate",
+      "pick": "latest",
+      "type": "quantity",
+      "units": [
+        "Cel"
+      ]
+    },
+    {
+      "element": "core.vitals",
+      "field": "temp",
+      "key": "previous",
+      "onMissing": "indeterminate",
+      "pick": "previous",
+      "type": "quantity",
+      "units": [
+        "Cel"
+      ]
+    }
+  ],
+  "intendedUsers": [
+    "Local reviewers of care processes"
+  ],
+  "interpretation": {
+    "meaning": "Compared with the previous recorded value, the latest recorded temperature is higher (rose), exactly equal (unchanged) or lower (fell). A missing, unknown, not collected, not applicable, tied or unreadable record gives indeterminate, never unchanged.",
+    "prohibited": [
+      "Do not read any label as improvement, deterioration, normal, abnormal, fever or a diagnosis.",
+      "Do not use any output as a recommendation, alert or order."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "No limit, tolerance or band is given or suggested. Unchanged means exactly equal; no rounding is added.",
+      "Records are ordered by effective time. A tie for latest or for second place, fewer than two records, or a missing, unknown or not collected record gives indeterminate.",
+      "A record whose unit is not Cel makes the whole run refuse, so no output is given; no record is converted."
+    ],
+    "statement": "Compares two recorded temperatures with each other. It is not decision support and not an alert."
+  },
+  "manifest": {
+    "id": "core.vitals-temperature-direction",
+    "name": "Vital signs: temperature compared with the previous recorded value",
+    "publisher": {
+      "name": "Synthetic test publisher"
+    },
+    "references": [
+      {
+        "id": "core.vitals",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      }
+    ],
+    "standard": {
+      "version": "0.2.0"
+    },
+    "status": "draft",
+    "type": "analytics-package",
+    "version": "0.1.0"
+  },
+  "operatorSet": {
+    "name": "ccis-core-ops",
+    "version": "0.2.0"
+  },
+  "outputs": [
+    {
+      "carries": [
+        "warnings",
+        "limitations",
+        "missingDataNotes"
+      ],
+      "id": "tempDirection",
+      "kind": "classification",
+      "labels": [
+        "rose",
+        "unchanged",
+        "fell"
+      ],
+      "states": [
+        "indeterminate"
+      ]
+    }
+  ],
+  "parameters": [],
+  "population": "Any case with the vital signs element applied. Narrowing is for the local clinician to declare.",
+  "provenance": {
+    "basis": "None. No clinical source and no clinical review (ED-2 pending).",
+    "origin": "Synthetic demonstration for the ecosystem prototype (row 5.1c3)."
+  },
+  "question": "For this case, is the latest recorded temperature higher than, equal to or lower than the previous recorded temperature?"
+}

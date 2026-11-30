@@ -1,0 +1,303 @@
+{
+  "note": "Synthetic cases only. Every reading is a test input, not a clinical value. Evaluation time 2026-03-02T12:00:00Z. Expected labels are worked by hand: the latest record by effective time is compared with the one before it; greater is rose, less is fell, exactly equal is unchanged (no rounding, no tolerance); one record, none, a tie for latest or for second place, or a stated not-collected or not-applicable record gives indeterminate, never unchanged. A record whose unit is not Cel refuses the whole run.",
+  "evaluationTime": "2026-03-02T12:00:00Z",
+  "cases": [
+    {
+      "class": "normal",
+      "case": "rose-latest-vs-middle",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 37,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-03T12:00:00Z",
+          "value": 38,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "rose"
+      },
+      "tests": "Three records: the latest (38) is compared with the middle one (37), not the oldest: rose. Order of listing does not matter."
+    },
+    {
+      "class": "normal",
+      "case": "fell-latest-vs-middle",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 40,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 39,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-03T12:00:00Z",
+          "value": 38,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "fell"
+      },
+      "tests": "Latest 38 against the middle 39: fell."
+    },
+    {
+      "class": "normal",
+      "case": "rose-from-two",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 36.5,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 36.6,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "rose"
+      },
+      "tests": "Two records, 36.6 against 36.5: rose."
+    },
+    {
+      "class": "normal",
+      "case": "fell-from-two",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 36.6,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 36.5,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "fell"
+      },
+      "tests": "Two records, 36.5 against 36.6: fell."
+    },
+    {
+      "class": "boundary",
+      "case": "equal-is-unchanged",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 37,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 37,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "unchanged"
+      },
+      "tests": "Exactly equal values: unchanged."
+    },
+    {
+      "class": "boundary",
+      "case": "tiny-difference-is-not-unchanged",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 37,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 37.1,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "rose"
+      },
+      "tests": "No tolerance: 37.1 against 37 is rose, not unchanged."
+    },
+    {
+      "class": "missing",
+      "case": "one-record",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 37,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "indeterminate"
+      },
+      "tests": "One record has no previous: indeterminate, never unchanged."
+    },
+    {
+      "class": "missing",
+      "case": "no-record",
+      "records": [],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "indeterminate"
+      },
+      "tests": "No record: indeterminate."
+    },
+    {
+      "class": "missing",
+      "case": "latest-not-collected",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 37,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "state": "not-collected"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "indeterminate"
+      },
+      "tests": "A stated not-collected latest is not a value: indeterminate."
+    },
+    {
+      "class": "conflicting",
+      "case": "tie-for-latest",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 37,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 38,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "indeterminate"
+      },
+      "tests": "Two different readings share the latest time: indeterminate."
+    },
+    {
+      "class": "conflicting",
+      "case": "tie-for-second-place",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 38,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 37,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "indeterminate"
+      },
+      "tests": "Two different readings share second place: previous is conflicting, indeterminate."
+    },
+    {
+      "class": "out-of-scope",
+      "case": "temperature-not-applicable",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "state": "not-applicable"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "state": "not-applicable"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempDirection": "indeterminate"
+      },
+      "tests": "Stated not-applicable records are not readings: indeterminate, never unchanged."
+    }
+  ],
+  "undeclaredUnit": {
+    "records": [
+      {
+        "key": "temp",
+        "effective": "2026-03-01T12:00:00Z",
+        "value": 37,
+        "unit": "Cel"
+      },
+      {
+        "key": "temp",
+        "effective": "2026-03-02T12:00:00Z",
+        "value": 98.6,
+        "unit": "[degF]"
+      }
+    ],
+    "supplied": {},
+    "refusal": "B-004",
+    "tests": "A record in a unit the element does not declare refuses the whole run, never a guess. No record is converted."
+  }
+}

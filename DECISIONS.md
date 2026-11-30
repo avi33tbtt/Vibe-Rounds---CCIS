@@ -374,3 +374,5 @@ Max 3 rows per task. Append at the bottom.
 | 2026-11-30 | 5.2d | D-363 A missing facet is left out and counted, never a match; an unknown filter key is refused, not ignored. Filtering never ranks or hides warnings. |
 | 2026-11-30 | 5.2d | D-364 `inPathway` follows the pathway's index references one level only; element groups are not expanded. |
 | 2026-11-30 | 5.2d | D-365 `status` filter accepts only the four labels (chunk sentence about unrecognised values dropped as it contradicted the refusal rule); an entry with an unrecognised status simply does not match. |
+| 2026-12-01 | 5.2d1 | D-366 A pathway's `scope` is prose, so population and setting filters read only `manifest.validation` (stated validation scope) from the artefact file; nothing is inferred from `scope`, names or ids. |
+| 2026-12-01 | 5.2d1 | D-367 Population and setting match by exact text only; an artefact with no readable value is left out and counted. The filter reports what is stated, never suitability. |

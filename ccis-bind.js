@@ -27,7 +27,7 @@ import { evaluateOutput } from './ccis-exec.js';
 import { canonicalize } from './ccis-compile.js';
 import { runResult as vResult } from './ccis/validators/ccis-validators.js';
 
-export const BINDER_VERSION = '0.1.0';
+export const BINDER_VERSION = '0.1.1';
 export const WORDING_VERSION = '0.1.0';
 const CONTEXT_FORM = 'ccis-context/1';
 const BASE_UNIT = 'min';
@@ -117,6 +117,10 @@ function bindRecord(inp, o) {
     if (unit === undefined && inp.type === 'integer' && declared.length === 1) [unit] = declared; // the one declared unit; never invented (ED-138)
     if (typeof unit !== 'string' || !declared.includes(unit)) fail('B-004');
     return { state: 'present', value: { t: 'number', v: o.value, unit } };
+  }
+  if (inp.type === 'string') { // row 4.5g.0b: text kept in memory only, as for code; never echoed in results
+    if (o.kind !== 'string' || typeof o.value !== 'string') fail('B-004');
+    return { state: 'present', value: { t: 'text', v: o.value } };
   }
   return fail('B-005');
 }

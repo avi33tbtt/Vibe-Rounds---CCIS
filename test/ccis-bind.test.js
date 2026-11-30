@@ -229,7 +229,7 @@ test('(c) every refusal id is reached once, with a fixed sentence that quotes no
   note(runAnalytic({ prepared: p, context: normalCtx(), supplied: {}, evaluationTime: '2026-11-20T12:00:00' }));
   const kind = normalCtx(); kind.observations.find((o) => o.concept.id === concept('biteTime')).kind = 'code';
   note(runAnalytic({ prepared: p, context: kind, supplied: {}, evaluationTime: T }));
-  const quantity = tiny(INTERVAL.outputs, INTERVAL.computation, INTERVAL.inputs.map((i) => (i.key === 'biteTime' ? { ...i, type: 'string' } : i)));
+  const quantity = tiny(INTERVAL.outputs, INTERVAL.computation, INTERVAL.inputs.map((i) => (i.key === 'biteTime' ? { ...i, type: 'boolean' } : i)));
   note(runAnalytic({ prepared: prep(quantity), context: normalCtx(), supplied: {}, evaluationTime: T }));
   note(runAnalytic({ prepared: p, context: normalCtx(), supplied: { nope: { value: 1 } }, evaluationTime: T }));
   note(runAnalytic({ prepared: p, context: normalCtx(), supplied: { populationScope: { value: 'x' } }, evaluationTime: T }));
@@ -274,7 +274,7 @@ test('(d) same input gives identical bytes; the context, supplied values and pre
 
 test('(d) constants: context form matches the importer; versions and wording table are labelled', () => {
   assert.equal(CONTEXT_FORM, 'ccis-context/1');
-  assert.equal(BINDER_VERSION, '0.1.0');
+  assert.equal(BINDER_VERSION, '0.1.1');
   assert.equal(WORDING.version, '0.1.0');
   assert.deepEqual([...WORDING.analytics], ['snake.bite-to-antivenom-interval', 'snake.clotting-documentation-completeness']);
   assert.equal(Object.isFrozen(WORDING), true);

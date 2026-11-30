@@ -52,6 +52,6 @@ test('E5a: an integer without a unit and two declared units is refused B-004, a 
   assert.deepEqual(refusal(bind(mk('quantity', ['Cel']), { kind: 'quantity', value: 36 })), [false, 'B-004']);
 });
 
-test('E5a: string, boolean and date inputs are still refused B-005', () => {
-  for (const t of ['string', 'boolean', 'date']) assert.deepEqual(refusal(bind(mk(t, undefined), { kind: t, value: 'x' })), [false, 'B-005'], t);
+test('E5a: boolean and date inputs are still refused B-005 (string is read from row 4.5g.0b)', () => {
+  for (const t of ['boolean', 'date']) assert.deepEqual(refusal(bind(mk(t, undefined), { kind: t, value: 'x' })), [false, 'B-005'], t);
 });

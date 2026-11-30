@@ -1,0 +1,75 @@
+{
+  "fields": [
+    {
+      "cardinality": {
+        "max": 1,
+        "min": 0
+      },
+      "constraints": [
+        "The time someone wrote down for follow-up. It is never calculated here. A date without a time stays as given."
+      ],
+      "epistemic": [
+        "absent",
+        "unknown",
+        "not-collected",
+        "not-applicable",
+        "entered-in-error"
+      ],
+      "key": "followUpDueTime",
+      "label": "Recorded follow-up time",
+      "sourceClasses": [
+        "clinician-entered",
+        "imported"
+      ],
+      "timeSemantics": "event-time",
+      "type": "datetime"
+    },
+    {
+      "cardinality": {
+        "max": 1,
+        "min": 0
+      },
+      "constraints": [
+        "Only that an arrangement is written down, never what it is."
+      ],
+      "epistemic": [
+        "absent",
+        "unknown",
+        "not-collected",
+        "not-applicable",
+        "entered-in-error"
+      ],
+      "key": "followUpArranged",
+      "label": "Follow-up arranged (recorded)",
+      "sourceClasses": [
+        "clinician-entered",
+        "imported"
+      ],
+      "type": "boolean"
+    }
+  ],
+  "intent": {
+    "exclusions": [],
+    "population": "Synthetic demo cases only.",
+    "purpose": "Records whether a follow-up is written down and the time recorded for it. It does not say when follow-up should happen.",
+    "rationale": "Recorded values only; no interval, default or schedule rule.",
+    "setting": "Any clinical setting in the synthetic demo."
+  },
+  "manifest": {
+    "id": "core.follow-up",
+    "name": "Follow-up",
+    "publisher": {
+      "name": "Synthetic test publisher"
+    },
+    "standard": {
+      "version": "0.2.0"
+    },
+    "status": "draft",
+    "type": "contextual-element",
+    "version": "0.1.0"
+  },
+  "provenance": {
+    "basis": "Chunk 5.2c0; clinician review pending (ED-2).",
+    "origin": "Synthetic demo content for the ecosystem prototype."
+  }
+}

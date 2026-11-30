@@ -79,7 +79,7 @@
         "properties": {
           "id": { "$ref": "#/$defs/key" },
           "label": { "$ref": "#/$defs/text" },
-          "kind": { "enum": ["duration", "choice", "set", "criteria"] },
+          "kind": { "enum": ["duration", "quantity", "choice", "set", "criteria"] },
           "units": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^\\S+$" } },
           "allowedRange": {
             "type": "object",
@@ -94,7 +94,7 @@
           "note": { "$ref": "#/$defs/text" }
         },
         "allOf": [
-          { "if": { "type": "object", "properties": { "kind": { "const": "duration" } }, "required": ["kind"] }, "then": { "required": ["units", "allowedRange"] } },
+          { "if": { "type": "object", "properties": { "kind": { "enum": ["duration", "quantity"] } }, "required": ["kind"] }, "then": { "required": ["units", "allowedRange"] } },
           { "if": { "type": "object", "properties": { "kind": { "const": "choice" } }, "required": ["kind"] }, "then": { "required": ["allowedChoices"] } },
           { "if": { "type": "object", "properties": { "kind": { "const": "set" } }, "required": ["kind"] }, "then": { "required": ["allowedMembers"] } }
         ]

@@ -261,7 +261,7 @@ export function semanticLayer(doc, kind) {
           return text(null);
         }
         usedParams.add(e.id);
-        if (x.kind === 'duration') return text('quantity', x.units);
+        if (x.kind === 'duration' || x.kind === 'quantity') return text('quantity', x.units);
         return text(x.kind === 'choice' ? 'string' : x.kind);
       }
       const x = convs.get(e.id); // ref: conversion

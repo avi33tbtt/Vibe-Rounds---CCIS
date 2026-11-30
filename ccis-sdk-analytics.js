@@ -8,7 +8,7 @@ import { FIELD_TYPES } from './ccis-sdk-element.js';
 import { elementRange } from './ccis-sdk-pathway.js';
 import { TIME_REF, RECORD_TIME_REF } from './ccis-exec.js';
 
-export const PARAMETER_KINDS = Object.freeze(['duration', 'choice', 'set', 'criteria']);
+export const PARAMETER_KINDS = Object.freeze(['duration', 'quantity', 'choice', 'set', 'criteria']);
 export const NON_VALUE_STATES = Object.freeze(['needs-data', 'indeterminate', 'not-applicable', 'conflict', 'parameter-not-enabled']);
 export const CONVERSION_KINDS = Object.freeze(['linear', 'time-zone']);
 
@@ -40,7 +40,7 @@ export function parameter(spec) {
     },
     required: ['id', 'label', 'kind', 'enabledByDefault', 'suppliedBy'],
   }, '');
-  rule(q.kind !== 'duration' || ('units' in q && 'allowedRange' in q));
+  rule(!['duration', 'quantity'].includes(q.kind) || ('units' in q && 'allowedRange' in q));
   rule(q.kind !== 'choice' || 'allowedChoices' in q);
   rule(q.kind !== 'set' || 'allowedMembers' in q);
   return q;

@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-014 (2026-11-30): parameter kind `quantity`, declaration side (0.2.0)
+
+- **Requirements affected:** CCIS-REQ-008 and CCIS-REQ-029 (applied: a numeric threshold is a parameter that arrives disabled, with units and an allowed range); CCIS-REQ-019 (the amendment rule applied). No requirement text is edited.
+- **Change:** An analytics parameter may have `"kind": "quantity"`. Like `duration` it requires `units` and `allowedRange`, `enabledByDefault` must be `false`, and it carries no value, default or suggestion. The analytics schema, the SDK (`PARAMETER_KINDS`, `parameter`) and the validator typing accept it; the validator types it as a quantity with its units. Nothing reads it at run time yet (row 5.1a2); no package uses it.
+- **Reason:** Threshold templates (row 5.1b) need one number with a unit that a local clinician supplies; `duration`, `choice`, `set` and `criteria` cannot hold it.
+- **Raised by:** row 5.1a1 (`plan-chunks/chunk-5.1a1-quantity-parameter.md`).
+- **Approved:** by the project owner on 2026-11-30, by approving `plan-chunks/chunk-5.1a1-quantity-parameter.md` ("do next").
+
 ## A-013 (2026-11-29): binder picks the latest record for `pick: latest` inputs (0.2.0)
 
 - **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder only.

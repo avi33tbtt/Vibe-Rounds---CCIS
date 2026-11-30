@@ -5,6 +5,7 @@
 // counted (unmatchedFacet), never treated as a match. An unknown filter key is refused, not ignored.
 
 import { resolveStaticCompat, OUTCOMES } from './ccis-compat.js';
+import { statusRecord } from './ccis-catalogue-status.js';
 
 export const FILTER_VERSION = '0.1.0';
 export const TYPES = Object.freeze(['pathway', 'contextual-element', 'element-group', 'analytics-package']);
@@ -98,4 +99,27 @@ export function filterByStaticCompat({ market, entries, runtime, request, outcom
     if (outcomes.includes(o)) { out.push(e); outcomeById[e.id] = o; }
   }
   return { ok: true, entries: out, outcomeById, notAssessed };
+}
+
+// Row 5.2d3a: evidence filter. Lists what an artefact CLAIMS (status) and whether a validated claim is credited. Never says safe.
+// credited:true keeps credited claims; credited:false keeps failed claims; entries making no claim are counted, not matched.
+export function filterByEvidence({ market, entries, filters = {} } = {}) {
+  if (!isObj(filters) || Object.keys(filters).some((k) => k !== 'status' && k !== 'credited')
+    || (Object.hasOwn(filters, 'status') && (typeof filters.status !== 'string' || filters.status === ''))
+    || (Object.hasOwn(filters, 'credited') && typeof filters.credited !== 'boolean')) return refuse('CAT-F-011', 'The evidence filters are not allowed.');
+  if (!isObj(market) || !isObj(market.index) || !Array.isArray(market.index.entries) || !isObj(market.files) || (entries !== undefined && !Array.isArray(entries))) return refuse('CAT-F-012', 'The market or the entries are not readable.');
+  const list = (entries ?? market.index.entries).filter(isObj);
+  const out = [];
+  let unmatchedFacet = 0;
+  for (const e of list) {
+    const r = statusRecord({ market, entry: e });
+    if (!r.ok) { unmatchedFacet += 1; continue; }
+    if (Object.hasOwn(filters, 'status') && r.status !== filters.status) continue;
+    if (Object.hasOwn(filters, 'credited')) {
+      if (r.credited === null) { unmatchedFacet += 1; continue; }
+      if (r.credited !== filters.credited) continue;
+    }
+    out.push(e);
+  }
+  return { ok: true, entries: out, unmatchedFacet };
 }

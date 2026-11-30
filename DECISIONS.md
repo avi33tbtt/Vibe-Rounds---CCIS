@@ -386,3 +386,4 @@ Max 3 rows per task. Append at the bottom.
 | 2026-12-01 | 5.2d3 | D-375 5.2d3 split: 5.2d3a (evidence filter, buildable now through `statusRecord`) and 5.2d3b (decision node, waits for 5.3). |
 | 2026-12-01 | 5.2d3a | D-376 `credited: false` keeps only failed claims; entries that make no claim are counted in `unmatchedFacet`, never matched. |
 | 2026-12-01 | 5.2d3a | D-377 Refusal codes are CAT-F-011 and -012, not -008 and -009 as the chunk said, because 5.2d2 already uses -008 to -010. |
+| 2026-12-01 | 5.2e2 | D-378 Row split: 5.2e2a is the schema field, validator rule V8-003 and CHANGELOG A-019; 5.2e2b is the compat warning. The pointer is documentation only and is not checked against a market in the validator. |

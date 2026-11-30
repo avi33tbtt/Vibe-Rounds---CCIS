@@ -382,3 +382,4 @@ Max 3 rows per task. Append at the bottom.
 | 2026-12-01 | 5.2e | D-371 Row 5.2e split: status labels and the validated-needs-scope rule already exist in the schema and compat module, so 5.2e1 adds only a catalogue-side reading; the deprecation pointer is a schema change and goes to 5.2e2. |
 | 2026-12-01 | 5.2e1 | D-372 A validated claim is credited only when `manifest.validation` is complete and names the entry's exact version (the same rule as `CMP-6-06`); the nine statuses are listed locally and a test compares them with the compat module. |
 | 2026-12-01 | 5.2d3 | D-373 5.2d3 stays TODO but cannot start: it needs 5.3 (decision nodes) and the evidence labels. 5.2e was taken first; use `skip 5.2d3` to make this official. |
+| 2026-12-01 | 5.2e1 | D-374 Compat `STATUSES` is not exported and the compat module is out of scope, so the test compares the nine local labels with the manifest schema's status list instead. |

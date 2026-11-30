@@ -383,3 +383,5 @@ Max 3 rows per task. Append at the bottom.
 | 2026-12-01 | 5.2e1 | D-372 A validated claim is credited only when `manifest.validation` is complete and names the entry's exact version (the same rule as `CMP-6-06`); the nine statuses are listed locally and a test compares them with the compat module. |
 | 2026-12-01 | 5.2d3 | D-373 5.2d3 stays TODO but cannot start: it needs 5.3 (decision nodes) and the evidence labels. 5.2e was taken first; use `skip 5.2d3` to make this official. |
 | 2026-12-01 | 5.2e1 | D-374 Compat `STATUSES` is not exported and the compat module is out of scope, so the test compares the nine local labels with the manifest schema's status list instead. |
+| 2026-12-01 | 5.2d3 | D-375 5.2d3 split: 5.2d3a (evidence filter, buildable now through `statusRecord`) and 5.2d3b (decision node, waits for 5.3). |
+| 2026-12-01 | 5.2d3a | D-376 `credited: false` keeps only failed claims; entries that make no claim are counted in `unmatchedFacet`, never matched. |

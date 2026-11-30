@@ -39,9 +39,9 @@ test('missing is not absent: an entry recorded as absent, unknown or not collect
   assert.doesNotMatch(t, /normal|negative|healthy/i);
 });
 
-test('inputs with a stated fallback are said as a fallback, not as Needs data', () => {
+test('inputs with a declared fallback result say that result, not Needs data', () => {
   const t = compatSentences({ packages: [pkg({ outcome: 'compatible-with-limitations', missingData: [miss('hr', 'indeterminate')] })] })[0].text;
-  assert.equal(t, 'This case has no usable hr, so results from "ckd.kidney-function" will give its stated fallback ("indeterminate") for it.');
+  assert.equal(t, 'This case has no usable hr, so results from "ckd.kidney-function" will show "indeterminate" for it.');
 });
 
 test('many gaps give one line, with the names cut to six and a count', () => {

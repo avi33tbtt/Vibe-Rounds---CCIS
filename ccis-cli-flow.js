@@ -2,7 +2,7 @@
 // Prototype. Synthetic data only. Not for clinical use.
 //
 //   node ccis-cli.js import --envelope <file> --market <dir> [--out <file>] [--json]
-//   node ccis-cli.js compat --envelope <file> --market <dir> --pathway <id> [--range <range>] [--json]
+//   node ccis-cli.js compat --envelope <file> --market <dir> --pathway <id> [--range <range>] [--json] [--plain]
 //   node ccis-cli.js run    --market <dir> --pathway <id> --envelope <file> --out <file> --at <time> [--params <file>] [--run-needs-data] [--range <range>]
 //   node ccis-cli.js show   <record> [--json]
 //
@@ -22,6 +22,7 @@ import { canonicalize } from './ccis-compile.js';
 import { loadMarket, resolve, pin, verifyPin, M_REFUSALS } from './ccis-market.js';
 import { importEnvelope } from './ccis-import.js';
 import { resolveCompatibility, OUTCOMES } from './ccis-compat.js';
+import { compatSentences } from './ccis-compat-words.js';
 import { planRun, executeRun, verifyRecord } from './ccis-run.js';
 
 // What this command line offers the engine: the same description the run tests use.
@@ -39,7 +40,7 @@ const DEFAULT_RANGE = '>=0.0.0';
 
 const USAGES = {
   import: 'usage: node ccis-cli.js import --envelope <file> --market <dir> [--out <file>] [--json]',
-  compat: 'usage: node ccis-cli.js compat --envelope <file> --market <dir> --pathway <id> [--range <range>] [--json]',
+  compat: 'usage: node ccis-cli.js compat --envelope <file> --market <dir> --pathway <id> [--range <range>] [--json] [--plain]',
   run: 'usage: node ccis-cli.js run --market <dir> --pathway <id> --envelope <file> --out <file> --at <ISO time with offset> [--params <file>] [--run-needs-data] [--range <range>]',
   show: 'usage: node ccis-cli.js show <record> [--json]',
 };
@@ -50,7 +51,7 @@ const usage = (m) => { throw new Usage(m); };
 // ---- arguments -------------------------------------------------------------------------------------
 const SPEC = {
   import: { values: ['--envelope', '--market', '--out'], flags: ['--json'], positional: 0, required: ['--envelope', '--market'] },
-  compat: { values: ['--envelope', '--market', '--pathway', '--range'], flags: ['--json'], positional: 0, required: ['--envelope', '--market', '--pathway'] },
+  compat: { values: ['--envelope', '--market', '--pathway', '--range'], flags: ['--json', '--plain'], positional: 0, required: ['--envelope', '--market', '--pathway'] },
   run: { values: ['--market', '--pathway', '--envelope', '--out', '--at', '--params', '--range'], flags: ['--run-needs-data'], positional: 0, required: ['--market', '--pathway', '--envelope', '--out', '--at'] },
   show: { values: [], flags: ['--json'], positional: 1, required: [] },
 };
@@ -201,13 +202,15 @@ function compatCmd(o, io) {
   const res = resolveCompatibility({ pathway, held: heldAll(market), context: imp.context, runtime: CLI_RUNTIME, request: { mode: 'preview' } });
   const entries = [res.pathway, ...res.packages].map((e) => ({ kind: e.ref.type, id: e.ref.id, version: e.ref.version, outcome: e.outcome, reasons: reasonsOf(e) }));
   const banners = [...new Set(res.pathway.policy.banners.map((b) => b.text))];
-  if (o.flags.has('--json')) io.out(compact({ entries, banners }));
+  const sentences = compatSentences(res).map((x) => x.text); // row U1.5b: the same plain-words function the CCIS page uses
+  if (o.flags.has('--json')) io.out(compact({ entries, banners, sentences }));
   else {
     for (const e of entries) {
       const first = e.reasons.slice(0, 3).join(', ');
       io.out(`${e.kind} ${e.id} ${e.version}: ${label(e.outcome)}${first ? ` (${first}${e.reasons.length > 3 ? `, +${e.reasons.length - 3} more` : ''})` : ''}`);
     }
     for (const b of banners) io.out(b);
+    if (o.flags.has('--plain')) for (const t of sentences) io.out(t);
   }
   return 0;
 }

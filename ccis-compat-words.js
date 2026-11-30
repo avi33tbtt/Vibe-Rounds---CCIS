@@ -87,7 +87,7 @@ function inputSentences(missing, who, label) {
   }
   if (fallback.length) {
     const results = [...new Set(fallback.map((g) => safeName(g.onMissing, 'fallback')))];
-    out.push({ kind: 'data', text: `This case has no usable ${listed(fallback.map((g) => g.name))}, so ${who} will give its stated fallback ("${results.join('", "')}") for ${new Set(fallback.map((g) => g.name)).size === 1 ? 'it' : 'them'}.` });
+    out.push({ kind: 'data', text: `This case has no usable ${listed(fallback.map((g) => g.name))}, so ${who} will show "${results.join('", "')}" for ${new Set(fallback.map((g) => g.name)).size === 1 ? 'it' : 'them'}.` });
   }
   return out;
 }

@@ -39,6 +39,8 @@ node ccis-cli.js run --market market --pathway snake.documentation-path --envelo
 node ccis-cli.js show run.json
 ```
 
+`compat` also takes `--plain` (prints what the check finds about this case as short sentences, for example which entries are missing) and `--json` (the same sentences in a `sentences` list). The wording comes from `ccis-compat-words.js`, the same function the browser page uses. It is a draft and describes the record only.
+
 ## Browser app shell (row 3.8)
 
 `node scripts/build-app.js` bundles `ccis-app.js` into one inline script (esbuild, with a pure SHA-256 standing in for `node:crypto` in the bundle only) and writes `index.html` with its script and style hashes in a strict CSP; `--check` fails if the committed file is stale. Open `index.html` in a browser: for now it shows only the banners and a ready line. It loads no market, reads no file and makes no network request; rows 3.8a onward add those one at a time.

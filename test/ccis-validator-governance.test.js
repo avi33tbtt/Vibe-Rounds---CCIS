@@ -168,7 +168,7 @@ test('the layers are deterministic and do not change their input', () => {
 test('the catalogue lists every layer 6 to 8 id once, with the severity the rules give', () => {
   const idList = RULES.map((x) => x.ruleId);
   assert.equal(new Set(idList).size, idList.length);
-  assert.equal(GOVERNANCE_RULES.length, 10);
+  assert.equal(GOVERNANCE_RULES.length, 11);
   for (const x of GOVERNANCE_RULES) {
     assert.equal(idList.filter((i) => i === x.ruleId).length, 1, x.ruleId);
     assert.match(x.ruleId, new RegExp(`^CCIS-V${x.layer}-\\d{3}$`));

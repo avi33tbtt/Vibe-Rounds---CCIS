@@ -65,6 +65,18 @@
         "intendedUse": { "type": "string", "pattern": "^\\S.*$" }
       }
     },
+    "replacedBy": {
+      "description": "Optional pointer to a newer artefact (A-019). Documentation only: it never redirects a run. Allowed only when status is deprecated or withdrawn (rule CCIS-V8-008).",
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": { "^x-": {} },
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "$ref": "#/$defs/artefactId" },
+        "version": { "$ref": "#/$defs/semver" },
+        "note": { "type": "string", "pattern": "^[\\s\\S]{0,200}$" }
+      }
+    },
     "mandatoryExtensions": {
       "description": "Extensions a reader must understand, else compatibility fails safely (CCIS-REQ-016).",
       "type": "array",

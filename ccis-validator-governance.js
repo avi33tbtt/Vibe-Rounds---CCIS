@@ -28,6 +28,7 @@ export const GOVERNANCE_RULES = [
   { ruleId: 'CCIS-V8-001', layer: 8, severity: 'error', summary: 'A validated status is claimed while the evidence statement says no evidence is claimed or no review took place.' },
   { ruleId: 'CCIS-V8-002', layer: 8, severity: 'error', summary: 'The validation scope names a different version from the artefact\'s own version.' },
   { ruleId: 'CCIS-V8-003', layer: 8, severity: 'warning', summary: 'A validated status is claimed and the artefact has no evidence statement, so the claim was not checked.' },
+  { ruleId: 'CCIS-V8-008', layer: 8, severity: 'error', summary: 'A replacedBy pointer is on an artefact that is not deprecated or withdrawn, or points at the artefact itself.' },
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -148,6 +149,18 @@ export function governanceLayer(doc) {
     out.push(diag('error', 'CCIS-V8-002', '/manifest/validation/version',
       'The validation scope names a different package version from the one claimed as validated.',
       'Validate this exact version and record its version in the scope, or return the status to draft.'));
+  }
+
+  if (isObj(m.replacedBy)) {
+    if (m.status !== 'deprecated' && m.status !== 'withdrawn') {
+      out.push(diag('error', 'CCIS-V8-008', '/manifest/replacedBy',
+        'A replacement pointer is allowed only when the status is deprecated or withdrawn.',
+        'Remove the pointer, or set the status to deprecated or withdrawn.'));
+    } else if (m.replacedBy.id === m.id && m.replacedBy.version === m.version) {
+      out.push(diag('error', 'CCIS-V8-008', '/manifest/replacedBy',
+        'An artefact cannot be replaced by its own id and version.',
+        'Point to the newer artefact, or remove the pointer.'));
+    }
   }
 
   if (BEYOND_DRAFT.has(m.status)) {

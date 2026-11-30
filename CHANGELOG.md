@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-019 (2026-12-01): manifest `replacedBy` pointer (0.2.0)
+
+- **Requirements affected:** none changed; no requirement text is edited (CCIS-REQ-019, the amendment rule, applied).
+- **Change:** a manifest may carry the optional member `replacedBy` (`id`, `version`, optional `note` of at most 200 characters). It is allowed only when `status` is `deprecated` or `withdrawn` and may not name the artefact's own id and version (new validator rule `CCIS-V8-008`, layer 8, error). It is documentation only: it never redirects a run and says nothing about the replacement's safety or status.
+- **Reason:** a catalogue reader and the compat warning (row 5.2e2b) need to say which artefact replaces a deprecated one.
+- **Raised by:** row 5.2e2a (`plan-chunks/chunk-5.2e2a-replaced-by-field.md`).
+- **Approved:** by the project owner on 2026-12-01, by approving `plan-chunks/chunk-5.2e2a-replaced-by-field.md` ("do next").
+
 ## A-018 (2026-11-30): binder reads `pick: previous` (0.2.0)
 
 - **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder only (CCIS-REQ-019, the amendment rule, applied).

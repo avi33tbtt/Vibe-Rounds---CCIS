@@ -1,6 +1,6 @@
 # Decision record: template 3, score (row 5.1d)
 
-> **Status: OPEN. Awaiting the owner.** Prototype. Synthetic data only. Not for clinical use.
+> **Status: ANSWERED 2026-11-30. Awaiting the owner.** Prototype. Synthetic data only. Not for clinical use.
 > This record names no score, no item, no weight, no formula, no band and no cut-off. None is suggested or implied. Any such content comes from a named local clinician owner (CCIS-REQ-008, CCIS-REQ-029), never from Claude or any language model.
 
 ## Why a decision is needed
@@ -32,3 +32,9 @@ Template 1 (threshold, 5.1b) and template 2 (trend, 5.1c3) need no formula. A sc
 ## What happens next
 - On an answer, row 5.1d2 is written (`LOCKED` until you say so), one option only. If the answer is B, a `mul` operator row comes first.
 - Until then no code, schema, validator, executor or package changes.
+
+## Owner answer (2026-11-30)
+- **Option D.** No score template in 0.1.0.
+- **Clinician owner: Avinash** (supplies any future weights or points; reviews wording, ED-2).
+- Question 3 does not apply under D.
+- **Future idea (not decided, not built):** a score package could default each item to weight 1, or let the package creator set the weight. Revisit when the first real score package is written; if creator weights are allowed, the `mul` operator row (option B) comes first.

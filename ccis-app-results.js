@@ -1,7 +1,7 @@
 // BROWSER APP, row 3.9a: pure results model. Prototype. Synthetic data only. Not for clinical use.
 //
 // Turns the { ok, record, skipped } of runForPage into plain rows a view can draw. No DOM, clock, storage or
-// network. Values are shown as the record holds them: no rounding, no unit conversion. A missing value is
+// network. Values are shown as the record holds them: no rounding except a 12-significant-digit trim of float noise in the displayed number, no unit conversion. A missing value is
 // never "0", "normal" or "none" (unknown never becomes false). recordIds, the snapshot and the context are
 // never copied (D-173).
 
@@ -26,7 +26,8 @@ function displayOf(item) {
   const v = item.value;
   if (item.kind === 'value') {
     if (!isObj(v) || v.amount === undefined || v.amount === null) return S_NO_VALUE;
-    return v.unit === undefined || v.unit === null || v.unit === '' || v.unit === '1' ? text(v.amount) : `${text(v.amount)} ${text(v.unit)}`;
+    const amt = typeof v.amount === 'number' && Number.isFinite(v.amount) ? Number(v.amount.toPrecision(12)) : v.amount;
+    return v.unit === undefined || v.unit === null || v.unit === '' || v.unit === '1' ? text(amt) : `${text(amt)} ${text(v.unit)}`;
   }
   if (item.kind === 'classification') return isObj(v) && typeof v.label === 'string' && v.label !== '' ? v.label : S_NO_VALUE;
   if (item.kind === 'table') return isObj(v) && Array.isArray(v.columns) && Array.isArray(v.rows) ? copy({ columns: v.columns, rows: v.rows }) : S_NO_VALUE;

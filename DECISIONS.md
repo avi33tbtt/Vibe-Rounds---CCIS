@@ -379,3 +379,6 @@ Max 3 rows per task. Append at the bottom.
 | 2026-12-01 | 5.2d2 | D-368 The static compatibility filter assesses pathways only and matches on the pathway-level static outcome; `needs-data` cannot be asked for because check 4 is never assessed statically. |
 | 2026-12-01 | 5.2d2 | D-369 The runtime is a required input (refused if absent) because without it every pathway reads incompatible; the filter module does not import the app's runtime. |
 | 2026-12-01 | 5.2d2 | D-370 The test uses the real `market-ecosystem/` folder as its fixture (4 pathways, 18 other entries) rather than a hand-built market; removing one element file gives the incompatible case. |
+| 2026-12-01 | 5.2e | D-371 Row 5.2e split: status labels and the validated-needs-scope rule already exist in the schema and compat module, so 5.2e1 adds only a catalogue-side reading; the deprecation pointer is a schema change and goes to 5.2e2. |
+| 2026-12-01 | 5.2e1 | D-372 A validated claim is credited only when `manifest.validation` is complete and names the entry's exact version (the same rule as `CMP-6-06`); the nine statuses are listed locally and a test compares them with the compat module. |
+| 2026-12-01 | 5.2d3 | D-373 5.2d3 stays TODO but cannot start: it needs 5.3 (decision nodes) and the evidence labels. 5.2e was taken first; use `skip 5.2d3` to make this official. |

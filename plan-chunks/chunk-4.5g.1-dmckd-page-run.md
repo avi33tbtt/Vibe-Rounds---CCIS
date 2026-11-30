@@ -9,6 +9,8 @@ _Phase 4. Needs 4.5g.0 (the pathway). The existing page is generic: the folder i
 ## What this row is for
 Prove that a user can pick `market-diabetes-ckd/`, import a diabetes and CKD fixture envelope, choose `diabetes-ckd.documentation-path`, see compatibility, run, and read results that equal the hand-calculated `.expected.json`. Also that the snake flow in the same page is unaffected.
 
+**Precondition (D-310):** row 4.5g.0b (binder reads `string` inputs) must be DONE first. Without it every run on this demo fails B-005 and case 5 and 6 below cannot pass. Do not work around it in the page.
+
 **Known (D-309):** the shipped fixtures list no applied pathway, so on their own they read Incompatible. The test must set `applied.pathways = [{ id: 'diabetes-ckd.documentation-path', type: 'pathway', version: '0.1.0' }]` on an in-memory copy before handing the file to the page (as `test/ccis-market-diabetes-ckd-pathway.test.js` does). Do not edit the fixtures. The market now has 7 entries.
 
 ## Build (0 new modules, 1 test, 0 to 3 small page edits)

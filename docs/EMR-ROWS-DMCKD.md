@@ -1,6 +1,6 @@
 # EMR rows for the diabetes and CKD bridge (written 2026-11-30, docs only)
 
-Paste these rows into `EMR_TASK_TRACKER.md` in the EMR Enhancer repo, status `LOCKED`, after CCIS rows 4.5g.0 and 4.5g.1 are `DONE`. Clinician owner: Avinash (CCIS D-306). Synthetic data only. Prototype. Not for clinical use.
+Paste these rows into `EMR_TASK_TRACKER.md` in the EMR Enhancer repo, status `LOCKED`, after CCIS rows 4.5g.0, 4.5g.0b and 4.5g.1 are `DONE` (the CCIS runner cannot run the DM/CKD analytic before 4.5g.0b: D-310). Clinician owner: Avinash (CCIS D-306). Synthetic data only. Prototype. Not for clinical use.
 
 Why: the bridge (`scripts/demo-map.js`) maps only `snake-envenomation-timing` to `snake.envenomation-timing` and one pathway. CCIS now ships a diabetes and CKD folder (`market-diabetes-ckd/`, 10 hand-calculated fixtures). EMR concept ids differ from CCIS ids (found in DM3), so each EMR id needs an explicit map entry; an unknown id must throw, as today.
 

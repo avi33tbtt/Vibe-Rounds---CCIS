@@ -1,0 +1,367 @@
+{
+  "computation": [
+    {
+      "expr": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "temp",
+                        "ref": "input"
+                      }
+                    ],
+                    "op": "is-present"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "temp",
+                            "ref": "input"
+                          }
+                        ],
+                        "op": "state-of"
+                      },
+                      {
+                        "literal": "not-applicable"
+                      }
+                    ],
+                    "op": "eq"
+                  }
+                ],
+                "op": "or"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "hr",
+                        "ref": "input"
+                      }
+                    ],
+                    "op": "is-present"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "hr",
+                            "ref": "input"
+                          }
+                        ],
+                        "op": "state-of"
+                      },
+                      {
+                        "literal": "not-applicable"
+                      }
+                    ],
+                    "op": "eq"
+                  }
+                ],
+                "op": "or"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "rr",
+                        "ref": "input"
+                      }
+                    ],
+                    "op": "is-present"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "rr",
+                            "ref": "input"
+                          }
+                        ],
+                        "op": "state-of"
+                      },
+                      {
+                        "literal": "not-applicable"
+                      }
+                    ],
+                    "op": "eq"
+                  }
+                ],
+                "op": "or"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "spo2",
+                        "ref": "input"
+                      }
+                    ],
+                    "op": "is-present"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "spo2",
+                            "ref": "input"
+                          }
+                        ],
+                        "op": "state-of"
+                      },
+                      {
+                        "literal": "not-applicable"
+                      }
+                    ],
+                    "op": "eq"
+                  }
+                ],
+                "op": "or"
+              }
+            ],
+            "op": "and"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "temp",
+                            "ref": "input"
+                          }
+                        ],
+                        "op": "state-of"
+                      },
+                      {
+                        "literal": "not-applicable"
+                      }
+                    ],
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "hr",
+                            "ref": "input"
+                          }
+                        ],
+                        "op": "state-of"
+                      },
+                      {
+                        "literal": "not-applicable"
+                      }
+                    ],
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "rr",
+                            "ref": "input"
+                          }
+                        ],
+                        "op": "state-of"
+                      },
+                      {
+                        "literal": "not-applicable"
+                      }
+                    ],
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "spo2",
+                            "ref": "input"
+                          }
+                        ],
+                        "op": "state-of"
+                      },
+                      {
+                        "literal": "not-applicable"
+                      }
+                    ],
+                    "op": "eq"
+                  }
+                ],
+                "op": "or"
+              },
+              {
+                "literal": "not-eligible"
+              },
+              {
+                "literal": "eligible"
+              }
+            ],
+            "op": "if"
+          },
+          {
+            "literal": "indeterminate"
+          }
+        ],
+        "op": "if"
+      },
+      "output": "vitalsEligibility"
+    }
+  ],
+  "context": [
+    {
+      "fields": [
+        "temp",
+        "hr",
+        "rr",
+        "spo2"
+      ],
+      "ref": {
+        "id": "core.vitals",
+        "range": "^0.1.0",
+        "type": "contextual-element"
+      }
+    }
+  ],
+  "conversions": [],
+  "evidence": {
+    "sources": [],
+    "statement": "No evidence is claimed. None has been reviewed."
+  },
+  "executionProfile": {
+    "maxDepth": 24,
+    "maxOutputBytes": 65536,
+    "maxSteps": 1000
+  },
+  "inputs": [
+    {
+      "element": "core.vitals",
+      "field": "temp",
+      "key": "temp",
+      "onMissing": "indeterminate",
+      "pick": "latest",
+      "type": "quantity",
+      "units": [
+        "Cel"
+      ]
+    },
+    {
+      "element": "core.vitals",
+      "field": "hr",
+      "key": "hr",
+      "onMissing": "indeterminate",
+      "pick": "latest",
+      "type": "integer",
+      "units": [
+        "/min"
+      ]
+    },
+    {
+      "element": "core.vitals",
+      "field": "rr",
+      "key": "rr",
+      "onMissing": "indeterminate",
+      "pick": "latest",
+      "type": "integer",
+      "units": [
+        "/min"
+      ]
+    },
+    {
+      "element": "core.vitals",
+      "field": "spo2",
+      "key": "spo2",
+      "onMissing": "indeterminate",
+      "pick": "latest",
+      "type": "integer",
+      "units": [
+        "%"
+      ]
+    }
+  ],
+  "intendedUsers": [
+    "Local reviewers of care processes"
+  ],
+  "interpretation": {
+    "meaning": "Eligible: all four fields have a readable recorded value for this case. Not-eligible: at least one field is stated not applicable (the case is declared out of scope for that measurement) and no field is unknown. Indeterminate: any field is missing, unknown, not collected, tied for latest or unreadable and none is stated not applicable, or one is stated not applicable and another is unknown; unknown outranks and is never guessed. Documented for this case means recorded or stated, nothing more.",
+    "prohibited": [
+      "Do not read not-eligible as a clinical exclusion, a contraindication or a reason to withhold care.",
+      "Do not read eligible as suitable for any use, normal, or a statement that the recorded values are acceptable.",
+      "Do not use any output as a recommendation, alert or order."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "No clinical inclusion or exclusion criterion, age or value cut-off is part of this package. A local clinician may add one later as a disabled parameter; none is given or suggested here.",
+      "Only the latest record of each field is read, by its effective time. A missing, unknown, not collected, tied or unreadable record gives indeterminate: unknown is never read as not-eligible.",
+      "Not-eligible arises only when a field is stated not applicable and no other field is unknown. A record whose unit is not the declared unit makes the whole run refuse, so no output is given; no record is converted."
+    ],
+    "statement": "Describes whether four facts are documented for this case. It is a structural check, not a clinical criterion, not decision support and not an alert."
+  },
+  "manifest": {
+    "id": "core.vitals-documentation-eligibility",
+    "name": "Vital signs: are temperature, heart rate, respiratory rate and oxygen saturation documented for this case",
+    "publisher": {
+      "name": "Synthetic test publisher"
+    },
+    "references": [
+      {
+        "id": "core.vitals",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      }
+    ],
+    "standard": {
+      "version": "0.2.0"
+    },
+    "status": "draft",
+    "type": "analytics-package",
+    "version": "0.1.0"
+  },
+  "operatorSet": {
+    "name": "ccis-core-ops",
+    "version": "0.2.0"
+  },
+  "outputs": [
+    {
+      "carries": [
+        "warnings",
+        "limitations",
+        "missingDataNotes"
+      ],
+      "id": "vitalsEligibility",
+      "kind": "classification",
+      "labels": [
+        "eligible",
+        "not-eligible"
+      ],
+      "states": [
+        "indeterminate"
+      ]
+    }
+  ],
+  "parameters": [],
+  "population": "Any case with the vital signs element applied. Narrowing is for the local clinician to declare.",
+  "provenance": {
+    "basis": "None. No clinical source and no clinical review (ED-2 pending).",
+    "origin": "Synthetic demonstration for the prototype (row 5.2b)."
+  },
+  "question": "For this case, are temperature, heart rate, respiratory rate and oxygen saturation each documented, or is one stated as not applicable?"
+}

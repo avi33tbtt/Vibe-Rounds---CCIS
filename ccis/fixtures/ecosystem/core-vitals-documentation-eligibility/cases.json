@@ -1,0 +1,460 @@
+{
+  "note": "Synthetic cases only. Every reading is a test input: none is a clinical value or a suggestion. Evaluation time 2026-03-02T12:00:00Z (not read by this analytic). Expected labels are worked by hand: eligible needs all four fields recorded (latest record by effective time, readable); not-eligible needs at least one field stated not-applicable and no field unknown; anything missing, unknown, not collected, tied for latest or with an unreadable time among several gives indeterminate, and unknown outranks a stated not-applicable.",
+  "evaluationTime": "2026-03-02T12:00:00Z",
+  "cases": [
+    {
+      "class": "normal",
+      "case": "all-four-recorded",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 72,
+          "unit": "/min"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "eligible"
+      },
+      "tests": "Four readable recorded values are eligible."
+    },
+    {
+      "class": "normal",
+      "case": "latest-by-time-not-order",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T06:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-01T06:00:00Z",
+          "state": "not-applicable"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 72,
+          "unit": "/min"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "eligible"
+      },
+      "tests": "Only the latest record of a field is read: an older not-applicable record is ignored, whatever the order."
+    },
+    {
+      "class": "missing",
+      "case": "no-record-at-all",
+      "records": [],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "No record is unknown, never not-eligible."
+    },
+    {
+      "class": "missing",
+      "case": "one-field-absent",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "One field with no record is unknown."
+    },
+    {
+      "class": "missing",
+      "case": "one-not-collected",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 72,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-collected"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "A stated not-collected record is unknown, never not-eligible."
+    },
+    {
+      "class": "missing",
+      "case": "one-unknown",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 72,
+          "unit": "/min"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "unknown"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "A stated unknown record is unknown."
+    },
+    {
+      "class": "conflicting",
+      "case": "tie-for-latest",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 72,
+          "unit": "/min"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 80,
+          "unit": "/min"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "Two records with the same latest time are never guessed between."
+    },
+    {
+      "class": "conflicting",
+      "case": "unreadable-time-among-several",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 72,
+          "unit": "/min"
+        },
+        {
+          "key": "hr",
+          "effective": "not-a-time",
+          "value": 80,
+          "unit": "/min"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "An unreadable time among several records gives no latest record (ED-144)."
+    },
+    {
+      "class": "out-of-scope",
+      "case": "one-not-applicable",
+      "records": [
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 72,
+          "unit": "/min"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-applicable"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "not-eligible"
+      },
+      "tests": "A stated not-applicable with every other field recorded is the one route to not-eligible."
+    },
+    {
+      "class": "out-of-scope",
+      "case": "all-not-applicable",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-applicable"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-applicable"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-applicable"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-applicable"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "not-eligible"
+      },
+      "tests": "Every field stated not applicable is not-eligible."
+    },
+    {
+      "class": "out-of-scope",
+      "case": "not-applicable-plus-absent",
+      "records": [
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-applicable"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "One not-applicable and one absent field: unknown outranks, indeterminate."
+    },
+    {
+      "class": "out-of-scope",
+      "case": "not-applicable-plus-not-collected",
+      "records": [
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-applicable"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-collected"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "One not-applicable and one not-collected field: indeterminate."
+    },
+    {
+      "class": "boundary",
+      "case": "single-field-recorded",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "One recorded field among four is never eligible."
+    },
+    {
+      "class": "boundary",
+      "case": "three-of-four-recorded",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 72,
+          "unit": "/min"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        }
+      ],
+      "expect": {
+        "vitalsEligibility": "indeterminate"
+      },
+      "tests": "Three recorded fields of four are never eligible."
+    },
+    {
+      "class": "unit-refusal",
+      "case": "temperature-in-fahrenheit",
+      "records": [
+        {
+          "key": "hr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 72,
+          "unit": "/min"
+        },
+        {
+          "key": "rr",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 16,
+          "unit": "/min"
+        },
+        {
+          "key": "spo2",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "%"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 97,
+          "unit": "[degF]"
+        }
+      ],
+      "refuses": true,
+      "tests": "A record in a unit the element does not declare refuses the run; no record is converted."
+    }
+  ]
+}

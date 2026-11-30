@@ -71,3 +71,5 @@ Diagnosis, classification, targets, treatment choice, any drug or dose, and any 
 
 ## 2g. Market folder (`market-diabetes-ckd/`)
 Built by `node scripts/market-build.js --set diabetes-ckd` (check with `--check`). Six entries: the two elements and the four sample-gap analytics versions (0.1.0 to 0.1.3), all draft. The group file is not published: the market accepts only elements, analytics packages and pathways. The snake `market/` is unchanged.
+
+Row 4.5g.0 added a seventh entry, the data-only pathway `diabetes-ckd.documentation-path` 0.1.0 (four stages, no decision nodes), so the page can run the demo. The fixtures do not list it as applied (D-309).

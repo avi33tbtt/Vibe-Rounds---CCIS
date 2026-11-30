@@ -1,0 +1,138 @@
+{
+  "manifest": {
+    "id": "diabetes-ckd.documentation-path",
+    "name": "Diabetes and CKD: documentation path",
+    "type": "pathway",
+    "version": "0.1.0",
+    "publisher": {
+      "name": "Synthetic test publisher"
+    },
+    "standard": {
+      "version": "0.1.0"
+    },
+    "status": "draft",
+    "references": [
+      {
+        "id": "diabetes.glycaemia-documentation",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ckd.kidney-function-documentation",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      },
+      {
+        "id": "diabetes-ckd.sample-gap",
+        "type": "analytics-package",
+        "version": "0.1.3"
+      }
+    ]
+  },
+  "scope": "Documentation of glucose control and kidney function results, their units and sample times, for a person recorded with diabetes and chronic kidney disease. Describes information needed only.",
+  "intendedUse": "Descriptive process review. It does not authorise, direct or recommend any treatment, order, dose or action.",
+  "exclusions": [
+    "Diagnosis, classification, staging and treatment choice.",
+    "Any threshold, target, band, dose or drug."
+  ],
+  "elements": [
+    {
+      "id": "diabetes.glycaemia-documentation",
+      "type": "contextual-element",
+      "range": "^0.1.0"
+    },
+    {
+      "id": "ckd.kidney-function-documentation",
+      "type": "contextual-element",
+      "range": "^0.1.0"
+    }
+  ],
+  "stages": [
+    {
+      "id": "diabetes-context",
+      "label": "Diabetes documentation",
+      "kind": "information",
+      "entry": [
+        "A person with recorded diabetes has presented."
+      ],
+      "exit": [
+        "Glucose control results and their sample times are documented, or their absence is known."
+      ],
+      "needs": [
+        "diabetesTypeStatement",
+        "hba1cValue",
+        "hba1cResultTime",
+        "glucoseValue",
+        "glucoseResultTime",
+        "glucoseFastingStatus",
+        "treatmentPlanDocumented"
+      ]
+    },
+    {
+      "id": "kidney-context",
+      "label": "Kidney function documentation",
+      "kind": "information",
+      "entry": [
+        "Diabetes documentation has been reviewed."
+      ],
+      "exit": [
+        "Kidney function results and their sample times are documented, or their absence is known."
+      ],
+      "needs": [
+        "kidneyDiseaseStatement",
+        "creatinineValue",
+        "creatinineResultTime",
+        "egfrValue",
+        "egfrResultTime",
+        "egfrMethodStatement",
+        "kidneyFollowUpDocumented"
+      ]
+    },
+    {
+      "id": "paired-timing",
+      "label": "Paired sample timing",
+      "kind": "information",
+      "entry": [
+        "Both contexts have been reviewed."
+      ],
+      "exit": [
+        "The order and gap between the glucose and kidney sample times is reported, or their absence is known."
+      ]
+    },
+    {
+      "id": "gap-report",
+      "label": "Gap report",
+      "kind": "report",
+      "entry": [
+        "The record cannot answer a documentation question."
+      ],
+      "exit": [
+        "The gap has been reported."
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "diabetes-context",
+      "to": "kidney-context"
+    },
+    {
+      "from": "kidney-context",
+      "to": "paired-timing"
+    },
+    {
+      "from": "paired-timing",
+      "to": "gap-report"
+    }
+  ],
+  "analytics": [
+    {
+      "ref": {
+        "id": "diabetes-ckd.sample-gap",
+        "type": "analytics-package",
+        "range": "^0.1.0"
+      },
+      "requirement": "optional"
+    }
+  ]
+}

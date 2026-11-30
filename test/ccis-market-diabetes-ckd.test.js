@@ -24,9 +24,9 @@ const REAL = (() => { const r = loadMarket(readFolder()); assert.equal(r.ok, tru
 const EL = ['ckd.kidney-function-documentation', 'diabetes.glycaemia-documentation'];
 const AN = 'diabetes-ckd.sample-gap';
 
-test('(1) six entries, ids and versions as listed, every layer passed, all draft', () => {
+test('(1) seven entries (six plus the row 4.5g.0 pathway), ids and versions as listed, every layer passed, all draft', () => {
   const got = REAL.index.entries.map((e) => `${e.id}@${e.version}`).sort();
-  assert.deepEqual(got, [...EL.map((i) => `${i}@0.1.0`), ...['0.1.0', '0.1.1', '0.1.2', '0.1.3'].map((v) => `${AN}@${v}`)].sort());
+  assert.deepEqual(got, [...EL.map((i) => `${i}@0.1.0`), ...['0.1.0', '0.1.1', '0.1.2', '0.1.3'].map((v) => `${AN}@${v}`), 'diabetes-ckd.documentation-path@0.1.0'].sort());
   for (const e of REAL.index.entries) {
     assert.equal(e.validation.outcome, 'passed', e.id);
     assert.equal(e.status, 'draft', e.id);
@@ -39,7 +39,7 @@ test('(2) the committed folder equals a fresh build (--check passes; two builds 
   assert.equal(indexText(a), indexText(buildMarket(SET)));
   assert.equal(indexText(a), indexText(REAL));
   assert.deepEqual(a.files, REAL.files);
-  assert.deepEqual(Object.keys(marketFiles(a)).length, 7);
+  assert.deepEqual(Object.keys(marketFiles(a)).length, 8);
 });
 
 test('(3) loadMarket accepts the folder and every pinned checksum verifies', () => {

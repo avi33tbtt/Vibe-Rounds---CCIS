@@ -9,6 +9,8 @@ _Phase 4. Needs 4.5g.0 (the pathway). The existing page is generic: the folder i
 ## What this row is for
 Prove that a user can pick `market-diabetes-ckd/`, import a diabetes and CKD fixture envelope, choose `diabetes-ckd.documentation-path`, see compatibility, run, and read results that equal the hand-calculated `.expected.json`. Also that the snake flow in the same page is unaffected.
 
+**Known (D-309):** the shipped fixtures list no applied pathway, so on their own they read Incompatible. The test must set `applied.pathways = [{ id: 'diabetes-ckd.documentation-path', type: 'pathway', version: '0.1.0' }]` on an in-memory copy before handing the file to the page (as `test/ccis-market-diabetes-ckd-pathway.test.js` does). Do not edit the fixtures. The market now has 7 entries.
+
 ## Build (0 new modules, 1 test, 0 to 3 small page edits)
 1. New `test/ccis-app-dmckd-wire.test.js` (jsdom, scripts run, as the run-wire test). Market loaded from the committed `market-diabetes-ckd/` through the folder input seam.
 2. If a case fails because the page assumes snake (a label, a fixed id, a default time), fix that line only and list each fix in the summary. Rebuild `index.html` only if `ccis-app*.js` changed (`node scripts/build-app.js`); STOP if it grows by over 100 KB (now 1.35 MB).

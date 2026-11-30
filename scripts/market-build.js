@@ -34,6 +34,7 @@ export const DC_ORDER = [
   'diabetes-ckd.sample-gap.analytics.0.1.1.json',
   'diabetes-ckd.sample-gap.analytics.0.1.2.json',
   'diabetes-ckd.sample-gap.analytics.0.1.3.json',
+  'diabetes-ckd.documentation.pathway.json', // row 4.5g.0: the page runs through a pathway
 ];
 // Row ECO-C15: the ecosystem content (ED-73): a separate folder, no fixtures. The terminology package is left out (see C15a).
 export const ECO_ORDER = [

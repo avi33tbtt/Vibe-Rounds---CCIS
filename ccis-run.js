@@ -159,7 +159,7 @@ function parameterEntries(plan, supplied) {
     const g = given[id];
     const v = isObj(g) ? g.value : undefined;
     const e = { id, enabled: true };
-    if (d.kind === 'duration' && isObj(v) && typeof v.amount === 'number' && typeof v.unit === 'string') { e.value = v.amount; e.units = v.unit; }
+    if ((d.kind === 'duration' || d.kind === 'quantity') && isObj(v) && typeof v.amount === 'number' && typeof v.unit === 'string') { e.value = v.amount; e.units = v.unit; }
     else if (d.kind === 'choice' && typeof v === 'string') e.value = v;
     else if (d.kind === 'set' && Array.isArray(v) && v.every((m) => typeof m === 'string')) e.value = [...v];
     else fail('R-005');

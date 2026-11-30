@@ -170,6 +170,13 @@ function toBase(analytic, unit, amount) {
   return c ? amount * c.factor : null;
 }
 
+// A quantity parameter's allowedRange is stated in its first listed unit; another listed unit needs a declared linear conversion (D-330).
+function toFirstUnit(analytic, p, unit, amount) {
+  if (unit === p.units[0]) return amount;
+  const c = (analytic.conversions ?? []).find((x) => x.from === unit && x.to === p.units[0] && x.kind === 'linear');
+  return c ? amount * c.factor : null;
+}
+
 function readSupplied(analytic, supplied) {
   const given = supplied === undefined || supplied === null ? {} : supplied;
   if (!isObj(given)) fail('B-006');
@@ -190,6 +197,11 @@ function readSupplied(analytic, supplied) {
       if (!isObj(v) || typeof v.amount !== 'number' || !Number.isFinite(v.amount) || typeof v.unit !== 'string' || !Array.isArray(p.units) || !p.units.includes(v.unit)) fail('B-008');
       const mins = toBase(analytic, v.unit, v.amount);
       if (mins === null || !Number.isFinite(mins) || mins < p.allowedRange.min || mins > p.allowedRange.max) fail('B-008');
+      parameters[p.id] = { enabled: true, value: { t: 'number', v: v.amount, unit: v.unit } };
+    } else if (p.kind === 'quantity') {
+      if (!isObj(v) || typeof v.amount !== 'number' || !Number.isFinite(v.amount) || typeof v.unit !== 'string' || !Array.isArray(p.units) || !p.units.includes(v.unit)) fail('B-008');
+      const first = toFirstUnit(analytic, p, v.unit, v.amount);
+      if (first === null || !Number.isFinite(first) || first < p.allowedRange.min || first > p.allowedRange.max) fail('B-008');
       parameters[p.id] = { enabled: true, value: { t: 'number', v: v.amount, unit: v.unit } };
     } else if (p.kind === 'set') {
       if (!Array.isArray(v) || v.length === 0 || new Set(v).size !== v.length || v.some((m) => typeof m !== 'string' || !Array.isArray(p.allowedMembers) || !p.allowedMembers.includes(m))) fail('B-008');

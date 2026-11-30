@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-015 (2026-11-30): binder and runner read a supplied `quantity` parameter value (0.2.0)
+
+- **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder and the runner only (CCIS-REQ-029 applied: a parameter arrives disabled).
+- **Change:** `ccis-bind.js` reads `{ value: { amount, unit } }` for a parameter of kind `quantity`: `amount` a finite number, `unit` one of the parameter's `units`. `allowedRange` is read in the first listed unit; a value in another listed unit needs a declared linear conversion into the first, else it is refused. Range ends are inclusive; anything else is B-008. A parameter not supplied stays disabled. `ccis-run.js` records the entry (`value`, `units`, `suppliedBy`) as for `duration`.
+- **Reason:** Threshold templates (row 5.1b) need a supplied number with a unit. Completes the declaration work of A-014.
+- **Raised by:** row 5.1a2 (`plan-chunks/chunk-5.1a2-quantity-run.md`).
+- **Approved:** by the project owner on 2026-11-30, by approving `plan-chunks/chunk-5.1a2-quantity-run.md` ("do next").
+
 ## A-014 (2026-11-30): parameter kind `quantity`, declaration side (0.2.0)
 
 - **Requirements affected:** CCIS-REQ-008 and CCIS-REQ-029 (applied: a numeric threshold is a parameter that arrives disabled, with units and an allowed range); CCIS-REQ-019 (the amendment rule applied). No requirement text is edited.

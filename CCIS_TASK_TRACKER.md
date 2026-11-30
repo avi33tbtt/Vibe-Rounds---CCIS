@@ -37,6 +37,8 @@ If a chat ends midway, nothing is `DONE` until verified: open a new chat, attach
 
 ---
 
+**Added 2026-11-30 (second demo through the EMR).** Owner unlocked 4.5g.1 and named the clinician owner (D-306). A missing pathway in `market-diabetes-ckd/` was found, so row 4.5g.0 comes first (D-307). EMR bridge rows are in `docs/EMR-ROWS-DMCKD.md`.
+
 **Added 2026-11-26 (EMR envelope sections).** Rows E1a to E1c add optional `problems`, `allergies`, `orders` and `results` sections (envelope 0.2.0) because EMR rows R3i and R4j are blocked on them. They sit before 4.1a so "do next" takes them first; move them if you prefer. Free text never travels in the new sections.
 
 **Added 2026-11-26 (administrations).** Rows E2a to E2c add the optional `administrations` section (envelope 0.3.0) because EMR row R5h is blocked on it. Same pattern as E1a to E1c; they sit before 4.1a so "do next" takes them first. Known baseline failures (not from these rows): `ccis-app-hostile-sweep` (remote view not in COVERED), `ccis-import` (c) concept-unclassified, `snake-fixtures` index (sections-01).
@@ -131,8 +133,10 @@ If a chat ends midway, nothing is `DONE` until verified: open a new chat, attach
 | 4.5e.1 | chunk-4.5e.1-remaining-fixtures.md | Second demo 5b: remaining fixture classes (unit-conversion refusal X-010, conflicting, out-of-scope) for the combined analytic | DONE | 2026-11-27 | 6 JSON, 3 index entries, 1 test (8 cases) | 3 cases + test, 8 pass (new file only); 2 breakages seen failing. Old 4.5e test edited (D-298). Next: 4.5f chunk file (LOCKED: say "unlock 4.5f" or "do next"). |
 | 4.5f | chunk-4.5f-failure-policy-fixtures.md | Second demo 6: failure-policy fixtures (one context missing or unknown gives indeterminate, never false or normal) | DONE | 2026-11-27 | 6 JSON, 3 index entries, 1 test (8 cases), 1 small test edit | 3 cases + test, 8 pass (new file only; 24 with edge and combined); 2 breakages seen failing. Edge test case 1 edited (D-302). Next: 4.5g chunk file. |
 | 4.5g | chunk-4.5g-second-market.md | Second demo 7: the diabetes and CKD market folder `market-diabetes-ckd/` (six entries; group file not publishable, M-002); `market/` untouched | DONE | 2026-11-27 | 0 new modules, 1 test (8 cases), 1 script edit, 7 generated files | test 8 pass; 40 with ccis-market.test.js; breakages (a) and (b') seen failing. market/ unchanged. D-305. Next: 4.5g.1 chunk file. |
-| 4.5g.1 | (written when reached) | Second demo 8: page selection (pick the diabetes and CKD analytic and fixture envelopes from the second folder; wiring and jsdom test) | LOCKED |  |  | After 4.5g. |
+| 4.5g.0 | chunk-4.5g.0-dmckd-pathway.md | Second demo 7b: a data-only pathway `diabetes-ckd.documentation-path` in `market-diabetes-ckd/` (the page runs through a pathway and the folder has none) | TODO |  | 1 example, 1 script edit, 1 test (6 cases) | Added 2026-11-30 (D-307). Chunk file written; awaiting your approval. |
+| 4.5g.1 | chunk-4.5g.1-dmckd-page-run.md | Second demo 8: the page runs the diabetes and CKD demo (jsdom test of the whole page path; at most 3 one-line page edits) | TODO |  | 1 test (8 cases), 0 to 3 small edits | Unlocked 2026-11-30. Chunk file written; after 4.5g.0. |
 | 4.5g.2 | (written when reached) | Second demo 9: real-Chrome smoke for the second demo | LOCKED |  |  | After 4.5g.1. |
+| EMR-DD1 to DD3 | (EMR repo; `docs/EMR-ROWS-DMCKD.md`) | Extend the EMR bridge so DM/CKD concept ids map, then run a seeded DM/CKD case through the EMR as the second end-to-end case | LOCKED |  | 3 rows in the EMR tracker | Added 2026-11-30. Paste the block into `EMR_TASK_TRACKER.md`. Starts after 4.5g.1. Not buildable from this repo. |
 | 5.1 to 5.7 | (written when reached) | Templates, decision graphs, research-to-package, cohorts, access model | LOCKED |  |  | After Phase 4. 5.7 needs the D-002 server decision. |
 | 5.8 | chunk-5.8-cohort-context-graph.md | Cohort Context Graph and aggregate Cohort Explorer (synthetic ~30-subject cohort; derived in-memory projection; relationship-map UI). Source brief is over 5 KB: split into narrower chunk files (projection, fixture, map view, timeline, tests) when reached | LOCKED |  | split into 5+ rows when reached | Needs 5.5 and 5.6 (and 3.10 for UI). 5.7 before any shared or real use. Not 5.3 decision nodes. D-178. |
 | 6.1 to 6.4 | (written when reached) | FHIR Mode, governance, evaluation, cohort package contract | LOCKED |  |  | Last. |
@@ -189,7 +193,8 @@ If a chat ends midway, nothing is `DONE` until verified: open a new chat, attach
 - Run the full `npm test` once on your machine. On a fresh clone at 3.8a it ran 664 tests: all pass except the two known F-6 TODO gaps.
 - New F-12 (D-162): with no context the pathway row reads "Compatible with limitations" while its packages need data; the view must show the package rows. Decide F-10, F-11 and D-112 (they affect rows 3.9 to 3.9b).
 - Commit `market/` as it is (it holds `.gitattributes` with `* -text`).
-- Still open: clinician owner, D-002, F-4 to F-9, D-099, branch protection; before real data: safety, security, privacy, licence checks.
+- Clinician owner named 2026-11-30: Avinash (D-306). Parameter values still need his entry; until then every value stays a test-only placeholder.
+- Still open: D-002, F-4 to F-9, D-099, branch protection; before real data: safety, security, privacy, licence checks.
 
 ## OPEN QUESTIONS
 See `CCIS_BUILD_PLAN.md` section 11.

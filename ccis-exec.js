@@ -180,7 +180,7 @@ export function prepareAnalytic({ analytic, checksum, runtime } = {}) {
         if (!(isObj(c) && c.ref === 'conversion')) add('X-005', output, `${path}.args[1]`);
         else if (convDecl.has(c.id)) {
           const d = convDecl.get(c.id);
-          if (d.kind !== 'linear' || typeof d.factor !== 'number' || !Number.isFinite(d.factor)) add('X-015', output, `${path}.args[1]`);
+          if (d.kind !== 'linear' || typeof d.factor !== 'number' || !Number.isFinite(d.factor) || (d.offset !== undefined && !(typeof d.offset === 'number' && Number.isFinite(d.offset)))) add('X-015', output, `${path}.args[1]`);
         }
       } else if (e.op === 'select') {
         const a0 = e.args[0];
@@ -369,7 +369,7 @@ export function evaluateOutput({ prepared, outputId, inputs, parameters, evaluat
         const c = convs.get(e.args[1].id);
         if (x.unit === c.to) return x;
         if (x.unit !== c.from) fail('X-010');
-        const v = x.v * c.factor;
+        const v = x.v * c.factor + (c.offset ?? 0); // linear: amount * factor + offset (A-016)
         if (!Number.isFinite(v)) fail('X-013');
         return { t: 'number', v, unit: c.to };
       }

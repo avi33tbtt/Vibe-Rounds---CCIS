@@ -164,17 +164,20 @@ function readContext(analytic, context) {
 // Supplied parameters to parameters
 // ---------------------------------------------------------------------------------------------
 
+// A linear conversion is amount * factor + offset; no offset means 0 (A-016). Never rounded.
+const applyLinear = (c, amount) => amount * c.factor + (c.offset ?? 0);
+
 function toBase(analytic, unit, amount) {
   if (unit === BASE_UNIT) return amount;
   const c = (analytic.conversions ?? []).find((x) => x.from === unit && x.to === BASE_UNIT && x.kind === 'linear');
-  return c ? amount * c.factor : null;
+  return c ? applyLinear(c, amount) : null;
 }
 
 // A quantity parameter's allowedRange is stated in its first listed unit; another listed unit needs a declared linear conversion (D-330).
 function toFirstUnit(analytic, p, unit, amount) {
   if (unit === p.units[0]) return amount;
   const c = (analytic.conversions ?? []).find((x) => x.from === unit && x.to === p.units[0] && x.kind === 'linear');
-  return c ? amount * c.factor : null;
+  return c ? applyLinear(c, amount) : null;
 }
 
 function readSupplied(analytic, supplied) {

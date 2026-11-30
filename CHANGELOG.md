@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-016 (2026-11-30): linear conversions apply `offset` (0.2.0)
+
+- **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder and the executor only (CCIS-REQ-043: a conversion is named, versioned and declared).
+- **Change:** a conversion of kind `linear` gives `amount * factor + offset`, with `offset` taken as 0 when absent. `ccis-bind.js` uses it for a supplied parameter value (duration to minutes, quantity to its first unit); `ccis-exec.js` uses it in `convert`. An `offset` that is present and not a finite number is refused X-015 (an existing rule id). Nothing is rounded. Every conversion that exists today has no `offset`, so its result does not change. The replaced demo runner `ccis-demo-exec.js` still ignores `offset`.
+- **Reason:** the schema and the SDK accepted `offset` but the engine ignored it, so a conversion such as `[degF]` to `Cel` would have given wrong numbers without a warning. Needed by row 5.1b1b.
+- **Raised by:** row 5.1b1a (`plan-chunks/chunk-5.1b1a-conversion-offset.md`).
+- **Approved:** by the project owner on 2026-11-30, by approving `plan-chunks/chunk-5.1b1a-conversion-offset.md` ("do next").
+
 ## A-015 (2026-11-30): binder and runner read a supplied `quantity` parameter value (0.2.0)
 
 - **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder and the runner only (CCIS-REQ-029 applied: a parameter arrives disabled).

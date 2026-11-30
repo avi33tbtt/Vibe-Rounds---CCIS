@@ -370,3 +370,6 @@ Max 3 rows per task. Append at the bottom.
 | 2026-11-30 | 5.2c1 | D-359 A run with no evaluation time is refused by the binder (B-003), so the `no-evaluation-time` fixture expects a refusal, not `indeterminate` as the chunk said. No label and no output is given; no engine change. |
 | 2026-11-30 | 5.2c1 | D-360 The binder finds records by `<element>.<kebab(field)>`, so the fixture records use concept `core.follow-up.follow-up-due-time`. |
 | 2026-11-30 | 5.2c1 | D-361 One pin edited in the 5.2c0 test: it counted files starting `core.follow-up` (now `core.follow-up.`) so the new analytic file does not break it. |
+| 2026-11-30 | 5.2d | D-362 Row 5.2d written narrow (docs only): the eight filters split by where their data lives. Index-only filters (type, status, concept, required data, in-pathway) are 5.2d; population and setting 5.2d1; compatibility 5.2d2; decision node and evidence 5.2d3. |
+| 2026-11-30 | 5.2d | D-363 A missing facet is left out and counted, never a match; an unknown filter key is refused, not ignored. Filtering never ranks or hides warnings. |
+| 2026-11-30 | 5.2d | D-364 `inPathway` follows the pathway's index references one level only; element groups are not expanded. |

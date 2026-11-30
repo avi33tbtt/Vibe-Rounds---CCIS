@@ -21,7 +21,7 @@ const COVERED = {
   'ccis-app-market-view.js': 'ccis-app-hostile-sweep-files.test.js', 'ccis-app-import-view.js': 'ccis-app-hostile-sweep-files.test.js',
   'ccis-app-draft-view.js': 'ccis-app-draft-sweep.test.js', 'ccis-app-form-results-view.js': 'ccis-app-form-results-view.test.js', 'ccis-app-form-view.js': 'ccis-app-form-view.test.js',
   'ccis-app-remote-view.js': 'ccis-app-remote-view.test.js',
-  'ccis-app-pathway-filter-view.js': 'ccis-app-pathway-filter-view.test.js',
+  'ccis-app-pathway-filter-view.js': 'ccis-app-pathway-filter-view.test.js', 'ccis-app-clinician-view.js': 'ccis-app-clinician-view.test.js',
 };
 
 const idx = JSON.parse(readFileSync('market/index.json', 'utf8'));

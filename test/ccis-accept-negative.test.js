@@ -6,8 +6,9 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { lintArtefact, publishArtefact, emptyMarket } from '../ccis-market.js';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const FX = join(ROOT, 'ccis/fixtures/snake');
 const NORMAL = join(FX, 'normal/normal-01-all-enabled');
 const AT = '2026-11-24T12:00:00Z';
@@ -96,7 +97,7 @@ test('6 lint refuses a planted identity member; the refusal never quotes the val
 });
 
 // Purity scan: comments are removed first. Files that may import node:fs are named here; a new importer fails case 7.
-const FS_ALLOWED = ['ccis-cli-flow.js', 'ccis-cli.js'];
+const FS_ALLOWED = ['ccis-cli-flow.js', 'ccis-cli.js', 'ccis-sign-cli.js'];
 const FORBIDDEN = [/\bfetch\s*\(/, /XMLHttpRequest/, /\bWebSocket\b/, /\beval\s*\(/, /new\s+Function\b/, /Date\.now\s*\(/, /new\s+Date\s*\(\s*\)/, /Math\.random/, /node:(https?|net|child_process)/];
 const scan = (src) => { const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, ''); return FORBIDDEN.filter((re) => re.test(code)).map(String); };
 test('7 purity scan: no network, clock, randomness or eval in root modules; node:fs only in the named CLI files', () => {

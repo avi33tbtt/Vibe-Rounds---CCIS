@@ -194,6 +194,13 @@ test('(c) each rejection code is reached once by mutating a good envelope; every
   assert.equal(rec(r, 'ev2').category, 'rejected'); note(r);
   assert.deepEqual(r.context.events.map((v) => v.id), ['ev1']);
 
+  // Envelope 0.2.0 sections (row E1b): an item with the reserved concept `unclassified` is unmapped, never matched.
+  const sec = base(); sec.envelope.version = '0.2.0';
+  sec.allergies = [{ id: 'al1', concept: { id: 'unclassified', codes: [] }, lifecycle: 'active', status: 'final', sourceClass: 'clinician-entered',
+    provenance: { roleClass: 'synthetic-clinical-system', origin: 'synthetic-source', verified: false, corrected: false }, recorded: { value: '2026-11-20T08:00:00Z', zone: 'stated' } }];
+  r = importEnvelope(sec, { held });
+  x = rec(r, 'al1'); assert.equal(x.category, 'unmapped'); assert.deepEqual(x.reasons, [{ code: 'concept-unclassified' }]); note(r);
+
   for (const code of Object.keys(REJECTION_CODES)) assert.ok(reached.has(code), `${code} was reached`);
   for (const code of reached) assert.ok(code in REJECTION_CODES, `${code} is in the catalogue`);
   for (const meaning of Object.values(REJECTION_CODES)) assert.match(meaning, /^\S.*\.$/);

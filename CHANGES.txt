@@ -1,0 +1,16 @@
+CCIS changes for task U0.2 (red tests), 2026-12-01
+Paths are relative to the CCIS repo root.
+
+changed  CCIS_TASK_TRACKER.md
+changed  index.html
+changed  scripts/accept.js
+changed  test/ccis-accept-negative.test.js
+changed  test/ccis-app-build.test.js
+changed  test/ccis-cli-flow.test.js
+changed  test/ccis-import.test.js
+changed  test/ccis-sdk-expression.test.js
+changed  test/schemas.test.js
+changed  test/snake-fixtures.test.js
+
+deleted  (none)
+index.html is GENERATED: rebuilt with 'node scripts/build-app.js'. Do not edit it by hand.

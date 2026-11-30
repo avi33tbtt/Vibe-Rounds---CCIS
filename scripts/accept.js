@@ -9,8 +9,9 @@ import { join, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { importEnvelope } from '../ccis-import.js';
 import { heldFromMarket, importReportView } from '../ccis-app-import-report.js';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../', import.meta.url)); // not .pathname: on Windows that gives /C:/... and every child path breaks
 const at = process.argv.indexOf('--market');
 const sw = process.argv.indexOf('--set');
 const ECO = sw > 0 && process.argv[sw + 1] === 'ecosystem';

@@ -220,7 +220,11 @@ test('the execution manifest carries no checksum, hash or signature field (G-05)
 
 test('generated validators contain no eval, Function, dynamic import or runtime imports (D-005, D-006)', () => {
   const src = readFileSync(new URL('../ccis/validators/ccis-validators.js', import.meta.url), 'utf8');
-  for (const bad of [/\beval\s*\(/, /new\s+Function/, /\bFunction\s*\(/, /\bimport\s*\(/, /\brequire\s*\(/, /^\s*import\s/m, /from\s*["']ajv/])
+  // Text inside string literals is not code: a schema description may mention `require()` (manifest title pattern note). Strip literals, then scan.
+  const code = src.replace(/"(?:[^"\\\n]|\\.)*"/g, '""');
+  for (const bad of [/\beval\s*\(/, /new\s+Function/, /\bFunction\s*\(/, /\bimport\s*\(/, /\brequire\s*\(/])
+    assert.equal(bad.test(code), false, `forbidden pattern ${bad}`);
+  for (const bad of [/^\s*import\s/m, /from\s*["']ajv/])
     assert.equal(bad.test(src), false, `forbidden pattern ${bad}`);
 });
 

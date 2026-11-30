@@ -11,11 +11,12 @@ import { walkPathway } from '../ccis-walk.js';
 import { flowMain, CLI_RUNTIME } from '../ccis-cli-flow.js';
 import { main, runDemo, DEMO_PARAMETERS } from '../ccis-cli.js';
 import { canonicalJson } from '../ccis-demo-record.js';
+import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const ex = new URL('ccis/examples/snake/', root);
 const fx = new URL('ccis/fixtures/snake/', root);
-const MARKET = new URL('market', root).pathname;
+const MARKET = fileURLToPath(new URL('market', root));
 const read = (u) => JSON.parse(readFileSync(u, 'utf8'));
 const exa = (f) => read(new URL(f, ex));
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -37,8 +38,8 @@ function cli(args) {
 const index = read(new URL('index.json', fx));
 const caseFile = (c, kind) => read(new URL(`${c.class}/${c.case}.${kind}.json`, fx));
 const allCases = () => [
-  ...index.cases.map((c) => ({ name: c.case, envPath: new URL(`${c.class}/${c.case}.envelope.json`, fx).pathname, env: caseFile(c, 'envelope'), want: caseFile(c, 'expected') })),
-  { name: 'emr-export', envPath: new URL('emr-export/emr-demo-case.envelope.json', fx).pathname, env: read(new URL('emr-export/emr-demo-case.envelope.json', fx)), want: read(new URL('emr-export/emr-demo-case.expected.json', fx)) },
+  ...index.cases.map((c) => ({ name: c.case, envPath: fileURLToPath(new URL(`${c.class}/${c.case}.envelope.json`, fx)), env: caseFile(c, 'envelope'), want: caseFile(c, 'expected') })),
+  { name: 'emr-export', envPath: fileURLToPath(new URL('emr-export/emr-demo-case.envelope.json', fx)), env: read(new URL('emr-export/emr-demo-case.envelope.json', fx)), want: read(new URL('emr-export/emr-demo-case.expected.json', fx)) },
 ];
 const NORMAL = () => allCases().find((c) => c.name === 'normal-01-all-enabled');
 const PARAMS = { targetIntervalDuration: { value: { amount: 120, unit: 'min' } }, acceptedCertainty: { value: 'accept' }, edgeRule: { value: 'inside' }, expectedItems: { value: ['clottingTestStatus', 'clottingTestStartTime', 'clottingResultReadTime', 'clottingResult'] }, readTimeWindow: { value: { amount: 30, unit: 'min' } } };
@@ -341,12 +342,12 @@ test('(e) without --params every parameter is disabled and no placeholder appear
 // (f) Purity and scope
 // =============================================================================================
 
-test('(f) the flow module has no network, clock, randomness or eval; only the two CLI files import node:fs', () => {
+test('(f) the flow module has no network, clock, randomness or eval; only the named CLI files import node:fs', () => {
   const src = readFileSync(new URL('ccis-cli-flow.js', root), 'utf8').replace(/\/\/.*$/gm, '');
   for (const re of [/\bfetch\(/, /XMLHttpRequest/, /node:(http|https|net|dgram|child_process)/, /Date\.now|new Date\b/, /Math\.random|randomUUID|node:crypto/, /\beval\(/, /new Function\b/, /\bimport\(/]) {
     assert.equal(re.test(src), false, String(re));
   }
   const importers = readdirSync(root).filter((f) => /^ccis-.*\.js$/.test(f) && /from 'node:fs'/.test(readFileSync(new URL(f, root), 'utf8'))).sort();
-  assert.deepEqual(importers, ['ccis-cli-flow.js', 'ccis-cli.js']);
+  assert.deepEqual(importers, ['ccis-cli-flow.js', 'ccis-cli.js', 'ccis-sign-cli.js']);
   assert.equal(src.split('\n').length < 400, true, 'size guard: split show into 3.7a past about 400 lines');
 });

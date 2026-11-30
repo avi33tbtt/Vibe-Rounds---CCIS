@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { JSDOM } from 'jsdom';
 import { checksumOf } from '../ccis-compile.js';
 import { buildApp } from '../scripts/build-app.js';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
 const html = readFileSync(new URL('index.html', ROOT), 'utf8');
@@ -79,7 +80,7 @@ test('in jsdom the stub runs, state is counts only, and bundled checksumOf equal
 });
 
 test('--check passes on the committed file and fails on a one-byte change', () => {
-  const script = new URL('scripts/build-app.js', ROOT).pathname;
+  const script = fileURLToPath(new URL('scripts/build-app.js', ROOT));
   assert.equal(spawnSync(process.execPath, [script, '--check'], { encoding: 'utf8' }).status, 0);
   const tmp = join(mkdtempSync(join(tmpdir(), 'ccis-app-')), 'index.html');
   writeFileSync(tmp, html.replace('Loading.', 'Loadinh.'));

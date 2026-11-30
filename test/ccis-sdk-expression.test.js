@@ -36,8 +36,10 @@ test('4.2d.1: helpers build the same tree as the JSON form, frozen', () => {
 });
 
 test('4.2d.1: operators and reference kinds equal the schema; unknown ones are refused', () => {
-  assert.deepEqual(OPERATORS, schema.$defs.expr.oneOf[0].properties.op.enum);
-  assert.deepEqual(REF_KINDS, schema.$defs.expr.oneOf[1].properties.ref.enum);
+  // The analytics builder offers the schema's operators except min, max and coalesce (ECO-B9, ED-39), which only the rule-pack builder offers (B17).
+  assert.deepEqual(OPERATORS, schema.$defs.expr.oneOf[0].properties.op.enum.filter((o) => !['min', 'max', 'coalesce'].includes(o)));
+  // Reference kinds: the plain leaf kinds, then the two reserved leaves (evaluation-time, E6a1; record-time, E6b).
+  assert.deepEqual(REF_KINDS, [...schema.$defs.expr.oneOf[1].properties.ref.enum, schema.$defs.expr.oneOf[2].properties.ref.const, schema.$defs.expr.oneOf[3].properties.ref.const]);
   refused(() => expr({ op: 'exec', args: [{ literal: true }] }), 'S-003', 'op');
   refused(() => expr({ op: 'not', args: [] }), 'S-003', 'args');
   refused(() => expr({ ref: 'file', id: 'k' }), 'S-003', 'ref');

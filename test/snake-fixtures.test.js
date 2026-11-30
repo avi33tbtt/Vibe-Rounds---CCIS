@@ -24,7 +24,9 @@ const UNIT_MIN = { min: 1, h: 60 }; // plain arithmetic for the independent reco
 const EL = element.manifest.id;
 
 // emr-export holds the EMR's own demo-case export (row DS7, tested in ccis-demo-emr-export.test.js); it is not a case class of index.json.
-const classDirs = readdirSync(fx).filter((d) => d !== 'emr-export' && statSync(new URL(d, fx)).isDirectory()).sort();
+// sections and administrations hold the envelope 0.2.0 and 0.3.0 fixture pairs (rows E1c, E2c); they have their own tests and are not case classes of index.json either.
+const NOT_CASE_CLASSES = ['emr-export', 'sections', 'administrations'];
+const classDirs = readdirSync(fx).filter((d) => !NOT_CASE_CLASSES.includes(d) && statSync(new URL(d, fx)).isDirectory()).sort();
 const cases = index.cases.map((c) => ({
   ...c,
   envelope: read(new URL(`${c.class}/${c.case}.envelope.json`, fx)),

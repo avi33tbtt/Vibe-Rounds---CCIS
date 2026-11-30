@@ -376,3 +376,5 @@ Max 3 rows per task. Append at the bottom.
 | 2026-11-30 | 5.2d | D-365 `status` filter accepts only the four labels (chunk sentence about unrecognised values dropped as it contradicted the refusal rule); an entry with an unrecognised status simply does not match. |
 | 2026-12-01 | 5.2d1 | D-366 A pathway's `scope` is prose, so population and setting filters read only `manifest.validation` (stated validation scope) from the artefact file; nothing is inferred from `scope`, names or ids. |
 | 2026-12-01 | 5.2d1 | D-367 Population and setting match by exact text only; an artefact with no readable value is left out and counted. The filter reports what is stated, never suitability. |
+| 2026-12-01 | 5.2d2 | D-368 The static compatibility filter assesses pathways only and matches on the pathway-level static outcome; `needs-data` cannot be asked for because check 4 is never assessed statically. |
+| 2026-12-01 | 5.2d2 | D-369 The runtime is a required input (refused if absent) because without it every pathway reads incompatible; the filter module does not import the app's runtime. |

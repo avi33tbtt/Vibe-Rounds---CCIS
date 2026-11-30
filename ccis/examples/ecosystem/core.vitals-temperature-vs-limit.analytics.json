@@ -1,0 +1,171 @@
+{
+  "computation": [
+    {
+      "expr": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "limit",
+                    "ref": "parameter"
+                  }
+                ],
+                "op": "is-present"
+              }
+            ],
+            "op": "not"
+          },
+          {
+            "literal": "parameter-not-enabled"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "temp",
+                    "ref": "input"
+                  },
+                  {
+                    "id": "limit",
+                    "ref": "parameter"
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "literal": "at-or-above-limit"
+              },
+              {
+                "literal": "below-limit"
+              }
+            ],
+            "op": "if"
+          }
+        ],
+        "op": "if"
+      },
+      "output": "tempVsLimit"
+    }
+  ],
+  "context": [
+    {
+      "fields": [
+        "temp"
+      ],
+      "ref": {
+        "id": "core.vitals",
+        "range": "^0.1.0",
+        "type": "contextual-element"
+      }
+    }
+  ],
+  "evidence": {
+    "sources": [],
+    "statement": "No evidence is claimed. None has been reviewed."
+  },
+  "executionProfile": {
+    "maxDepth": 24,
+    "maxOutputBytes": 65536,
+    "maxSteps": 1000
+  },
+  "inputs": [
+    {
+      "element": "core.vitals",
+      "field": "temp",
+      "key": "temp",
+      "onMissing": "indeterminate",
+      "pick": "latest",
+      "type": "quantity",
+      "units": [
+        "Cel"
+      ]
+    }
+  ],
+  "intendedUsers": [
+    "Local reviewers of care processes"
+  ],
+  "interpretation": {
+    "meaning": "Only when a local clinician has enabled the limit, whether the latest recorded temperature is below the limit (below-limit) or at or above it (at-or-above-limit). Equal to the limit is at-or-above. Without a supplied limit the answer is parameter-not-enabled. A missing, unknown, not collected, not applicable, tied or unreadable record gives indeterminate, never below.",
+    "prohibited": [
+      "Do not read either label as normal, abnormal, fever or a diagnosis.",
+      "Do not use any output as a recommendation, alert or order."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "The limit ships disabled. No limit value is given or suggested by this package; a local clinician supplies and enables it.",
+      "Only the latest record is read, by its effective time. Two records with the same latest time, or a missing, unknown or not collected record, give indeterminate.",
+      "A record whose unit is not Cel makes the whole run refuse, so no output is given. No unit conversion is part of this package."
+    ],
+    "statement": "Compares one recorded temperature with a limit. It is not decision support and not an alert."
+  },
+  "manifest": {
+    "id": "core.vitals-temperature-vs-limit",
+    "name": "Vital signs: temperature compared with a local limit",
+    "publisher": {
+      "name": "Synthetic test publisher"
+    },
+    "references": [
+      {
+        "id": "core.vitals",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      }
+    ],
+    "standard": {
+      "version": "0.2.0"
+    },
+    "status": "draft",
+    "type": "analytics-package",
+    "version": "0.1.0"
+  },
+  "operatorSet": {
+    "name": "ccis-core-ops",
+    "version": "0.2.0"
+  },
+  "outputs": [
+    {
+      "carries": [
+        "warnings",
+        "limitations",
+        "missingDataNotes"
+      ],
+      "id": "tempVsLimit",
+      "kind": "classification",
+      "labels": [
+        "below-limit",
+        "at-or-above-limit"
+      ],
+      "states": [
+        "parameter-not-enabled",
+        "indeterminate"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "allowedRange": {
+        "max": 100,
+        "min": 0
+      },
+      "enabledByDefault": false,
+      "id": "limit",
+      "kind": "quantity",
+      "label": "Temperature limit",
+      "note": "The allowed range is a plausibility bound for entry. It is not a clinical value, not a band and not a suggestion.",
+      "suppliedBy": "Local clinician (role, not yet named)",
+      "units": [
+        "Cel"
+      ]
+    }
+  ],
+  "population": "Any case with the vital signs element applied. Narrowing is for the local clinician to declare.",
+  "provenance": {
+    "basis": "None. No clinical source and no clinical review (ED-2 pending).",
+    "origin": "Synthetic demonstration for the ecosystem prototype (row 5.1b)."
+  },
+  "question": "For this case, is the latest recorded temperature below or at or above a limit that a local clinician has set?"
+}

@@ -13,6 +13,7 @@ import { mountCatalogueView } from './ccis-app-catalogue-view.js';
 import { mountPathwayFilterView } from './ccis-app-pathway-filter-view.js';
 import { mountRunView } from './ccis-app-run-view.js';
 import { mountResultsView } from './ccis-app-results-view.js';
+import { mountClinicianView } from './ccis-app-clinician-view.js';
 import { mountExportView } from './ccis-app-export-view.js';
 import { runForPage } from './ccis-app-run.js';
 import { compatibilityFor, catalogueModel, analyticsForPathway } from './ccis-app-catalogue.js';
@@ -43,6 +44,7 @@ const run = { ready: false, selected: 0, ran: false, failed: false, results: 0, 
 let market = null;
 let exportView = null;
 let resultsView = null;
+let clinicianView = null;
 let runView = null; // declared before any mount: the other views call back at mount
 let lastRecord = null; // in this closure only, for row 3.9a; never on window
 let lastSkipped = [];
@@ -56,6 +58,7 @@ const refreshRun = () => {
   lastRecord = null;
   lastSkipped = [];
   resultsView?.reset();
+  clinicianView?.reset();
   exportView?.reset();
   const result = compatibilityFor({ market, pathwayKey: selectorView?.selectedPathwayKey() ?? null, context: importView?.getContext() ?? null });
   const rows = result.ok === true
@@ -104,7 +107,7 @@ if (runRoot) {
     root: runRoot,
     onState: (s) => { for (const k of Object.keys(run)) run[k] = s[k]; },
     run: (a) => runForPage({ market, pathwayKey: selectorView?.selectedPathwayKey() ?? null, importResult: importView?.getResult() ?? null, supplied: {}, evaluationTime: a.evaluationTime, runNeedsData: a.runNeedsData, only: a.only }),
-    onRun: (record, skipped) => { lastRecord = record; lastSkipped = skipped; resultsView?.show({ ok: true, record, skipped }); exportView?.show(record); },
+    onRun: (record, skipped) => { lastRecord = record; lastSkipped = skipped; resultsView?.show({ ok: true, record, skipped }); clinicianView?.show({ ok: true, record, skipped }); exportView?.show(record); },
   });
 }
 const resultsRoot = document.getElementById('results');
@@ -115,6 +118,8 @@ if (resultsRoot) {
     onState: (s) => { for (const k of Object.keys(results)) results[k] = s[k]; },
   });
 }
+const clinicianRoot = document.getElementById('clinician');
+if (clinicianRoot) clinicianView = mountClinicianView({ document, root: clinicianRoot, onState: () => {} });
 const exportRoot = document.getElementById('export');
 if (exportRoot) {
   exportView = mountExportView({

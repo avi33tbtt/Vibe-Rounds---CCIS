@@ -6,6 +6,7 @@
 
 import { catalogueModel } from './ccis-app-catalogue.js';
 import { OUTCOMES } from './ccis-compat.js';
+import { compatSentences } from './ccis-compat-words.js';
 import { makeDom } from './ccis-app-dom.js';
 
 const S_NONE = 'No compatibility result yet.';
@@ -54,6 +55,14 @@ export function mountCatalogueView({ document, root, onState }) {
     const m = catalogueModel(result);
     const parts = m.banners.map((b) => el('p', b, 'muted'));
     const names = [...Object.keys(OUTCOMES).map((k) => [k, OUTCOMES[k]]), ['other', 'Unrecognised']];
+    const plain = compatSentences(result);
+    if (plain.length > 0) {
+      const ul = el('ul');
+      for (const p of plain) ul.append(el('li', p.text));
+      const box = el('div');
+      box.append(el('h3', 'In plain words'), ul);
+      parts.push(box);
+    }
     parts.push(el('p', `${names.map(([k, label]) => `${label} ${m.counts[k]}`).join(', ')}.`));
     if (m.rows.length > 0 && m.rows[0].outcome !== 'needs-data' && m.rows.slice(1).some((r) => r.outcome === 'needs-data')) parts.push(el('p', S_F12, 'refusal'));
     for (const key of Object.keys(m.groups)) {

@@ -46,7 +46,9 @@ test('showResult with the imported context: three rows, group headings, exact co
   api.showResult(r);
   const m = catalogueModel(r);
   assert.equal(d.querySelectorAll('details').length, 3);
-  const heads = [...d.querySelectorAll('h3')].map((h) => h.textContent);
+  const all = [...d.querySelectorAll('h3')].map((h) => h.textContent);
+  assert.equal(all[0], 'In plain words'); // row U1.5a: the plain-words list comes first
+  const heads = all.slice(1);
   const expected = Object.keys(m.groups).filter((k) => m.groups[k].length).map((k) => `${m.rows[m.groups[k][0]].label} (${m.groups[k].length})`);
   assert.deepEqual(heads, expected);
   const c = m.counts;
@@ -79,7 +81,7 @@ test('a row lists its explanations with reason ids', () => {
 test('an unknown outcome shows as Unrecognised and never as a Compatible heading', () => {
   const { api, d, last } = mount();
   api.showResult({ pathway: fake('mystery'), packages: [] });
-  assert.deepEqual([...d.querySelectorAll('h3')].map((h) => h.textContent), ['Unrecognised outcome (1)']);
+  assert.deepEqual([...d.querySelectorAll('h3')].map((h) => h.textContent).filter((h) => h !== 'In plain words'), ['Unrecognised outcome (1)']);
   assert.equal(last().other, 1);
 });
 

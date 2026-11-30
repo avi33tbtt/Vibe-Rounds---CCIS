@@ -42,7 +42,8 @@ async function pickEnvelope(w, text = ENV_TEXT) {
 const sels = (w) => w.document.querySelectorAll('#select select');
 const choose = (w, i, v) => { const s = sels(w)[i]; s.value = v; s.dispatchEvent(new w.Event('change')); };
 const compat = (w) => w.document.getElementById('compat');
-const headings = (w) => [...compat(w).querySelectorAll('h3')].map((h) => h.textContent);
+// 'In plain words' (row U1.5a) is not an outcome group; it is checked in test/ccis-compat-words.test.js.
+const headings = (w) => [...compat(w).querySelectorAll('h3')].map((h) => h.textContent).filter((h) => h !== 'In plain words');
 const clickText = (w, root, label) => [...w.document.querySelectorAll(`${root} button`)].find((b) => b.textContent.trim() === label);
 const NONE = { shown: false, rows: 0, needsData: 0, incompatible: 0, other: 0 };
 

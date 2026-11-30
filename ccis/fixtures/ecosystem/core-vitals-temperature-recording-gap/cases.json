@@ -1,0 +1,336 @@
+{
+  "note": "Synthetic cases only. The gap of 1440 min and every reading are test inputs: none is a clinical value or a suggestion. Evaluation time 2026-03-02T12:00:00Z. Expected labels are worked by hand: minutes are the evaluation time minus the effective time of the latest record (2026-03-02T00:00Z is 720; 2026-03-01T12:00Z is 1440; 2026-03-01T11:59Z is 1441; 2026-02-28T12:00Z is 2880). More than the gap is gap-exceeded; equal or less is within-gap. No gap supplied gives parameter-not-enabled. A tie, a missing, unreadable, not-collected or not-applicable record gives indeterminate, never gap-exceeded. A record after the evaluation time is a conflict.",
+  "evaluationTime": "2026-03-02T12:00:00Z",
+  "cases": [
+    {
+      "class": "normal",
+      "case": "recent-within",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "within-gap"
+      },
+      "tests": "12 hours (720 min) since the record against a 1440 min test gap is within."
+    },
+    {
+      "class": "normal",
+      "case": "old-beyond",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-02-28T12:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "gap-exceeded"
+      },
+      "tests": "2 days (2880 min) against 1440 min is beyond."
+    },
+    {
+      "class": "normal",
+      "case": "latest-by-time-not-order",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-02-28T12:00:00Z",
+          "value": 35,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T06:00:00Z",
+          "value": 37,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "within-gap"
+      },
+      "tests": "The latest by effective time is 360 min ago, so within, whatever the order of the records."
+    },
+    {
+      "class": "boundary",
+      "case": "equal-is-within",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T12:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "within-gap"
+      },
+      "tests": "Exactly 1440 min equals the gap: within."
+    },
+    {
+      "class": "boundary",
+      "case": "one-minute-over",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-01T11:59:00Z",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "gap-exceeded"
+      },
+      "tests": "1441 min against 1440 is beyond."
+    },
+    {
+      "class": "boundary",
+      "case": "zero-gap-record-at-evaluation-time",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T12:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 0,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "within-gap"
+      },
+      "tests": "0 min elapsed against a 0 min gap: equal is within."
+    },
+    {
+      "class": "missing",
+      "case": "no-record",
+      "records": [],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "indeterminate"
+      },
+      "tests": "No record is unknown, never a long gap."
+    },
+    {
+      "class": "missing",
+      "case": "not-collected",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-collected"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "indeterminate"
+      },
+      "tests": "A stated not-collected record is unknown."
+    },
+    {
+      "class": "missing",
+      "case": "unreadable-time",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "not-a-time",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "indeterminate"
+      },
+      "tests": "A record with an unreadable time gives no number and no label."
+    },
+    {
+      "class": "conflicting",
+      "case": "tie-for-latest",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        },
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 38,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "indeterminate"
+      },
+      "tests": "Two records with the same latest time are never guessed between."
+    },
+    {
+      "class": "conflicting",
+      "case": "record-after-evaluation-time",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-03T12:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "conflict"
+      },
+      "tests": "A record dated after the evaluation time is a conflict, never within."
+    },
+    {
+      "class": "out-of-scope",
+      "case": "not-applicable",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "state": "not-applicable"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1440,
+            "unit": "min"
+          }
+        }
+      },
+      "expect": {
+        "tempRecordingGap": "indeterminate"
+      },
+      "tests": "A stated not-applicable record is indeterminate (D-344)."
+    },
+    {
+      "class": "disabled",
+      "case": "no-gap-supplied",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-02-28T12:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {},
+      "expect": {
+        "tempRecordingGap": "parameter-not-enabled"
+      },
+      "tests": "No gap supplied: parameter-not-enabled whatever was recorded."
+    },
+    {
+      "class": "unit-refusal",
+      "case": "gap-in-hours",
+      "records": [
+        {
+          "key": "temp",
+          "effective": "2026-03-02T00:00:00Z",
+          "value": 36,
+          "unit": "Cel"
+        }
+      ],
+      "supplied": {
+        "maxGap": {
+          "value": {
+            "amount": 1,
+            "unit": "h"
+          }
+        }
+      },
+      "refuses": true,
+      "tests": "A gap in a unit the parameter does not declare refuses the run."
+    }
+  ]
+}

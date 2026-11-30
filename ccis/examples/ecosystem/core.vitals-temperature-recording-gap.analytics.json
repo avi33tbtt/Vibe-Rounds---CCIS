@@ -1,0 +1,202 @@
+{
+  "computation": [
+    {
+      "expr": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "maxGap",
+                    "ref": "parameter"
+                  }
+                ],
+                "op": "is-present"
+              }
+            ],
+            "op": "not"
+          },
+          {
+            "literal": "parameter-not-enabled"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "temp",
+                    "ref": "record-time"
+                  },
+                  {
+                    "ref": "evaluation-time"
+                  }
+                ],
+                "op": "gt"
+              },
+              {
+                "literal": "conflict"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "id": "temp",
+                            "ref": "record-time"
+                          },
+                          {
+                            "ref": "evaluation-time"
+                          }
+                        ],
+                        "op": "time-diff"
+                      },
+                      {
+                        "id": "maxGap",
+                        "ref": "parameter"
+                      }
+                    ],
+                    "op": "gt"
+                  },
+                  {
+                    "literal": "gap-exceeded"
+                  },
+                  {
+                    "literal": "within-gap"
+                  }
+                ],
+                "op": "if"
+              }
+            ],
+            "op": "if"
+          }
+        ],
+        "op": "if"
+      },
+      "output": "tempRecordingGap"
+    }
+  ],
+  "context": [
+    {
+      "fields": [
+        "temp"
+      ],
+      "ref": {
+        "id": "core.vitals",
+        "range": "^0.1.0",
+        "type": "contextual-element"
+      }
+    }
+  ],
+  "conversions": [],
+  "evidence": {
+    "sources": [],
+    "statement": "No evidence is claimed. None has been reviewed."
+  },
+  "executionProfile": {
+    "maxDepth": 24,
+    "maxOutputBytes": 65536,
+    "maxSteps": 1000
+  },
+  "inputs": [
+    {
+      "element": "core.vitals",
+      "field": "temp",
+      "key": "temp",
+      "onMissing": "indeterminate",
+      "pick": "latest",
+      "type": "quantity",
+      "units": [
+        "Cel"
+      ]
+    }
+  ],
+  "intendedUsers": [
+    "Local reviewers of care processes"
+  ],
+  "interpretation": {
+    "meaning": "Only when a local clinician has enabled the gap, whether the time from the effective time of the latest recorded temperature to the evaluation time is longer than the gap (gap-exceeded) or not (within-gap). Equal to the gap is within-gap. Without a supplied gap the answer is parameter-not-enabled. A record dated after the evaluation time is a conflict. A missing, unknown, not collected, not applicable, tied or unreadable record gives indeterminate, never gap-exceeded and never within-gap.",
+    "prohibited": [
+      "Do not read either label as overdue, missed care, a quality or timeliness measure of care, or a statement that a temperature is needed.",
+      "Do not read either label as normal, abnormal or a diagnosis.",
+      "Do not use any output as a recommendation, alert or order."
+    ]
+  },
+  "limitations": {
+    "items": [
+      "The gap ships disabled. No gap length is given or suggested by this package; a local clinician supplies and enables it, in minutes.",
+      "Only the latest record is read, by its effective time. Two records with the same latest time, or a missing, unknown, not collected or not applicable record, give indeterminate: unknown is never read as a long gap or a short one.",
+      "A record whose unit is not Cel makes the whole run refuse, so no output is given. A gap supplied in a unit other than minutes is refused. No unit conversion is part of this package."
+    ],
+    "statement": "Describes the time since a recorded temperature. It is not decision support, not a reminder and not an alert."
+  },
+  "manifest": {
+    "id": "core.vitals-temperature-recording-gap",
+    "name": "Vital signs: time since the latest recorded temperature compared with a local gap",
+    "publisher": {
+      "name": "Synthetic test publisher"
+    },
+    "references": [
+      {
+        "id": "core.vitals",
+        "type": "contextual-element",
+        "version": "0.1.0"
+      }
+    ],
+    "standard": {
+      "version": "0.2.0"
+    },
+    "status": "draft",
+    "type": "analytics-package",
+    "version": "0.1.0"
+  },
+  "operatorSet": {
+    "name": "ccis-core-ops",
+    "version": "0.2.0"
+  },
+  "outputs": [
+    {
+      "carries": [
+        "warnings",
+        "limitations",
+        "missingDataNotes"
+      ],
+      "id": "tempRecordingGap",
+      "kind": "classification",
+      "labels": [
+        "within-gap",
+        "gap-exceeded"
+      ],
+      "states": [
+        "parameter-not-enabled",
+        "indeterminate",
+        "conflict"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "allowedRange": {
+        "max": 525600,
+        "min": 0
+      },
+      "enabledByDefault": false,
+      "id": "maxGap",
+      "kind": "duration",
+      "label": "Longest time since the latest recorded temperature",
+      "note": "The allowed range is a technical bound of the format. It is not a clinical value and not a suggestion.",
+      "suppliedBy": "Local clinician (role, not yet named)",
+      "units": [
+        "min"
+      ]
+    }
+  ],
+  "population": "Any case with the vital signs element applied. Narrowing is for the local clinician to declare.",
+  "provenance": {
+    "basis": "None. No clinical source and no clinical review (ED-2 pending).",
+    "origin": "Synthetic demonstration for the prototype (row 5.2a)."
+  },
+  "question": "For this case, is the time since the latest recorded temperature within or longer than a gap that a local clinician has set?"
+}

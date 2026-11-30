@@ -22,7 +22,7 @@ const rule = (ok) => { if (!ok) throw new SdkError('S-004', ''); };
 // One declared input: which field of which element, its type and what happens when it is missing.
 export function analyticsInput(spec) {
   const i = shape(spec, {
-    allowed: { key: keyText, element: artefactId, field: keyText, type: oneOf(FIELD_TYPES), units, onMissing: oneOf(NON_VALUE_STATES), pick: oneOf(['latest']) },
+    allowed: { key: keyText, element: artefactId, field: keyText, type: oneOf(FIELD_TYPES), units, onMissing: oneOf(NON_VALUE_STATES), pick: oneOf(['latest', 'previous']) },
     required: ['key', 'element', 'field', 'type', 'onMissing'],
   }, '');
   rule(!['quantity', 'integer'].includes(i.type) || 'units' in i);

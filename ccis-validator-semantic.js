@@ -29,6 +29,7 @@ export const SEMANTIC_RULES = [
   { ruleId: 'CCIS-V4-008', layer: 4, severity: 'warning', summary: 'An output declares a non-value state that its computation cannot give.' },
   { ruleId: 'CCIS-V4-009', layer: 4, severity: 'error', summary: 'A field carries a terminology binding but its type is not code.' },
   { ruleId: 'CCIS-V4-010', layer: 4, severity: 'error', summary: 'A unit string is clearly not a valid UCUM unit.' },
+  { ruleId: 'CCIS-V4-019', layer: 4, severity: 'error', summary: 'An input with pick previous has no pick latest input on the same element and field, or repeats a previous for that field.' },
   { ruleId: 'CCIS-V4-011', layer: 4, severity: 'warning', summary: 'A unit string could not be decided offline (annotation or unit not in the small built-in table), so it was not checked.' },
   { ruleId: 'CCIS-V5-001', layer: 5, severity: 'error', summary: 'A transition, outcome or timing names a stage or node that does not exist.' },
   { ruleId: 'CCIS-V5-002', layer: 5, severity: 'error', summary: 'A stage cannot be reached from the first stage by any transition.' },
@@ -210,6 +211,18 @@ export function semanticLayer(doc, kind) {
   arr(doc.outputs).forEach((x, i) => isObj(x) && typeof x.id === 'string' && outputs.set(x.id, { ...x, at: i }));
   const usedInputs = new Set();
   const usedParams = new Set();
+
+  // Row 5.1c1: `pick: previous` reads the record before the latest, so it needs a `pick: latest` input on the same
+  // element and field, and is declared once per field.
+  const fieldKey = (x) => `${x.element}\u0000${x.field}`;
+  const latestFields = new Set(arr(doc.inputs).filter((x) => isObj(x) && x.pick === 'latest').map(fieldKey));
+  const previousFields = new Set();
+  arr(doc.inputs).forEach((x, i) => {
+    if (!isObj(x) || x.pick !== 'previous') return;
+    if (!latestFields.has(fieldKey(x))) out.push(diag('error', 'CCIS-V4-019', `/inputs/${i}/pick`, `The input "${x.key}" picks the previous record, but no input picks the latest record of the same field.`, 'Add an input for the same element and field with "pick": "latest", or remove "previous".'));
+    else if (previousFields.has(fieldKey(x))) out.push(diag('error', 'CCIS-V4-019', `/inputs/${i}/pick`, `The input "${x.key}" repeats a previous-record input for the same field.`, 'Keep one previous-record input for each field.'));
+    previousFields.add(fieldKey(x));
+  });
 
   // Time zones named by declared conversions.
   arr(doc.conversions).forEach((c, i) => {

@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-017 (2026-11-30): input member `pick: previous`, declaration side (0.2.0)
+
+- **Requirements affected:** none changed; no requirement text is edited (CCIS-REQ-019, the amendment rule, applied).
+- **Change:** An analytics input may declare `"pick": "previous"`: the record just before the latest by effective time. It is allowed only beside an input with `"pick": "latest"` on the same element and field, once per field (new validator row CCIS-V4-019). `record-time` of a `previous` input is still refused (CCIS-V4-003). The analytics schema, the SDK input builder and the validator accept and check it. Nothing reads it at run time yet.
+- **Reason:** A trend (row 5.1c3) compares two readings of one field; today an input can take only the latest.
+- **Raised by:** row 5.1c1 (`plan-chunks/chunk-5.1c1-previous-pick-declaration.md`). The binder and executor follow in row 5.1c2.
+- **Approved:** by the project owner on 2026-11-30, by approving `plan-chunks/chunk-5.1c1-previous-pick-declaration.md` ("do next").
+
 ## A-016 (2026-11-30): linear conversions apply `offset` (0.2.0)
 
 - **Requirements affected:** none changed; no requirement text is edited. Behaviour of the run binder and the executor only (CCIS-REQ-043: a conversion is named, versioned and declared).

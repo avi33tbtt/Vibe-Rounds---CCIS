@@ -61,7 +61,7 @@
           "type": { "enum": ["quantity", "integer", "boolean", "code", "string", "date", "datetime"] },
           "units": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^\\S+$" } },
           "onMissing": { "$ref": "#/$defs/nonValueState" },
-          "pick": { "const": "latest", "description": "Several records: take the latest by effective time (E6b). Without it, several records give conflicting." }
+          "pick": { "enum": ["latest", "previous"], "description": "Several records: `latest` takes the latest by effective time (E6b); `previous` takes the record just before it (5.1c, needs a `latest` input on the same element and field). Without it, several records give conflicting." }
         },
         "allOf": [
           { "if": { "type": "object", "properties": { "type": { "enum": ["quantity", "integer"] } }, "required": ["type"] }, "then": { "required": ["units"] } }

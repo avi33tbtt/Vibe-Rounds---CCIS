@@ -56,3 +56,24 @@ export function filterCatalogue({ index, filters = {} } = {}) {
   }
   return { ok: true, entries: out, unmatchedFacet };
 }
+
+// Row 5.2d1: stated validation scope. Reads manifest.validation (population, setting) from the artefact text already in market.files.
+// Exact text only. Reports what an artefact states, never suitability. Unreadable facet: left out and counted.
+export function filterByValidatedScope({ market, entries, filters = {} } = {}) {
+  if (!isObj(filters) || Object.keys(filters).some((k) => k !== 'population' && k !== 'setting')
+    || Object.values(filters).some((v) => typeof v !== 'string' || v === '')) return refuse('CAT-F-005', 'The scope filters are not allowed.');
+  if (!isObj(market) || !isObj(market.index) || !Array.isArray(market.index.entries) || !isObj(market.files)) return refuse('CAT-F-006', 'The market has no index or files.');
+  if (entries !== undefined && !Array.isArray(entries)) return refuse('CAT-F-007', 'The entries must be a list.');
+  const list = (entries ?? market.index.entries).filter(isObj);
+  const keys = Object.keys(filters);
+  if (keys.length === 0) return { ok: true, entries: list, unmatchedFacet: 0 };
+  const out = [];
+  let unmatchedFacet = 0;
+  for (const e of list) {
+    let v = null;
+    try { v = JSON.parse(market.files[e.path])?.manifest?.validation; } catch { v = null; }
+    if (!isObj(v) || keys.some((k) => typeof v[k] !== 'string')) { unmatchedFacet += 1; continue; }
+    if (keys.every((k) => v[k] === filters[k])) out.push(e);
+  }
+  return { ok: true, entries: out, unmatchedFacet };
+}

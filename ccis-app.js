@@ -30,6 +30,7 @@ import { previewModel } from './ccis-app-preview.js';
 import { diffArtefacts } from './ccis-app-diff.js';
 import { EPISTEMIC_STATES, SOURCE_CLASSES, TIME_SEMANTICS } from './ccis-sdk-element.js';
 import { makeDom } from './ccis-app-dom.js';
+import { mountShell } from './ccis-app-shell.js';
 
 const app = { marketLoaded: false, entries: 0, runs: 0, refused: false };
 const imp = { imported: false, refused: false, accepted: 0, rejected: 0, unmapped: 0, ambiguous: 0 };
@@ -96,6 +97,10 @@ const savePage = ({ filename, text }) => {
   }
   return true;
 };
+// U3.2b: the page shell (step bar and Help button) first; it only draws into its own two places.
+const shellSteps = document.getElementById('shell-steps');
+const shellHelp = document.getElementById('shell-help');
+if (shellSteps && shellHelp) mountShell({ document, stepsRoot: shellSteps, helpRoot: shellHelp });
 const status = document.getElementById('status');
 const setStatus = (t) => { if (status) status.textContent = t; };
 setStatus('Ready. No shared library is loaded and nothing has been run.');

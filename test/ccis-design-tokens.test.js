@@ -1,6 +1,6 @@
 // Row U3.1b: the design tokens copy in CCIS. Prototype. Synthetic data only. Not for clinical use.
 // The copy must equal Studio's master (hash file, and STUDIO_DIR when set); the one inline style is the copy first, then ccis-app.css;
-// the CSP hash covers it; the page stays self-contained.
+// the CSP hash covers it; the page stays self-contained. (U3.2b: the shell file now sits between the tokens and ccis-app.css; test/ccis-shell.test.js checks the full order.)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -38,10 +38,10 @@ test('4 every var(--vr-x) used in either file is defined by the tokens', () => {
   for (const u of used) assert.ok(defined.has(u), `--vr-${u} is used but not defined`);
 });
 
-test('5 the page is built from it: one inline style, copy first, CSP hash matches, banner and refusal box kept', () => {
+test('5 the page is built from it: one inline style, copy first (then the shell copy and ccis-app.css), CSP hash matches, banner and refusal box kept', () => {
   const page = buildApp();
   const m = page.match(/<style>([\s\S]*?)<\/style>/);
-  assert.equal(m[1], rd('ccis-design-tokens.css') + rd('ccis-app.css'));
+  assert.equal(m[1], rd('ccis-design-tokens.css') + rd('ccis-design-shell.css') + rd('ccis-app.css'));
   assert.ok(m[1].startsWith('/* Vibe Rounds shared design tokens'));
   assert.ok(page.includes(`style-src 'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`));
   assert.equal((page.match(/<style>/g) ?? []).length, 1);

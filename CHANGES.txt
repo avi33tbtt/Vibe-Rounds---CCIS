@@ -1,5 +1,11 @@
-Studio changes for task U2.3c (glossary in the EMR page), 2026-12-01
-Paths are relative to the Studio repo root. Only the plan file changes in Studio; the work is in the EMR zip.
+CCIS changes for task U2.3b (glossary copy), 2026-12-01
+Paths are relative to the CCIS repo root. No generated page changed.
+After unzipping: npm test   (expect 2024 pass, 0 fail). Optional: STUDIO_DIR=<studio checkout> node --test test/ccis-glossary.test.js
 
-changed  INTEGRATION_UX_PLAN.md       (U2.3c and U2.3 ticked; Progress log row)
-changed  CHANGES.txt                  (this file)
+new      ccis-glossary.json          (byte copy of Studio glossary.json)
+new      ccis-glossary.js            (byte copy of Studio src/glossary.js)
+new      ccis-glossary-source.json   (hashes of the two copies)
+new      ccis-glossary-data.js       (loads the data; exports GLOSSARY, lookup, describe)
+new      test/ccis-glossary.test.js  (5 cases)
+changed  CCIS_TASK_TRACKER.md        (row ECO-U2.3b)
+changed  CHANGES.txt                 (this file)

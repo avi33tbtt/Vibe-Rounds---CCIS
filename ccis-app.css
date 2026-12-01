@@ -1,12 +1,2 @@
-:root{color-scheme:light dark;--warn-bg:#fff3cd;--warn-fg:#664d03;--bg:#fff;--fg:#1b1b1b;--muted:#5c5c5c}
-@media (prefers-color-scheme:dark){:root{--warn-bg:#4a3b00;--warn-fg:#ffe69c;--bg:#161616;--fg:#eee;--muted:#b0b0b0}}
-body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-.banner{margin:0;padding:.6rem 1rem;font-weight:600;background:var(--warn-bg);color:var(--warn-fg)}
-main{padding:1rem;max-width:60rem;margin:0 auto}
-.muted{color:var(--muted)}
-h2{font-size:1.15rem}
-button,input{font:inherit}
-.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{text-align:left;padding:.3rem .5rem;border-bottom:1px solid var(--muted)}
-.refusal{border:2px solid var(--warn-fg);padding:.4rem 1rem;background:var(--warn-bg);color:var(--warn-fg)}
+/* CCIS-only additions. The shared tokens and components are in ccis-design-tokens.css (a byte copy of Studio design/tokens.css, row U3.1b); the build puts that file first. */
+.table-wrap{margin:var(--vr-space-2) 0}

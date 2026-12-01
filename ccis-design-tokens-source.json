@@ -1,0 +1,9 @@
+{
+  "form": "ccis-design-tokens-source/1",
+  "note": "Prototype. Synthetic data only. Not for clinical use. ccis-design-tokens.css is a byte copy of Studio design/tokens.css (plan row U3.1b). Change it in Studio and copy again; never edit it here.",
+  "from": "https://github.com/avi33tbtt/Vibe-Rounds---Clinical-Intelligence-Studio",
+  "studioHead": "94c3483",
+  "files": {
+    "ccis-design-tokens.css": { "from": "design/tokens.css", "sha256": "24e44d894f0c3bc4a7cc6a3e8db13ae5030c4b28957d445bb3bb5b4fd9b05e7e" }
+  }
+}

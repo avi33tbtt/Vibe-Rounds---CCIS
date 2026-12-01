@@ -46,7 +46,8 @@ export function buildApp({ marketBase, aiOrigin } = {}) {
   if (aiOrigin !== undefined && aiOrigin !== AI_ORIGIN) throw new Error('ai origin is not acceptable');
   const connect = [marketBase, aiOrigin].filter((x) => x !== undefined).join(' ') || "'none'";
   const script = bundleScript();
-  const style = readFileSync(here('ccis-app.css'), 'utf8');
+  // U3.1b: the shared design file (a byte copy of Studio's) first, then the CCIS-only additions. One inline style, hashed into the CSP.
+  const style = readFileSync(here('ccis-design-tokens.css'), 'utf8') + readFileSync(here('ccis-app.css'), 'utf8');
   const csp = `default-src 'none'; script-src 'sha256-${b64(script)}'; style-src 'sha256-${b64(style)}'; ` +
     CSP_DIRECTIVES.slice(1).map((d) => `${d} ${d === 'connect-src' ? connect : "'none'"}`).join('; ') + "; script-src-attr 'none'; style-src-attr 'none'";
   const template = readFileSync(here('ccis-app.template.html'), 'utf8');

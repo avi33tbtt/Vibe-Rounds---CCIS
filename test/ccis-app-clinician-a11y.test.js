@@ -71,8 +71,7 @@ test('keyboard: the only interactive elements are native details and summary', (
   assert.ok(tags.has('details') && tags.has('summary'));
 });
 
-// Contrast. Ratios computed by hand from the WCAG formula, not by this code:
-// light .refusal #664d03 on #fff3cd 7.21; light .muted #5c5c5c on #fff 6.69; dark .refusal #ffe69c on #4a3b00 8.90; dark .muted #b0b0b0 on #161616 8.34.
+// Contrast (U3.1b: the colours now come from the shared design file ccis-design-tokens.css). WCAG formula, computed here.
 const lin = (c) => { const x = c / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
 const lum = (hex) => {
   let h = hex.replace('#', '');
@@ -82,22 +81,20 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
-test('contrast of .refusal and .muted text is at least 4.5, light and dark', () => {
-  const css = readFileSync('ccis-app.css', 'utf8');
-  const vars = (block) => Object.fromEntries([...block.matchAll(/--([a-z-]+):(#[0-9a-f]{3,6})/g)].map((x) => [x[1], x[2]]));
-  const light = vars(css.match(/^:root\{([^}]*)\}/m)[1]);
-  const dark = { ...light, ...vars(css.match(/prefers-color-scheme:dark\)\{:root\{([^}]*)\}/)[1]) };
-  assert.match(css, /\.refusal\{[^}]*background:var\(--warn-bg\);color:var\(--warn-fg\)/);
-  assert.match(css, /\.muted\{color:var\(--muted\)\}/);
-  assert.match(css, /body\{[^}]*background:var\(--bg\)/);
+test('contrast of .refusal and .muted text is at least 4.5, light and dark, from the shared tokens', () => {
+  const css = readFileSync('ccis-design-tokens.css', 'utf8');
+  const vars = (block) => Object.fromEntries([...block.matchAll(/--vr-([a-z-]+):(#[0-9a-f]{3,6})/g)].map((x) => [x[1], x[2]]));
+  const [lightPart, darkPart] = css.split('@media (prefers-color-scheme:dark){');
+  const light = vars(lightPart);
+  const dark = { ...light, ...vars(darkPart.split('\n}')[0]) };
+  assert.match(css, /\.refusal,\.error\{[^}]*background:var\(--vr-danger-bg\);color:var\(--vr-fg\)/);
+  assert.match(css, /\.muted\{color:var\(--vr-muted\)\}/);
+  assert.match(css, /body\{[^}]*background:var\(--vr-bg\)/);
   const cases = [
-    ['light refusal', ratio(light['warn-fg'], light['warn-bg']), 7.21],
-    ['light muted', ratio(light.muted, light.bg), 6.69],
-    ['dark refusal', ratio(dark['warn-fg'], dark['warn-bg']), 8.9],
-    ['dark muted', ratio(dark.muted, dark.bg), 8.34],
+    ['light refusal', ratio(light.fg, light['danger-bg'])],
+    ['light muted', ratio(light.muted, light.bg)],
+    ['dark refusal', ratio(dark.fg, dark['danger-bg'])],
+    ['dark muted', ratio(dark.muted, dark.bg)],
   ];
-  for (const [name, got, want] of cases) {
-    assert.ok(got >= 4.5, `${name} ${got}`);
-    assert.ok(Math.abs(got - want) < 0.01, `${name} ${got} vs ${want}`);
-  }
+  for (const [name, got] of cases) assert.ok(got >= 4.5, `${name} ${got}`);
 });

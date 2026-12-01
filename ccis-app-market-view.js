@@ -6,6 +6,7 @@
 
 import { loadFromFiles, marketView, refusalView } from './ccis-app-market.js';
 import { makeDom } from './ccis-app-dom.js';
+import { plainErrorBlock } from './ccis-app-plain-error.js';
 
 const READY = 'Ready. No shared library is loaded and nothing has been run.';
 const COLUMNS = [['id', 'ID'], ['type', 'Type'], ['version', 'Version'], ['status', 'Status'], ['checksumShort', 'Fingerprint'], ['validationSummary', 'Validation record'], ['warningCount', 'Warnings']];
@@ -55,11 +56,16 @@ export function mountMarketView({ document, root, onState }) {
     const v = refusalView(r);
     const box = el('div', undefined, 'refusal');
     box.setAttribute('role', 'alert');
-    box.append(el('strong', `Shared library refused (${v.id})`), el('p', v.sentence));
-    if (v.detail.length) {
-      const list = el('ul');
-      for (const d of v.detail) list.append(el('li', d));
-      box.append(list);
+    // A known code shows three plain sentences and keeps the code, the program's own sentence and the detail lines under "Details" (row U2.5d).
+    const plainBox = plainErrorBlock(el, v.id, [v.sentence], v.detail);
+    if (plainBox) box.append(el('strong', 'Shared library refused'), plainBox);
+    else {
+      box.append(el('strong', `Shared library refused (${v.id})`), el('p', v.sentence));
+      if (v.detail.length) {
+        const list = el('ul');
+        for (const d of v.detail) list.append(el('li', d));
+        box.append(list);
+      }
     }
     box.append(el('p', 'Nothing was loaded and nothing has been run.'));
     result.replaceChildren(box);

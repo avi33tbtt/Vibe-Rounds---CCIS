@@ -24,6 +24,7 @@ import { importEnvelope } from './ccis-import.js';
 import { resolveCompatibility, OUTCOMES } from './ccis-compat.js';
 import { compatSentences } from './ccis-compat-words.js';
 import { conceptLabels, labelFirst } from './ccis-concept-labels.js';
+import { plainSentences } from './ccis-plain-errors-data.js';
 import { planRun, executeRun, verifyRecord } from './ccis-run.js';
 
 // What this command line offers the engine: the same description the run tests use.
@@ -129,8 +130,12 @@ const compact = (v) => (v !== null && typeof v === 'object' ? canon(v) : JSON.st
 class Refused extends Error {
   constructor(id, text, detail) { super(id); this.refusal = { id, text, detail }; }
 }
+// One extra line in plain words for a code CCIS can explain (M-, S-, CCIS-V, CCIS-C-); none for any other code. Display only (row U2.5d).
+export const plainLine = (code) => { const p = plainSentences(code); return p ? `  in plain words: ${p.what} ${p.why} ${p.next}` : null; };
 function printRefusal(io, r) {
   io.err(`refused ${r.id}: ${r.text}`);
+  const pl = plainLine(r.id);
+  if (pl) io.err(pl);
   if (r.detail !== undefined && r.detail !== null) io.err(`  detail: ${compact(r.detail)}`);
 }
 const fromMarket = (r) => new Refused(r.refusal.id, r.refusal.reason, r.refusal.detail);

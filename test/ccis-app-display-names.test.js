@@ -64,7 +64,7 @@ test('3: no fixed sentence in the page source files holds an old word (the AI pr
 test('4: ids stay: refusal ids, type ids and the market code paths are untouched by the wording', () => {
   const view = readFileSync(new URL('ccis-app-draft-view.js', ROOT), 'utf8');
   const form = readFileSync(new URL('ccis-app-draft.js', ROOT), 'utf8');
-  assert.match(readFileSync(new URL('ccis-app-market-view.js', ROOT), 'utf8'), /Shared library refused \(\$\{v\.id\}\)/); // the M-… id is still shown
+  assert.match(readFileSync(new URL('ccis-app-market-view.js', ROOT), 'utf8'), /Shared library refused/); // the M-… id is shown inside Details (row U2.5d)
   assert.match(form + view, /artefactType/); // the request member name is a file-format name: never reworded
   assert.match(readFileSync(new URL('ccis-app-import-view.js', ROOT), 'utf8'), /v\.header\.version/); // header fields still read as before
 });

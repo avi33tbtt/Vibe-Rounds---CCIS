@@ -119,7 +119,7 @@ test('hostile strings are inert, unchanged, and onState stays small', () => {
 
 test('source scan: only the DOM helper, no network, storage, clock, innerHTML, or action controls', () => {
   const src = readFileSync(new URL('../ccis-app-form-results-view.js', import.meta.url), 'utf8').replace(/^\/\/.*$/gm, '');
-  assert.deepEqual([...src.matchAll(/from '([^']+)'/g)].map((x) => x[1]), ['./ccis-app-dom.js']);
+  assert.deepEqual([...src.matchAll(/from '([^']+)'/g)].map((x) => x[1]), ['./ccis-app-dom.js', './ccis-app-plain-error.js']); // row U2.5d added the plain-error block
   for (const bad of [/\bfetch\b/, /localStorage|sessionStorage|indexedDB/, /\bDate\b/, /Math\.random/, /innerHTML/, /el\('button'/]) assert.equal(bad.test(src), false, String(bad));
   assert.ok(/makeDom\(/.test(src));
   const m = mount(); m.v.show({ draft: ACCEPTED() });

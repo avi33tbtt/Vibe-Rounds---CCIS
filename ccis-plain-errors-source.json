@@ -1,0 +1,16 @@
+{
+  "form": "ccis-plain-errors-source/1",
+  "note": "Prototype. Synthetic data only. Not for clinical use. ccis-plain-errors.json and ccis-plain-errors.js are byte copies of Studio plain-errors.json and src/plain-errors.js (plan row U2.5d). Change them in Studio and copy again; never edit them here.",
+  "from": "https://github.com/avi33tbtt/Vibe-Rounds---Clinical-Intelligence-Studio",
+  "studioHead": "c9aba71+U2.5d",
+  "files": {
+    "ccis-plain-errors.json": {
+      "from": "plain-errors.json",
+      "sha256": "6565c64dfa148cd2c33398c695c2c5d44ad02813a244238ab4813a0ca4f73b95"
+    },
+    "ccis-plain-errors.js": {
+      "from": "src/plain-errors.js",
+      "sha256": "cf80c415bd97b2bf150228a74f7f073a69552d6a5897c3a4a7a004d1ebdc52ac"
+    }
+  }
+}

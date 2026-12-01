@@ -6,6 +6,7 @@
 // Not wired into the page yet (row 4.4d).
 
 import { makeDom } from './ccis-app-dom.js';
+import { plainErrorBlock, plainRuleBlock } from './ccis-app-plain-error.js';
 
 const CAP = 100;
 const S_NONE = 'No form result yet.';
@@ -95,7 +96,10 @@ export function mountFormResultsView({ document, root, onState }) {
     if (!draft) { body.append(el('p', S_NONE)); report({}); return; }
     if (!draft.ok) {
       const x = plain(draft.sdk) ? draft.sdk : {};
-      body.append(el('p', S_REFUSED), el('p', `${s(x.code)} at ${s(x.path)}: ${s(x.sentence)}`));
+      const own = `${s(x.code)} at ${s(x.path)}: ${s(x.sentence)}`;
+      // A known item-part code shows three plain sentences with the program's own line under "Details"; otherwise the line is shown as before (row U2.5d).
+      const plainBox = typeof x.code === 'string' ? plainErrorBlock(el, x.code, [own]) : null;
+      body.append(el('p', S_REFUSED), plainBox ?? el('p', own));
       drawn = 1;
       report({ shown: true, refused: true, rows: drawn });
       return;
@@ -103,6 +107,8 @@ export function mountFormResultsView({ document, root, onState }) {
     const diag = rowsOf(draft.diagnostics).map((d) => `${s(d.severity)} ${s(d.ruleId)} ${s(d.layer)} ${s(d.path)}: ${s(d.message)}${d.hint ? ` (${s(d.hint)})` : ''}`);
     body.append(el('p', S_BUILT), el('p', `Fingerprint: ${s(draft.checksum)}`),
       part('Validator rows', [diag.length ? list(diag) : el('p', S_EMPTY)]));
+    const plainRules = plainRuleBlock(el, rowsOf(draft.diagnostics).map((d) => (plain(d) ? d.ruleId : undefined)));
+    if (plainRules) body.append(plainRules);
     const pv = previewPart(m.preview);
     if (pv) body.append(pv);
     body.append(diffPart(m.diff));

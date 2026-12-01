@@ -27,7 +27,7 @@ import { buildRunRecord, runIdInput, canonicalJson } from './ccis-demo-record.js
 import { validateArtefact, renderText } from './ccis-validator.js';
 import { buildValidationRecord, recordText } from './ccis-validation-record.js';
 import { compileArtefact } from './ccis-compile.js';
-import { flowMain, FLOW_COMMANDS } from './ccis-cli-flow.js';
+import { flowMain, FLOW_COMMANDS, plainLine } from './ccis-cli-flow.js';
 
 const NOTE = 'test-only placeholder, not a clinical value';
 // Same values as the fixture normal-01 (a test keeps them equal). Whole minutes for easy arithmetic.
@@ -234,7 +234,10 @@ function compileMain(args, io) {
     const built = compileArtefact(text, { known, fixtures });
     if (!built.ok) {
       io.err(`${file}: refused ${built.code}: ${built.reason}`);
+      const pl = plainLine(built.code);
+      if (pl) io.err(pl);
       for (const d of built.diagnostics) io.err(`  ${d.severity} ${d.ruleId} at ${typeof d.path === 'string' ? (d.path || 'the top level') : `line ${d.path.line}, column ${d.path.column}`}: ${d.message}`);
+      for (const id of [...new Set(built.diagnostics.map((d) => d.ruleId))].slice(0, 10)) { const l = plainLine(id); if (l) io.err(`${l.replace('in plain words:', `${id} in plain words:`)}`); }
       return 1;
     }
     const c = built.compiled;

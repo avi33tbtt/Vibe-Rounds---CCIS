@@ -2,6 +2,7 @@
 // Loads a market folder, imports one envelope against it and chooses a context and pathway; runs nothing yet. Later rows add one small module each.
 // The seam exposes counts and booleans only. The loaded market stays in this closure (D-153).
 
+import { conceptLabels } from './ccis-concept-labels.js';
 import { checksumOf } from './ccis-compile.js';
 import { mountMarketView } from './ccis-app-market-view.js';
 import { mountRemoteView } from './ccis-app-remote-view.js';
@@ -116,6 +117,7 @@ if (resultsRoot) {
     document,
     root: resultsRoot,
     onState: (s) => { for (const k of Object.keys(results)) results[k] = s[k]; },
+    getConceptLabel: (c) => conceptLabels(market)(c),
   });
 }
 const clinicianRoot = document.getElementById('clinician');
@@ -137,6 +139,7 @@ if (compatRoot) {
     document,
     root: compatRoot,
     onState: (s) => { for (const k of Object.keys(cat)) cat[k] = s[k]; },
+    getConceptLabel: (c) => conceptLabels(market)(c),
   });
 }
 

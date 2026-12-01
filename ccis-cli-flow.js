@@ -23,6 +23,7 @@ import { loadMarket, resolve, pin, verifyPin, M_REFUSALS } from './ccis-market.j
 import { importEnvelope } from './ccis-import.js';
 import { resolveCompatibility, OUTCOMES } from './ccis-compat.js';
 import { compatSentences } from './ccis-compat-words.js';
+import { conceptLabels, labelFirst } from './ccis-concept-labels.js';
 import { planRun, executeRun, verifyRecord } from './ccis-run.js';
 
 // What this command line offers the engine: the same description the run tests use.
@@ -202,7 +203,8 @@ function compatCmd(o, io) {
   const res = resolveCompatibility({ pathway, held: heldAll(market), context: imp.context, runtime: CLI_RUNTIME, request: { mode: 'preview' } });
   const entries = [res.pathway, ...res.packages].map((e) => ({ kind: e.ref.type, id: e.ref.id, version: e.ref.version, outcome: e.outcome, reasons: reasonsOf(e) }));
   const banners = [...new Set(res.pathway.policy.banners.map((b) => b.text))];
-  const sentences = compatSentences(res).map((x) => x.text); // row U1.5b: the same plain-words function the CCIS page uses
+  const lookup = conceptLabels(market);
+  const sentences = compatSentences(res, { conceptLabel: (concept, key) => labelFirst(lookup(concept), concept || key) }).map((x) => x.text); // row U1.5b: the same plain-words function the CCIS page uses
   if (o.flags.has('--json')) io.out(compact({ entries, banners, sentences }));
   else {
     for (const e of entries) {

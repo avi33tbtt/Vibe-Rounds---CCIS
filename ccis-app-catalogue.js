@@ -4,6 +4,7 @@
 // bundle-safe modules. Unknown never becomes compatible: an outcome or reason this page does not know is
 // shown as unrecognised and grouped apart (D-161). Findings name ids, keys and versions, never patient values.
 
+import { conceptLabels } from './ccis-concept-labels.js';
 import { resolveCompatibility, resolveStaticCompat, COMPAT_REASONS, OUTCOMES, PREVIEW_BANNER } from './ccis-compat.js';
 import { compareSemver } from './ccis-validator.js';
 import { heldFromMarket } from './ccis-app-import-report.js';
@@ -135,5 +136,9 @@ export function analyticsForPathway({ market, pathwayKey } = {}) {
     const reasons = (mine ? mine.checks : []).flatMap((c) => c.findings.map((f) => ({ reason: text(f.reason), meaning: MEANING.has(f.reason) ? MEANING.get(f.reason) : S_UNKNOWN_REASON })));
     return { id: e.id, version: e.version, listed: listed.get(e.id) ?? null, inputs, missing, filter, staticOutcome: mine && Object.hasOwn(OUTCOMES, mine.outcome) ? mine.outcome : OTHER, reasons };
   });
-  return { ok: true, pathway: { id: hit.id, version: hit.version }, concepts: [...concepts].sort(), rows };
+  // Row U1.7a: a label for every concept shown, label first in the view. Ids are unchanged.
+  const lookup = conceptLabels(market);
+  const labels = {};
+  for (const c of [...concepts, ...rows.flatMap((r) => [...r.inputs, ...r.missing])]) { const l = lookup(c); if (l !== undefined) labels[c] = l; }
+  return { ok: true, pathway: { id: hit.id, version: hit.version }, concepts: [...concepts].sort(), rows, labels };
 }

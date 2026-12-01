@@ -4,6 +4,7 @@
 // listeners through addEventListener; nothing is stored. It lists which analytics inputs line up with a pathway.
 // It never says a package may run. Not wired into the page yet (E4).
 
+import { labelFirst } from './ccis-concept-labels.js';
 import { OUTCOMES, PREVIEW_BANNER } from './ccis-compat.js';
 import { makeDom } from './ccis-app-dom.js';
 
@@ -34,7 +35,8 @@ export function mountPathwayFilterView({ document, root, onState }) {
     return box;
   };
 
-  function rowNode(r) {
+  function rowNode(r, labels = {}) {
+    const named = (ids) => strs(ids).map((c) => labelFirst(Object.hasOwn(labels, c) ? labels[c] : '', c));   // U1.7a: label first, id second
     const known = FILTER_LABEL.has(r.filter);
     const outcome = Object.hasOwn(OUTCOMES, r.staticOutcome) ? OUTCOMES[r.staticOutcome] : UNKNOWN;
     const d = el('details');
@@ -43,7 +45,7 @@ export function mountPathwayFilterView({ document, root, onState }) {
     const reasons = (Array.isArray(r.reasons) ? r.reasons : []).filter(isObj).map((x) => `${str(x.reason)}: ${str(x.meaning)}`);
     const shown = reasons.slice(0, CAP);
     if (reasons.length > CAP) shown.push(`and ${reasons.length - CAP} more`);
-    for (const part of [list('Inputs', strs(r.inputs)), list('Missing', strs(r.missing)), list('Reasons', shown)]) if (part) d.append(part);
+    for (const part of [list('Inputs', named(r.inputs)), list('Missing', named(r.missing)), list('Reasons', shown)]) if (part) d.append(part);
     return { node: d, filter: known ? r.filter : null };
   }
 
@@ -58,7 +60,8 @@ export function mountPathwayFilterView({ document, root, onState }) {
 
   function show(result) {
     if (!isObj(result) || result.ok !== true || !Array.isArray(result.rows)) return showSentence(isObj(result) && typeof result.sentence === 'string' ? result.sentence : S_NONE);
-    const rows = result.rows.filter(isObj).map(rowNode);
+    const labels = isObj(result.labels) ? result.labels : {};
+    const rows = result.rows.filter(isObj).map((r) => rowNode(r, labels));
     const p = isObj(result.pathway) ? result.pathway : {};
     const select = el('select');
     select.setAttribute('aria-label', 'Filter analytics');

@@ -4,6 +4,7 @@
 // Shows ids, versions, outcomes and fixed or catalogue sentences; findings never carry a patient value.
 // Not wired into the page yet (row 3.8d.2).
 
+import { labelFirst } from './ccis-concept-labels.js';
 import { catalogueModel } from './ccis-app-catalogue.js';
 import { OUTCOMES } from './ccis-compat.js';
 import { compatSentences } from './ccis-compat-words.js';
@@ -14,7 +15,7 @@ const S_F12 = 'The pathway row does not check data. Packages marked Needs data c
 const OPEN = ['needs-data', 'incompatible', 'not-eligible', 'other'];
 const CAP = 50;
 
-export function mountCatalogueView({ document, root, onState }) {
+export function mountCatalogueView({ document, root, onState, getConceptLabel = () => undefined }) {
   const { el } = makeDom(document);
   const body = el('div');
   body.setAttribute('aria-live', 'polite');
@@ -55,7 +56,7 @@ export function mountCatalogueView({ document, root, onState }) {
     const m = catalogueModel(result);
     const parts = m.banners.map((b) => el('p', b, 'muted'));
     const names = [...Object.keys(OUTCOMES).map((k) => [k, OUTCOMES[k]]), ['other', 'Unrecognised']];
-    const plain = compatSentences(result);
+    const plain = compatSentences(result, { conceptLabel: (concept, key) => labelFirst(getConceptLabel(concept), concept || key) });
     if (plain.length > 0) {
       const ul = el('ul');
       for (const p of plain) ul.append(el('li', p.text));

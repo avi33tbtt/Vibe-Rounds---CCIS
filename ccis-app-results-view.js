@@ -4,6 +4,7 @@
 // Draws the output of resultsModel. onState carries booleans and counts, never a value, id or checksum (D-175).
 // Not wired into the page yet (row 3.9a.2).
 
+import { labelFirst } from './ccis-concept-labels.js';
 import { resultsModel } from './ccis-app-results.js';
 import { makeDom } from './ccis-app-dom.js';
 
@@ -11,7 +12,7 @@ const S_NONE = 'No run yet.';
 const ROW_CAP = 50;
 const NODE_CAP = 100;
 
-export function mountResultsView({ document, root, onState }) {
+export function mountResultsView({ document, root, onState, getConceptLabel = () => undefined }) {
   const { el } = makeDom(document);
   const body = el('div');
   body.setAttribute('aria-live', 'polite');
@@ -60,7 +61,7 @@ export function mountResultsView({ document, root, onState }) {
     for (const n of trace.slice(0, NODE_CAP)) {
       const box = el('div');
       box.append(el('h4', n.node));
-      const lines = n.inputs.map((i) => `${i.key}: ${i.state} (${i.records})`);
+      const lines = n.inputs.map((i) => `${getConceptLabel(i.concept) === undefined ? i.key : labelFirst(getConceptLabel(i.concept), i.concept)}: ${i.state} (${i.records})`);   // U1.7a
       for (const o of n.outcomes) lines.push(`${o.id}: ${o.matched ? 'matched' : 'not matched'}`);
       lines.push(n.takenText);
       box.append(list(lines));

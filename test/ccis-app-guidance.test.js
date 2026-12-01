@@ -43,8 +43,8 @@ test('the required statements are present', () => {
   for (const w of ['prototype', 'synthetic', 'not a recommendation', 'judgement']) assert.ok(text.includes(w), w);
 });
 
-test('source scan: no DOM, clock, network, eval and no import lines', () => {
+test('source scan: no DOM, clock, network, eval; the only import is the shared status words', () => {
   const src = readFileSync('ccis-app-guidance.js', 'utf8').replace(/\/\/.*$/gm, '');
   for (const w of ['document', 'window', 'fetch', 'localStorage', 'Date', 'Math.random', 'innerHTML', 'eval']) assert.equal(new RegExp(`\\b${w}\\b`).test(src), false, w);
-  assert.equal(/^import\s/m.test(src), false);
+  assert.deepEqual([...src.matchAll(/^import .* from '(.*)';$/gm)].map((m) => m[1]), ['./ccis-status-words.js']);
 });

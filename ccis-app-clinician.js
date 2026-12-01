@@ -6,22 +6,14 @@
 // context are never copied.
 
 import { displayOf, RESULTS_SENTENCES } from './ccis-app-results.js';
+import { STATUSES } from './ccis-status-words.js';
 
 const S_NONE = 'No run yet.';
 const S_FAILED = 'The run failed. No results.';
 const S_NO_SHOWN = 'No value shown.';
-const S_UNREADABLE = 'Not displayed: unknown result state.';
 const S_NOTE = 'Descriptive only. Not a recommendation. Prototype. Synthetic data only. Not for clinical use.';
-const TEXT = Object.freeze({
-  documented: 'Documented in the record.',
-  'needs-data': 'Needs data that is not in the record.',
-  indeterminate: 'Cannot be given from the record.',
-  conflict: 'The record holds conflicting entries.',
-  'not-applicable': 'Does not apply to this record.',
-  'setting-off': 'Needs a local setting that is switched off.',
-  unreadable: S_UNREADABLE,
-});
-const BY_STATE = Object.freeze({ 'needs-data': 'needs-data', indeterminate: 'indeterminate', conflict: 'conflict', 'not-applicable': 'not-applicable', 'parameter-not-enabled': 'setting-off' });
+const TEXT = Object.freeze(Object.fromEntries(STATUSES.map((s) => [s.id, s.line])));
+const BY_STATE = Object.freeze(Object.fromEntries(STATUSES.filter((s) => s.state !== null).map((s) => [s.state, s.id])));
 const COUNT_KEY = Object.freeze({ documented: 'documented', 'needs-data': 'needsData', indeterminate: 'indeterminate', conflict: 'conflict', 'not-applicable': 'notApplicable', 'setting-off': 'settingOff', unreadable: 'unreadable' });
 
 export const CLINICIAN_SENTENCES = Object.freeze([S_NONE, S_FAILED, S_NO_SHOWN, S_NOTE, ...Object.values(TEXT)]);

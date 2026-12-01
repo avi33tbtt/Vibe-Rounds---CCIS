@@ -89,7 +89,7 @@ test('same input gives byte-identical output, input unchanged, counts sum to row
 test('source scan: no DOM, clock, network, eval, one import; no verdict, colour or threshold words', () => {
   const src = readFileSync('ccis-app-clinician.js', 'utf8');
   for (const w of ['document', 'window', 'fetch', 'localStorage', 'Date', 'Math.random', 'innerHTML', 'eval']) assert.equal(new RegExp(`\\b${w}\\b`).test(src.replace(/\/\/.*$/gm, '')), false, w);
-  assert.deepEqual([...src.matchAll(/^import .* from '(.*)';$/gm)].map((m) => m[1]), ['./ccis-app-results.js']);
+  assert.deepEqual([...src.matchAll(/^import .* from '(.*)';$/gm)].map((m) => m[1]), ['./ccis-app-results.js', './ccis-status-words.js']);
   const bad = /\b(normal|abnormal|high|low|overdue|due|good|poor|risk|alert|red|green|amber|yellow|orange|blue)\b/i;
   assert.equal(bad.test(src.replace(/\/\/.*$/gm, '')), false);
   for (const s of CLINICIAN_SENTENCES) assert.equal(bad.test(s), false, s);

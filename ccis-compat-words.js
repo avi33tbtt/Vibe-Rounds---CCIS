@@ -1,6 +1,6 @@
 // CCIS compatibility in plain words (plan row U1.5a). Prototype. Synthetic data only. Not for clinical use.
 //
-// Pure and bundle-safe: no imports, no DOM, clock, storage or network. Same input, same output.
+// Pure and bundle-safe: the only import is ccis-status-words.js (row U1.6); no DOM, clock, storage or network. Same input, same output.
 //
 //   compatSentences(result, options?) -> [{ id, kind, text }]
 //
@@ -12,14 +12,15 @@
 // - Missing is not absent: an entry recorded as absent, unknown or not collected is said as that, never as "normal".
 // - No verdict, no advice, no threshold. Plain labels for keys come in through options (row U1.7); without them
 //   the key or id is shown as it is written.
-// - The status words ("Needs data", "Setting off") are the ones in ccis-app-guidance.js. Row U1.6 moves them to one
-//   shared file; until then a test keeps the two equal.
+// - The status words ("Needs data", "Setting off") come from ccis-status-words.json, the one shared file (row U1.6).
 
 export const WORDS_STATUS = Object.freeze({ status: 'draft-unreviewed', reviewer: null });
 export const MAX_NAME = 80;
 export const MAX_SENTENCES = 25;
 
-export const STATUS_WORDS = Object.freeze({ needsData: 'Needs data', settingOff: 'Setting off' });
+import { labelOf } from './ccis-status-words.js';
+
+export const STATUS_WORDS = Object.freeze({ needsData: labelOf('needs-data'), settingOff: labelOf('setting-off') });
 
 // What a failed check means for the person reading, one fixed phrase per check name (CHECK_NAMES in ccis-compat.js).
 export const CHECK_PHRASES = Object.freeze({

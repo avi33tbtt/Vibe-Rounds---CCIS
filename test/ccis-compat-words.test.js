@@ -78,7 +78,7 @@ test('everything compatible says one fixed sentence; nothing to read says nothin
   assert.deepEqual(compatSentences({ packages: 'x' }), []);
 });
 
-test('the status words are the ones the guidance block uses (until row U1.6 shares them)', () => {
+test('the status words are the ones the guidance block uses, both read from the shared file (U1.6)', () => {
   const items = GUIDANCE.sections.find((x) => x.id === 'statuses').items;
   assert.ok(items.some((i) => i.startsWith(`${STATUS_WORDS.needsData}:`)));
   assert.ok(items.some((i) => i.startsWith(`${STATUS_WORDS.settingOff}:`)));
@@ -141,8 +141,8 @@ test('the catalogue view shows the sentences under "In plain words"', () => {
   assert.match(t, /No case has been loaded, so results from "snake\.bite-to-antivenom-interval" will say "Needs data"\./);
 });
 
-test('the module is pure: no imports, no clock, storage or network', () => {
+test('the module is pure: the only import is the shared status words; no clock, storage or network', () => {
   const src = readFileSync('ccis-compat-words.js', 'utf8');
-  assert.doesNotMatch(src, /^\s*import\s/m);
+  assert.deepEqual([...src.matchAll(/^import .* from '(.*)';$/gm)].map((m) => m[1]), ['./ccis-status-words.js']);
   assert.doesNotMatch(src, /Date\.now|new Date|Math\.random|fetch\(|localStorage|sessionStorage|document\.|process\./);
 });

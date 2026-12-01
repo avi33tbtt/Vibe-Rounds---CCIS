@@ -4,7 +4,7 @@
 // unique string `key` (else `id`) is matched by that value, so inserting a field shifts nothing; any other array is compared by position.
 // Values are shown as short text (cut at 120 characters; objects and lists summarised). Pure: no DOM, network, storage or clock.
 
-const REFUSED = 'The previous or the new version is not an artefact document.';
+const REFUSED = 'The previous or the new version is not an item document.';
 const MAX_ROWS = 200;
 const MAX_DEPTH = 100;
 const CUT = 120;
@@ -19,7 +19,7 @@ const show = (v) => {
 };
 const load = (x) => {
   const v = typeof x === 'string' ? JSON.parse(x) : x;
-  if (!plain(v)) throw new Error('not an artefact');
+  if (!plain(v)) throw new Error('not an item');
   return v;
 };
 const keyed = (arr) => {

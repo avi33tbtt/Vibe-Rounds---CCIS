@@ -51,8 +51,8 @@ test('mount: one card, fixed status line, formState holds booleans and counts', 
 
 test('a blank form shows the refused line and no checksum', () => {
   const p = page();
-  assert.match(p.root.textContent, /Refused\. No element was produced\./);
-  assert.doesNotMatch(p.root.textContent, /Checksum:/);
+  assert.match(p.root.textContent, /Refused\. No question set was produced\./);
+  assert.doesNotMatch(p.root.textContent, /Fingerprint:/);
   assert.equal(p.st().refused, true);
 });
 
@@ -60,7 +60,7 @@ test('a minimal valid form is built as draft with the expected checksum', () => 
   const p = page();
   p.fill();
   assert.match(p.root.textContent, /Built from the form\. Status: draft\./);
-  assert.ok(p.root.textContent.includes(`Checksum: ${draftFromForm(FORM()).checksum}`));
+  assert.ok(p.root.textContent.includes(`Fingerprint: ${draftFromForm(FORM()).checksum}`));
   assert.deepEqual([p.st().built, p.st().refused], [true, false]);
 });
 
@@ -77,7 +77,7 @@ test('Keep, edit, see the change row; Forget clears it', () => {
 });
 
 test('the same form typed twice gives the same checksum', () => {
-  const sum = (p) => /Checksum: (\S+)/.exec(p.root.textContent)[1];
+  const sum = (p) => /Fingerprint: (\S+)/.exec(p.root.textContent)[1];
   const a = page(); a.fill();
   const b = page(); b.fill();
   assert.equal(sum(a), sum(b));

@@ -101,6 +101,6 @@ export function mountFormView({ document, root, onState, onForm, types, lists })
   });
 
   addCard();
-  root.append(el('h2', 'Form (contextual element)'), el('p', STATUS_LINE, 'muted'), topBox, el('h3', 'Fields'), cardsBox, add, text(' '), reset);
+  root.append(el('h2', 'Form (question set)'), el('p', STATUS_LINE, 'muted'), topBox, el('h3', 'Fields'), cardsBox, add, text(' '), reset);
   sync();
 }

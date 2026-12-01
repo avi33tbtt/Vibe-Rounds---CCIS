@@ -75,7 +75,7 @@ export function mountPathwayFilterView({ document, root, onState }) {
     select.addEventListener('change', apply);
     body.replaceChildren(
       el('p', PREVIEW_BANNER, 'muted'),
-      el('p', `Pathway ${str(p.id)} ${str(p.version)}: ${strs(result.concepts).length} concepts, ${rows.length} analytics packages.`),
+      el('p', `Pathway ${str(p.id)} ${str(p.version)}: ${strs(result.concepts).length} clinical items, ${rows.length} analyses.`),
       el('p', S_NOTE),
       select,
       ...rows.map((r) => r.node),

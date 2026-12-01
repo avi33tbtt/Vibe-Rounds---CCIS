@@ -7,7 +7,7 @@
 import { selectorModel, selectOption, selectionView } from './ccis-app-selector.js';
 import { makeDom } from './ccis-app-dom.js';
 
-const S_LOAD = 'Load a market to choose a context and a pathway.';
+const S_LOAD = 'Load a shared library to choose a context and a pathway.';
 const S_NONE = 'Nothing is chosen.';
 const S_MISMATCH = 'This pathway does not reference the chosen context.';
 const S_NOT_RUN = 'Nothing has been run.';

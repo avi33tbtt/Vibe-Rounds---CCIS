@@ -8,7 +8,7 @@ import { heldFromMarket } from '../ccis-app-import-report.js';
 import { runForPage } from '../ccis-app-run.js';
 import { mountRunView } from '../ccis-app-run-view.js';
 
-const NOT_READY = 'Load a market, choose a pathway and import an envelope first.';
+const NOT_READY = 'Load a shared library, choose a pathway and import a case snapshot first.';
 const ROWS = [
   { id: 'a.one', version: '0.1.0', label: 'Compatible', mayRun: true },
   { id: 'b.two', version: '0.1.0', label: 'Needs data', mayRun: false },
@@ -78,11 +78,11 @@ test('run gets exactly the ticked ids, the needs-data flag and the typed time un
 });
 
 test('a refusal shows its sentence and no count line, and onRun is not called', () => {
-  const m = mount(() => ({ ok: false, sentence: 'Import an envelope first.' }));
+  const m = mount(() => ({ ok: false, sentence: 'Import a case snapshot first.' }));
   ready(m);
   m.type('2026-01-01T00:00:00Z');
   m.go().click();
-  assert.equal(m.d.querySelector('p.refusal').textContent, 'Import an envelope first.');
+  assert.equal(m.d.querySelector('p.refusal').textContent, 'Import a case snapshot first.');
   assert.doesNotMatch(m.text(), /Run complete/);
   assert.equal(m.recs.length, 0);
   assert.equal(m.last().refused, true);

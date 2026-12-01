@@ -11,7 +11,7 @@ import { verifyRecord } from './ccis-run.js';
 
 const S_NONE = 'No run to export.';
 const S_CANON = 'The record could not be put in canonical form.';
-const S_OK = 'Verified: id and results checksum match.';
+const S_OK = 'Verified: id and results fingerprint match.';
 const S_SNAPSHOT = 'This file holds the input snapshot. Synthetic data only. Not for clinical use.';
 const S_TEST_ONLY = 'Test-only parameters. Not clinical values.';
 const FALLBACK_NAME = 'ccis-run-record.json';

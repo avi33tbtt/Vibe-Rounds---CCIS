@@ -44,7 +44,7 @@ const EMPTY = { imported: false, refused: false, accepted: 0, rejected: 0, unmap
 test('page: an envelope with no market shows the fixed sentence and imports nothing', async () => {
   const w = page();
   await pickEnvelope(w);
-  assert.match(w.document.getElementById('import').textContent, /Load a market first/);
+  assert.match(w.document.getElementById('import').textContent, /Load a shared library first/);
   assert.equal(w.ccisApp.importState().imported, false);
 });
 
@@ -59,7 +59,7 @@ test('page: with the market loaded the report shows and the counts equal the pur
   const s = w.ccisApp.importState();
   assert.equal(s.imported, true);
   assert.deepEqual([s.accepted, s.rejected, s.unmapped, s.ambiguous], [v.counts.accepted, v.counts.rejected, v.counts.unmapped, v.counts.ambiguous]);
-  assert.match(w.document.getElementById('import').textContent, /Envelope read/);
+  assert.match(w.document.getElementById('import').textContent, /Case snapshot read/);
 });
 
 test('page: clearing the market clears the import report and the state', async () => {
@@ -80,7 +80,7 @@ test('page: replacing the market with a refused one also clears the import repor
   await pickMarket(w, bad, '#market [role=alert]');
   assert.equal(w.document.querySelector('#import div').textContent, '');
   assert.deepEqual(plain(w.ccisApp.importState()), EMPTY);
-  assert.match(w.document.getElementById('status').textContent, /^Market refused/);
+  assert.match(w.document.getElementById('status').textContent, /^Shared library refused/);
 });
 
 test('page: state() keeps its four keys and neither seam holds a market string', async () => {

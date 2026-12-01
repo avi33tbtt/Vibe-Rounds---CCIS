@@ -18,9 +18,9 @@ export const APP_RUNTIME = Object.freeze({
   understoodExtensions: Object.freeze([]),
 });
 
-const S_NO_MARKET = 'Load a market first.';
+const S_NO_MARKET = 'Load a shared library first.';
 const S_NO_KEY = 'Choose a pathway first.';
-const S_NOT_FOUND = 'The chosen pathway is not in the market.';
+const S_NOT_FOUND = 'The chosen pathway is not in the shared library.';
 const S_UNKNOWN_REASON = 'The reason is not recognised by this version of the page.';
 const OTHER = 'other';
 const OTHER_LABEL = 'Unrecognised outcome';

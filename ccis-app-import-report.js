@@ -26,7 +26,7 @@ export function importReportView(result) {
   const report = result?.report;
   if (!result || result.ok !== true || !report || report.outcome !== 'read') {
     const sentence = report?.refusalReason ?? result?.refusalReason;
-    return { outcome: 'refused', refusalSentence: typeof sentence === 'string' ? sentence : 'The envelope was refused.' };
+    return { outcome: 'refused', refusalSentence: typeof sentence === 'string' ? sentence : 'The case snapshot was refused.' };
   }
   const records = report.records;
   const of = (cat) => records.filter((r) => r.category === cat && r.recordKind !== 'reference');

@@ -45,11 +45,11 @@ export function mountExportView({ document, root, onState, save }) {
     filename = m.filename;
     verified = m.verification.ok === true;
     const status = el('p', undefined, 'muted');
-    const button = el('button', 'Download run record');
+    const button = el('button', 'Download analysis result');
     button.type = 'button';
     const parts = [el('p', m.verification.line, verified ? undefined : 'refusal')];
     for (const n of m.notices) parts.push(el('p', n, 'muted'));
-    parts.push(el('p', `File: ${m.filename}. ${m.bytes} bytes. Checksum: ${m.checksum}.`));
+    parts.push(el('p', `File: ${m.filename}. ${m.bytes} bytes. Fingerprint: ${m.checksum}.`));
     parts.push(button);
     if (typeof save !== 'function') {
       button.disabled = true;

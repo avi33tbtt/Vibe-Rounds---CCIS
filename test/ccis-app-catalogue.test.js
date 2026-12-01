@@ -18,9 +18,9 @@ const direct = (ctx) => resolveCompatibility({ pathway, held, context: ctx, runt
 const deepFreeze = (o) => { if (o && typeof o === 'object') { Object.values(o).forEach(deepFreeze); Object.freeze(o); } return o; };
 
 test('compatibilityFor gives the three fixed sentences', () => {
-  assert.deepEqual(compatibilityFor({ market: null, pathwayKey: KEY }), { ok: false, sentence: 'Load a market first.' });
+  assert.deepEqual(compatibilityFor({ market: null, pathwayKey: KEY }), { ok: false, sentence: 'Load a shared library first.' });
   assert.deepEqual(compatibilityFor({ market }), { ok: false, sentence: 'Choose a pathway first.' });
-  assert.deepEqual(compatibilityFor({ market, pathwayKey: 'nope@1.0.0' }), { ok: false, sentence: 'The chosen pathway is not in the market.' });
+  assert.deepEqual(compatibilityFor({ market, pathwayKey: 'nope@1.0.0' }), { ok: false, sentence: 'The chosen pathway is not in the shared library.' });
 });
 
 test('with the market, the pathway and the imported context: three rows equal the direct result', () => {

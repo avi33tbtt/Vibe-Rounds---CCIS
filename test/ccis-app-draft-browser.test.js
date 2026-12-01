@@ -87,7 +87,7 @@ const fillAll = (page) => page.evaluate((key) => {
   const set = (sel, v) => { const n = document.querySelector(sel); n.value = v; n.dispatchEvent(new Event('input', { bubbles: true })); n.dispatchEvent(new Event('change', { bubbles: true })); };
   const sw = document.querySelector('#draft input[aria-label="Allow AI drafting"]');
   sw.checked = true; sw.dispatchEvent(new Event('change', { bubbles: true }));
-  set('#draft select[aria-label="Artefact type"]', 'analytics-package');
+  set('#draft select[aria-label="Item type"]', 'analytics-package');
   set('#draft input[aria-label^="API key"]', key);
   set('#draft input[aria-label="Source citation"]', 'Synthetic guideline');
   set('#draft input[aria-label="Source passage"]', 'A synthetic passage.');

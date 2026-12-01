@@ -23,7 +23,7 @@ function mount() {
 test('before a market: both selects are disabled with only the placeholder, and the load sentence shows', () => {
   const { c, p, line, last } = mount();
   for (const s of [c, p]) { assert.equal(s.disabled, true); assert.equal(s.options.length, 1); }
-  assert.equal(line(), 'Load a market to choose a context and a pathway. Nothing has been run.');
+  assert.equal(line(), 'Load a shared library to choose a context and a pathway. Nothing has been run.');
   assert.equal(last().ready, false);
 });
 

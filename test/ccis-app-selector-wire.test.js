@@ -56,7 +56,7 @@ test('page: with the market loaded the selects are enabled and the status keeps 
   const w = page();
   await pickMarket(w, picked());
   for (const s of sels(w)) { assert.equal(s.disabled, false); assert.equal(s.options.length, 2); }
-  assert.match(status(w), /^Market loaded/);
+  assert.match(status(w), /^Shared library loaded/);
 });
 
 test('page: choosing both gives ready and leaves the status line alone', async () => {

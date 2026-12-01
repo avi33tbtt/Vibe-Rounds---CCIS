@@ -49,7 +49,7 @@ test('no market: fixed sentence, nothing imported, nothing read', async () => {
   await t.settle();
   assert.equal(read, false);
   assert.equal(t.last().imported, false);
-  assert.match(t.root.textContent, /Load a market first/);
+  assert.match(t.root.textContent, /Load a shared library first/);
 });
 
 test('invalid JSON: fixed sentence, parser message absent', async () => {
@@ -101,5 +101,5 @@ test('Clear empties the box and state; the file name is never shown', async () =
   t.root.querySelector('button').click();
   assert.equal(t.root.querySelector('div').textContent, '');
   assert.equal(t.last().imported, false);
-  assert.equal(t.last().message, 'No envelope is loaded.');
+  assert.equal(t.last().message, 'No case snapshot is loaded.');
 });

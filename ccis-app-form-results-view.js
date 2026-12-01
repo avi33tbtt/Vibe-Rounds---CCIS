@@ -9,7 +9,7 @@ import { makeDom } from './ccis-app-dom.js';
 
 const CAP = 100;
 const S_NONE = 'No form result yet.';
-const S_REFUSED = 'Refused. No element was produced.';
+const S_REFUSED = 'Refused. No question set was produced.';
 const S_BUILT = 'Built from the form. Status: draft. This is not a validation.';
 const S_EMPTY = 'The validator reported no rows.';
 const S_MORE = 'More rows exist than are shown.';
@@ -101,7 +101,7 @@ export function mountFormResultsView({ document, root, onState }) {
       return;
     }
     const diag = rowsOf(draft.diagnostics).map((d) => `${s(d.severity)} ${s(d.ruleId)} ${s(d.layer)} ${s(d.path)}: ${s(d.message)}${d.hint ? ` (${s(d.hint)})` : ''}`);
-    body.append(el('p', S_BUILT), el('p', `Checksum: ${s(draft.checksum)}`),
+    body.append(el('p', S_BUILT), el('p', `Fingerprint: ${s(draft.checksum)}`),
       part('Validator rows', [diag.length ? list(diag) : el('p', S_EMPTY)]));
     const pv = previewPart(m.preview);
     if (pv) body.append(pv);

@@ -13,12 +13,12 @@ import { planRun, executeRun } from './ccis-run.js';
 import { APP_RUNTIME } from './ccis-app-catalogue.js';
 import { heldFromMarket } from './ccis-app-import-report.js';
 
-const S_NO_MARKET = 'Load a market first.';
+const S_NO_MARKET = 'Load a shared library first.';
 const S_NO_KEY = 'Choose a pathway first.';
-const S_NOT_FOUND = 'The chosen pathway is not in the market.';
-const S_NO_IMPORT = 'Import an envelope first.';
+const S_NOT_FOUND = 'The chosen pathway is not in the shared library.';
+const S_NO_IMPORT = 'Import a case snapshot first.';
 const S_NO_TIME = 'An evaluation time is needed.';
-const S_PIN = 'The market could not be checked against its pins.';
+const S_PIN = 'The shared library could not be checked against its locked versions.';
 const S_REFUSED = 'The run was refused.';
 const S_DEFECT = 'The run could not be completed.';
 const S_NONE_CHOSEN = 'Choose at least one package.';

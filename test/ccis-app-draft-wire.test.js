@@ -38,7 +38,7 @@ function page(html, { throwWith, answer = reply() } = {}) {
   const sw = () => input('Allow AI drafting');
   const fill = () => {
     sw().checked = true; fire(sw(), 'change');
-    const t = root.querySelector('select[aria-label="Artefact type"]');
+    const t = root.querySelector('select[aria-label="Item type"]');
     t.value = 'analytics-package'; fire(t, 'change');
     set('API key', KEY); set('Source citation', 'Synthetic guideline'); set('Source passage', 'A synthetic passage.'); set('Instruction', INSTR);
   };
@@ -56,7 +56,7 @@ test('4.3b.2: committed page: the section shows, switch off, Draft disabled, pas
   assert.equal([...p.root.querySelectorAll('button')].find((b) => b.textContent === 'Draft').disabled, true);
   assert.equal(p.input('API key').type, 'password');
   assert.deepEqual(plain(p.w.ccisApp.draftState()), INITIAL);
-  assert.match(p.w.document.getElementById('status').textContent, /^Ready\. No market is loaded and nothing has been run\.$/);
+  assert.match(p.w.document.getElementById('status').textContent, /^Ready\. No shared library is loaded and nothing has been run\.$/);
   assert.equal(p.calls.length, 0);
 });
 

@@ -61,7 +61,7 @@ function expected(context) {
 
 test('page: a fresh page says to load a market first and shows nothing', () => {
   const w = page();
-  assert.match(compat(w).textContent, /Load a market first\./);
+  assert.match(compat(w).textContent, /Load a shared library first\./);
   assert.deepEqual(plain(w.ccisApp.catalogueState()), NONE);
 });
 
@@ -116,7 +116,7 @@ test('page: clearing the market, or replacing it with a refused one, says to loa
   assert.equal(w.ccisApp.catalogueState().shown, true);
   const refused = picked().map((i) => (i.path === 'market/index.json' ? { ...i, text: '{' } : i));
   await pickMarket(w, refused, '#market [role=alert]');
-  assert.match(compat(w).textContent, /Load a market first\./);
+  assert.match(compat(w).textContent, /Load a shared library first\./);
   assert.deepEqual(plain(w.ccisApp.catalogueState()), NONE);
   const w2 = page();
   await pickMarket(w2, picked());
@@ -124,7 +124,7 @@ test('page: clearing the market, or replacing it with a refused one, says to loa
   const clear = clickText(w2, '#market', 'Clear');
   assert.ok(clear);
   clear.click();
-  assert.match(compat(w2).textContent, /Load a market first\./);
+  assert.match(compat(w2).textContent, /Load a shared library first\./);
   assert.equal(w2.ccisApp.catalogueState().shown, false);
 });
 

@@ -39,9 +39,9 @@ test('refused: fixed line and one row; no checksum or tables', () => {
   assert.equal(draft.ok, false);
   m.v.show({ draft, preview: previewModel({}), diff: null });
   const t = m.root.textContent;
-  assert.match(t, /Refused\. No element was produced\./);
+  assert.match(t, /Refused\. No question set was produced\./);
   assert.ok(t.includes(`${draft.sdk.code} at ${draft.sdk.path}: ${draft.sdk.sentence}`));
-  assert.doesNotMatch(t, /Checksum/);
+  assert.doesNotMatch(t, /Fingerprint/);
   assert.equal(m.root.querySelectorAll('table').length, 0);
   assert.deepEqual(m.last(), { shown: true, refused: true, rows: 1 });
 });
@@ -53,7 +53,7 @@ test('accepted: fixed line, checksum, validator rows or the empty line, no verdi
   m.v.show({ draft });
   const t = m.root.textContent;
   assert.match(t, /Built from the form\. Status: draft\. This is not a validation\./);
-  assert.ok(t.includes(`Checksum: ${draft.checksum}`));
+  assert.ok(t.includes(`Fingerprint: ${draft.checksum}`));
   if (draft.diagnostics.length === 0) assert.match(t, /The validator reported no rows\./);
   else assert.equal(m.root.querySelectorAll('details')[0].querySelectorAll('li').length, draft.diagnostics.length);
   assert.doesNotMatch(t.replace('This is not a validation.', ''), VERDICT);
@@ -107,7 +107,7 @@ test('hostile strings are inert, unchanged, and onState stays small', () => {
       diff: { ok: true, summary: h, rows: [{ change: 'changed', path: h, before: h, after: h }] },
     });
     inert(m.root, 'form results view');
-    assert.ok(m.root.textContent.includes(`Checksum: ${h}`));
+    assert.ok(m.root.textContent.includes(`Fingerprint: ${h}`));
     m.v.show({ draft: { ok: false, sdk: { code: h, path: h, sentence: h } } });
     inert(m.root, 'form results view refused');
   }

@@ -53,7 +53,7 @@ async function ready() {
 test('fresh page: Run is disabled, the not-ready sentence shows, runState is empty', () => {
   const w = page();
   assert.equal(btn(w, '#run', 'Run').disabled, true);
-  assert.match(w.document.querySelector('#run p').textContent, /Load a market, choose a pathway and import an envelope first/);
+  assert.match(w.document.querySelector('#run p').textContent, /Load a shared library, choose a pathway and import a case snapshot first/);
   assert.deepEqual(plain(w.ccisApp.runState()), EMPTY);
 });
 

@@ -42,25 +42,25 @@ function page(html, { throwWith } = {}) {
 }
 const until = async (w, cond) => { for (let i = 0; i < 400 && !cond(); i++) await new Promise((r) => w.setTimeout(r, 0)); };
 const btn = (w, root, label) => [...w.document.querySelectorAll(`${root} button`)].find((b) => b.textContent.trim() === label);
-const load = async (w) => { btn(w, '#remote', 'Load from marketplace').click(); await until(w, () => w.document.querySelector('#remote table, #remote [role=alert]')); };
+const load = async (w) => { btn(w, '#remote', 'Load from the online shared library').click(); await until(w, () => w.document.querySelector('#remote table, #remote [role=alert]')); };
 const plain = (x) => JSON.parse(JSON.stringify(x));
 const NONE = { available: false, loaded: false, refused: false, source: 'none' };
 
 test('committed page: one fixed line, no button, empty remote state', () => {
   const { w } = page(committed);
-  assert.match(w.document.querySelector('#remote').textContent, /No marketplace address is set in this build\./);
-  assert.equal(btn(w, '#remote', 'Load from marketplace'), undefined);
+  assert.match(w.document.querySelector('#remote').textContent, /No online shared library address is set in this build\./);
+  assert.equal(btn(w, '#remote', 'Load from the online shared library'), undefined);
   assert.deepEqual(plain(w.ccisApp.remoteState()), NONE);
   // a CSP address that goodBase refuses (not https) gives the same line and no button
   const bad = page(committed.replace("connect-src 'none'", 'connect-src http://insecure.example/m/')).w;
-  assert.equal(btn(bad, '#remote', 'Load from marketplace'), undefined);
+  assert.equal(btn(bad, '#remote', 'Load from the online shared library'), undefined);
   assert.equal(bad.ccisApp.remoteState().available, false);
 });
 
 test('distribution page: the address shows as text and the Load button shows', () => {
   const { w } = page(dist);
   assert.ok(w.document.querySelector('#remote').textContent.includes(`Address: ${BASE}`));
-  assert.ok(btn(w, '#remote', 'Load from marketplace'));
+  assert.ok(btn(w, '#remote', 'Load from the online shared library'));
   assert.deepEqual(plain(w.ccisApp.remoteState()), { ...NONE, available: true });
 });
 

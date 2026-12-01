@@ -7,8 +7,8 @@
 import { loadFromFiles, marketView, refusalView } from './ccis-app-market.js';
 import { makeDom } from './ccis-app-dom.js';
 
-const READY = 'Ready. No market is loaded and nothing has been run.';
-const COLUMNS = [['id', 'ID'], ['type', 'Type'], ['version', 'Version'], ['status', 'Status'], ['checksumShort', 'Checksum'], ['validationSummary', 'Validation record'], ['warningCount', 'Warnings']];
+const READY = 'Ready. No shared library is loaded and nothing has been run.';
+const COLUMNS = [['id', 'ID'], ['type', 'Type'], ['version', 'Version'], ['status', 'Status'], ['checksumShort', 'Fingerprint'], ['validationSummary', 'Validation record'], ['warningCount', 'Warnings']];
 
 export function mountMarketView({ document, root, onState }) {
   const { el, text } = makeDom(document);
@@ -16,14 +16,14 @@ export function mountMarketView({ document, root, onState }) {
   input.type = 'file';
   input.multiple = true;
   input.setAttribute('webkitdirectory', '');
-  input.setAttribute('aria-label', 'Choose market folder');
+  input.setAttribute('aria-label', 'Choose shared library folder');
   const clear = el('button', 'Clear');
   clear.type = 'button';
   const result = el('div');
   result.setAttribute('aria-live', 'polite');
-  const label = el('label', 'Market folder (a copy of the market/ folder on this device): ');
+  const label = el('label', 'Shared library folder (a copy of the shared library folder, on this device): ');
   label.append(input);
-  root.append(el('h2', 'Market'), label, text(' '), clear, result);
+  root.append(el('h2', 'Shared library'), label, text(' '), clear, result);
 
   let ticket = 0;
   const report = (loaded, entries, refused, message, market = null) => onState({ loaded, entries, refused, message, market });
@@ -44,18 +44,18 @@ export function mountMarketView({ document, root, onState }) {
     wrap.append(table);
     const kinds = Object.keys(view.counts).sort().map((k) => `${view.counts[k]} ${k}`).join(', ');
     result.replaceChildren(
-      el('p', `Loaded ${view.rows.length} entries (${kinds || 'none'}). Every file matched its checksum in the index.`),
-      el('p', 'A loaded market is not a trusted market: a checksum shows the same bytes, not who published them or that they are safe. Validation records are software checks, not clinical safety.', 'muted'),
+      el('p', `Loaded ${view.rows.length} entries (${kinds || 'none'}). Every file matched its fingerprint in the index.`),
+      el('p', 'A loaded shared library is not a trusted one: a fingerprint shows the same bytes, not who published them or that they are safe. Validation records are software checks, not clinical safety.', 'muted'),
       wrap,
     );
-    report(true, view.rows.length, false, `Market loaded: ${view.rows.length} entries. Nothing has been run.`, market);
+    report(true, view.rows.length, false, `Shared library loaded: ${view.rows.length} entries. Nothing has been run.`, market);
   }
 
   function showRefusal(r) {
     const v = refusalView(r);
     const box = el('div', undefined, 'refusal');
     box.setAttribute('role', 'alert');
-    box.append(el('strong', `Market refused (${v.id})`), el('p', v.sentence));
+    box.append(el('strong', `Shared library refused (${v.id})`), el('p', v.sentence));
     if (v.detail.length) {
       const list = el('ul');
       for (const d of v.detail) list.append(el('li', d));
@@ -63,7 +63,7 @@ export function mountMarketView({ document, root, onState }) {
     }
     box.append(el('p', 'Nothing was loaded and nothing has been run.'));
     result.replaceChildren(box);
-    report(false, 0, true, 'Market refused. Nothing was loaded and nothing has been run.');
+    report(false, 0, true, 'Shared library refused. Nothing was loaded and nothing has been run.');
   }
 
   input.addEventListener('change', async () => {

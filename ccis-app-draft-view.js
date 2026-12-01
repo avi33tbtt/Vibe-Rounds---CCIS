@@ -40,7 +40,7 @@ export function mountDraftView({ document, root, onState, draft, types, kinds, o
   swLabel.append(sw, text(' Allow AI drafting'));
   const key = field('API key (kept in this page only)', 'password');
   const model = field('Model', 'text', DEFAULT_MODEL);
-  const type = pick('Artefact type', types);
+  const type = pick('Item type', types);
   const kind = pick('Source kind', kinds);
   const cite = field('Source citation', 'text');
   const passage = field('Source passage', 'text');

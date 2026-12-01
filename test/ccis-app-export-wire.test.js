@@ -77,7 +77,7 @@ test('fresh page: the start sentence shows and exportState is all false', () => 
 test('after a run the verified sentence and one Download button show', async () => {
   const w = await ready();
   go(w);
-  assert.ok(text(w).includes('Verified: id and results checksum match.'));
+  assert.ok(text(w).includes('Verified: id and results fingerprint match.'));
   assert.equal(w.document.querySelectorAll('#export button').length, 1);
   assert.deepEqual(plain(w.ccisApp.exportState()), { shown: true, verified: true, saved: false });
 });
@@ -85,7 +85,7 @@ test('after a run the verified sentence and one Download button show', async () 
 test('click makes one download named for the record id, with the canonical text', async () => {
   const w = await ready();
   go(w);
-  btn(w, '#export', 'Download run record').click();
+  btn(w, '#export', 'Download analysis result').click();
   const log = downloads.get(w);
   assert.equal(log.clicks.length, 1);
   assert.match(log.clicks[0].download, /^run-[0-9a-f]{64}\.json$/);
@@ -100,7 +100,7 @@ test('click makes one download named for the record id, with the canonical text'
 test('a throwing object URL gives the failure sentence and saved stays false', async () => {
   const w = await ready(undefined, { throwOnSave: true });
   go(w);
-  btn(w, '#export', 'Download run record').click();
+  btn(w, '#export', 'Download analysis result').click();
   assert.match(text(w), /The file could not be saved\./);
   assert.equal(w.ccisApp.exportState().saved, false);
   assert.equal(downloads.get(w).clicks.length, 0);
@@ -122,7 +122,7 @@ test('a new pathway choice, clearing the import and clearing the market each cle
 test('seams: keys, booleans only, no checksum, record id, file name or typed time, no on* attributes', async () => {
   const w = await ready();
   go(w);
-  btn(w, '#export', 'Download run record').click();
+  btn(w, '#export', 'Download analysis result').click();
   assert.deepEqual(Object.keys(w.ccisApp).sort(), ['catalogueState', 'checksumOf', 'draftState', 'exportState', 'formState', 'importState', 'remoteState', 'resultsState', 'runState', 'selectorState', 'state']);
   const es = plain(w.ccisApp.exportState());
   assert.deepEqual(Object.keys(es), Object.keys(EMPTY));

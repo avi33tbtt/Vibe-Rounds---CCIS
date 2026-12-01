@@ -36,7 +36,7 @@ test('3: three rows draw three details with hand-written summaries and the count
   const { api, details, text, last } = mount();
   api.show(THREE());
   assert.deepEqual(details().map((x) => x.querySelector('summary').textContent), ['one 0.1.0: Inputs line up, Compatible', 'two 0.1.0: Some inputs missing, Compatible', 'three 0.1.0: No inputs line up, Incompatible']);
-  assert.match(text(), /Pathway p\.x 0\.2\.0: 2 concepts, 3 analytics packages\./);
+  assert.match(text(), /Pathway p\.x 0\.2\.0: 2 clinical items, 3 analyses\./);
   assert.match(text(), /Listed by the pathway as optional\./);
   assert.match(text(), /Not listed by the pathway\./);
   assert.equal(last().rows, 3);

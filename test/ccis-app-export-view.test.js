@@ -32,7 +32,7 @@ test('start state shows the fixed sentence and nothing is shown', () => {
 test('show draws the verified sentence, the snapshot notice, the file line and one button', () => {
   const { api, d, text, last } = mount();
   api.show(REC);
-  assert.ok(text().includes('Verified: id and results checksum match.'));
+  assert.ok(text().includes('Verified: id and results fingerprint match.'));
   assert.ok(text().includes('This file holds the input snapshot.'));
   assert.ok(text().includes(`File: ${REC.id}.json.`));
   assert.equal(d.querySelectorAll('button').length, 1);

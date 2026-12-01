@@ -7,7 +7,7 @@
 
 import { makeDom } from './ccis-app-dom.js';
 
-const S_NOT_READY = 'Load a market, choose a pathway and import an envelope first.';
+const S_NOT_READY = 'Load a shared library, choose a pathway and import a case snapshot first.';
 const S_FAILED = 'The run failed. The record holds the reason and no results.';
 const S_DEFECT = 'The run could not be completed.';
 

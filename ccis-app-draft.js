@@ -13,7 +13,7 @@ import { AiError } from './ccis-app-ai.js';
 const S = {
   'AI-001': 'AI drafting is off. Switch it on to ask for a draft.',
   'AI-002': 'The request has a member that is not allowed. Only the instruction, sources and terminology may be sent.',
-  'AI-003': 'The request is incomplete or out of bounds. Check the artefact type, version, instruction and sources.',
+  'AI-003': 'The request is incomplete or out of bounds. Check the item type, version, instruction and sources.',
   'AI-004': 'The draft was refused: a draft cannot be published, validated or approved.',
   'AI-005': 'The draft was refused: a member has no source and no stated assumption.',
   'AI-006': 'The draft was refused: it does not pass the authoring rules.',

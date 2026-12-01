@@ -4,7 +4,7 @@
 // repairs a dangling relationship (the validator owns that finding), and never throws on a malformed member. Pure: no DOM, network,
 // storage or clock.
 
-const REFUSED = 'The preview needs a contextual element document.';
+const REFUSED = 'The preview needs a question set document.';
 const HEADLINE = 'Preview only. It is not a validation result.';
 const MAX_ROWS = 500;
 
@@ -19,7 +19,7 @@ const cardinality = (c) => {
 };
 const load = (x) => {
   const v = typeof x === 'string' ? JSON.parse(x) : x;
-  if (!plain(v) || !plain(v.manifest) || v.manifest.type !== 'contextual-element') throw new Error('not an element');
+  if (!plain(v) || !plain(v.manifest) || v.manifest.type !== 'contextual-element') throw new Error('not a question set');
   return v;
 };
 

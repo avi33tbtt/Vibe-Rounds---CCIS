@@ -14,7 +14,7 @@ const market = { index: idx, files: Object.fromEntries(idx.entries.map((e) => [e
 const importResult = importEnvelope(JSON.parse(readFileSync('ccis/fixtures/snake/boundary/boundary-01-edge-inside.envelope.json', 'utf8')), { held: heldFromMarket(market) });
 const REC = runForPage({ market, pathwayKey: 'snake.documentation-path@0.1.0', importResult, evaluationTime: '2026-01-01T00:00:00Z' }).record;
 const copy = () => JSON.parse(JSON.stringify(REC));
-const OK_LINE = 'Verified: id and results checksum match.';
+const OK_LINE = 'Verified: id and results fingerprint match.';
 
 test('the text is the canonical record plus a newline and verifies when parsed', () => {
   const m = exportModel(REC);

@@ -9,17 +9,17 @@ import { loadRemoteMarket, REMOTE_REFUSALS, goodBase } from './ccis-remote.js';
 import { marketView } from './ccis-app-market.js';
 import { makeDom } from './ccis-app-dom.js';
 
-const READY = 'Ready. No market is loaded and nothing has been run.';
-const COLUMNS = [['id', 'ID'], ['type', 'Type'], ['version', 'Version'], ['status', 'Status'], ['checksumShort', 'Checksum'], ['validationSummary', 'Validation record'], ['warningCount', 'Warnings']];
+const READY = 'Ready. No shared library is loaded and nothing has been run.';
+const COLUMNS = [['id', 'ID'], ['type', 'Type'], ['version', 'Version'], ['status', 'Status'], ['checksumShort', 'Fingerprint'], ['validationSummary', 'Validation record'], ['warningCount', 'Warnings']];
 
 export function mountRemoteView({ document, root, base, fetchText, onState }) {
   const { el, text } = makeDom(document);
-  root.append(el('h2', 'Marketplace'));
+  root.append(el('h2', 'Shared library online'));
   if (!goodBase(base) || typeof fetchText !== 'function') {
-    root.append(el('p', 'No marketplace address is set in this build.'));
+    root.append(el('p', 'No online shared library address is set in this build.'));
     return { reset() {} };
   }
-  const load = el('button', 'Load from marketplace');
+  const load = el('button', 'Load from the online shared library');
   load.type = 'button';
   const clear = el('button', 'Clear');
   clear.type = 'button';
@@ -29,7 +29,7 @@ export function mountRemoteView({ document, root, base, fetchText, onState }) {
   result.setAttribute('aria-live', 'polite');
   root.append(
     el('p', `Address: ${base}`),
-    el('p', 'Loading makes one request per market file to this address. Each request is only a web address: no patient data, case or run record is ever sent.'),
+    el('p', 'Loading makes one request per shared library file to this address. Each request is only a web address: no patient data, case or analysis result is ever sent.'),
     load, text(' '), clear, status, result,
   );
 
@@ -53,11 +53,11 @@ export function mountRemoteView({ document, root, base, fetchText, onState }) {
     wrap.append(table);
     const kinds = Object.keys(view.counts).sort().map((k) => `${view.counts[k]} ${k}`).join(', ');
     result.replaceChildren(
-      el('p', `Loaded ${view.rows.length} entries (${kinds || 'none'}). Every file matched its checksum in the index. ${requests} requests were made.`),
-      el('p', 'A loaded market is not a trusted market: a checksum shows the same bytes, not who published them or that they are safe. Validation records are software checks, not clinical safety.'),
+      el('p', `Loaded ${view.rows.length} entries (${kinds || 'none'}). Every file matched its fingerprint in the index. ${requests} requests were made.`),
+      el('p', 'A loaded shared library is not a trusted one: a fingerprint shows the same bytes, not who published them or that they are safe. Validation records are software checks, not clinical safety.'),
       wrap,
     );
-    report(true, view.rows.length, false, `Market loaded: ${view.rows.length} entries. Nothing has been run.`, market);
+    report(true, view.rows.length, false, `Shared library loaded: ${view.rows.length} entries. Nothing has been run.`, market);
   }
 
   function showRefusal(r) {
@@ -65,9 +65,9 @@ export function mountRemoteView({ document, root, base, fetchText, onState }) {
     const found = REMOTE_REFUSALS.find((x) => x.id === id);
     const box = el('div', undefined, 'refusal');
     box.setAttribute('role', 'alert');
-    box.append(el('strong', `Market refused (${found ? id : 'unknown'})`), el('p', found ? found.sentence : 'Unrecognised refusal.'), el('p', 'Nothing was loaded and nothing has been run.'));
+    box.append(el('strong', `Shared library refused (${found ? id : 'unknown'})`), el('p', found ? found.sentence : 'Unrecognised refusal.'), el('p', 'Nothing was loaded and nothing has been run.'));
     result.replaceChildren(box);
-    report(false, 0, true, 'Market refused. Nothing was loaded and nothing has been run.');
+    report(false, 0, true, 'Shared library refused. Nothing was loaded and nothing has been run.');
   }
 
   load.addEventListener('click', async () => {

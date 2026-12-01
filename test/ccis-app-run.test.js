@@ -62,7 +62,7 @@ test('each missing input gives its fixed sentence, which echoes nothing and matc
   assert.equal(runForPage({ pathwayKey: KEY, importResult: INSIDE, evaluationTime: AT }).sentence, none.sentence);
   assert.equal(run({ pathwayKey: '' }).sentence, nokey.sentence);
   assert.equal(run({ pathwayKey: probe }).sentence, unknown.sentence);
-  assert.equal(run({ importResult: null }).sentence, 'Import an envelope first.');
+  assert.equal(run({ importResult: null }).sentence, 'Import a case snapshot first.');
   assert.equal(run({ evaluationTime: undefined }).sentence, 'An evaluation time is needed.');
   const bad = run({ evaluationTime: `${probe}` });
   assert.equal(bad.ok, false);
@@ -73,7 +73,7 @@ test('each missing input gives its fixed sentence, which echoes nothing and matc
   assert.match(bad.sentence, /^The run was refused\. Rule R-008\.$/);
   const apath = idx.entries.find((e) => e.type === 'analytics-package' && e.version === '0.1.1').path;
   const altered = run({ market: { index: idx, files: { ...files, [apath]: `${files[apath]} ` } } });
-  assert.equal(altered.sentence, 'The market could not be checked against its pins.');
+  assert.equal(altered.sentence, 'The shared library could not be checked against its locked versions.');
 });
 
 test('nothing passed in is changed', () => {

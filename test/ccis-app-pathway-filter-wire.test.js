@@ -43,7 +43,7 @@ const rows = (w) => [...pf(w).querySelectorAll('details')];
 const visible = (w) => rows(w).filter((d) => !d.hidden).length;
 
 test('1: a fresh page says to load a market first', () => {
-  assert.match(pf(page()).textContent, /Load a market first\./);
+  assert.match(pf(page()).textContent, /Load a shared library first\./);
 });
 
 test('2: with a market and no pathway it says to choose a pathway first', async () => {
@@ -59,7 +59,7 @@ test('3: choosing the pathway lists the two snake packages as lining up with not
   choose(w, 1, PATH);
   assert.equal(rows(w).length, 2);
   for (const d of rows(w)) assert.match(d.querySelector('summary').textContent, /: No inputs line up, /);
-  assert.match(pf(w).textContent, /2 analytics packages\./);
+  assert.match(pf(w).textContent, /2 analyses\./);
 });
 
 test('4: the filter select hides and shows rows', async () => {

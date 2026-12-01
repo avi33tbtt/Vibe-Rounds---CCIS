@@ -9,9 +9,9 @@ import { heldFromMarket, importReportView } from './ccis-app-import-report.js';
 import { makeDom } from './ccis-app-dom.js';
 
 const MAX_BYTES = 5 * 1024 * 1024;
-const NONE = 'No envelope is loaded.';
+const NONE = 'No case snapshot is loaded.';
 const S_BIG = 'The file is larger than 5 MB and was not read.';
-const S_NO_MARKET = 'Load a market first. An envelope is checked against the held artefacts of the market.';
+const S_NO_MARKET = 'Load a shared library first. A case snapshot is checked against the items held in the shared library.';
 const S_JSON = 'The file is not valid JSON.';
 const S_NOTE = 'Nothing was applied to any patient record. This is an import report, not a clinical result.';
 
@@ -20,12 +20,12 @@ export function mountImportView({ document, root, getMarket, onState }) {
   const input = el('input');
   input.type = 'file';
   input.accept = '.json';
-  input.setAttribute('aria-label', 'Choose envelope file');
+  input.setAttribute('aria-label', 'Choose case snapshot file');
   const clear = el('button', 'Clear');
   clear.type = 'button';
   const result = el('div');
   result.setAttribute('aria-live', 'polite');
-  const label = el('label', 'Envelope file (an export from the EMR Enhancer, on this device): ');
+  const label = el('label', 'Case snapshot file (an export from the EMR Enhancer, on this device): ');
   label.append(input);
   root.append(el('h2', 'Import'), label, text(' '), clear, result);
 
@@ -53,7 +53,7 @@ export function mountImportView({ document, root, getMarket, onState }) {
     if (v.outcome !== 'read') return stop(v.refusalSentence, true);
     const c = v.counts;
     const parts = [
-      el('p', `Envelope read. Version ${v.header.version}, exported at ${v.header.exportedAt}, from ${v.header.producer.system} ${v.header.producer.version}.`),
+      el('p', `Case snapshot read. Version ${v.header.version}, exported at ${v.header.exportedAt}, from ${v.header.producer.system} ${v.header.producer.version}.`),
       el('p', `${c.accepted} accepted, ${c.rejected} rejected, ${c.unmapped} unmapped, ${c.ambiguous} ambiguous, ${c.total} in total.`),
       list('Reasons', v.reasons.map((r) => `${r.sentence} (${r.count})`)),
       ids('Rejected record ids', v.refs.rejected),
@@ -65,7 +65,7 @@ export function mountImportView({ document, root, getMarket, onState }) {
       el('p', S_NOTE, 'muted'),
     ].filter(Boolean);
     result.replaceChildren(...parts);
-    state({ imported: true, applied: v.applied, accepted: c.accepted, rejected: c.rejected, unmapped: c.unmapped, ambiguous: c.ambiguous, message: `Envelope read: ${c.total} records. Nothing has been run.` });
+    state({ imported: true, applied: v.applied, accepted: c.accepted, rejected: c.rejected, unmapped: c.unmapped, ambiguous: c.ambiguous, message: `Case snapshot read: ${c.total} records. Nothing has been run.` });
   }
 
   input.addEventListener('change', async () => {

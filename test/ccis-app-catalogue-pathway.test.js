@@ -72,9 +72,9 @@ test('6: a withdrawn package gets no row', () => {
 });
 
 test('7: the three fixed sentences', () => {
-  assert.deepEqual(analyticsForPathway({ market: null, pathwayKey: KEY }), { ok: false, sentence: 'Load a market first.' });
+  assert.deepEqual(analyticsForPathway({ market: null, pathwayKey: KEY }), { ok: false, sentence: 'Load a shared library first.' });
   assert.deepEqual(analyticsForPathway({ market: mk() }), { ok: false, sentence: 'Choose a pathway first.' });
-  assert.deepEqual(analyticsForPathway({ market: mk(), pathwayKey: 'nope@1.0.0' }), { ok: false, sentence: 'The chosen pathway is not in the market.' });
+  assert.deepEqual(analyticsForPathway({ market: mk(), pathwayKey: 'nope@1.0.0' }), { ok: false, sentence: 'The chosen pathway is not in the shared library.' });
 });
 
 test('8: the real market (elements without declared concepts) shows no-overlap; no row has policy or mayRun; blocked list equals the import report', () => {

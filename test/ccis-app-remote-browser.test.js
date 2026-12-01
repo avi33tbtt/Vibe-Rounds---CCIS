@@ -90,7 +90,7 @@ test('boot: no error, no CSP violation, only file and market-address requests; t
   assert.deepEqual(await page.evaluate(() => window.__csp), []);
   assert.deepEqual(seen.leaks, []);
   assert.equal(seen.base.length, 0, 'nothing is requested until Load is clicked');
-  assert.equal(await page.$$eval('#remote button', (b) => b.map((x) => x.textContent).includes('Load from marketplace')), true);
+  assert.equal(await page.$$eval('#remote button', (b) => b.map((x) => x.textContent).includes('Load from the online shared library')), true);
   await page.close();
 });
 

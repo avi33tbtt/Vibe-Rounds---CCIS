@@ -101,7 +101,7 @@ export function mountResultsView({ document, root, onState, getConceptLabel = ()
     const p = m.provenance;
     parts.push(section('Provenance', [list([
       `Run id: ${p.id}`, `Standard ${p.standard}`, `Engine ${p.engine}`, `Operator set ${p.operatorSet}`,
-      `Envelope checksum: ${p.checksums.envelope}`, `Context checksum: ${p.checksums.context}`, `Results checksum: ${p.checksums.results}`,
+      `Case snapshot fingerprint: ${p.checksums.envelope}`, `Context fingerprint: ${p.checksums.context}`, `Results fingerprint: ${p.checksums.results}`,
     ])], false));
     body.replaceChildren(...parts);
     state({ shown: true, state: 'completed', groups: m.groups.length, items, trace: m.trace.length, missing: m.missing.length });

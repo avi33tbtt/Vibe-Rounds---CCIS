@@ -7,7 +7,7 @@ import { diffArtefacts } from '../ccis-app-diff.js';
 const J = JSON.stringify;
 const F = (key, label = key) => ({ key, label });
 const doc = (fields, extra = {}) => J({ fields, ...extra });
-const REFUSED = 'The previous or the new version is not an artefact document.';
+const REFUSED = 'The previous or the new version is not an item document.';
 
 test('4.4a: identical texts are the same', () => {
   const r = diffArtefacts(doc([F('a')]), doc([F('a')]));
@@ -53,7 +53,7 @@ test('4.4a: values are cut, objects summarised, a kind change is one row, hostil
   assert.deepEqual([whole.rows[0].before, whole.rows[0].after], ['object of 1 members', 'list of 2 items']);
 });
 
-test('4.4a: input that is not an artefact gets the fixed sentence and never quotes the input', () => {
+test('4.4a: input that is not an item gets the fixed sentence and never quotes the input', () => {
   let deep = '1';
   for (let i = 0; i < 101; i += 1) deep = `{"a":${deep}}`;
   for (const bad of ['{not json SECRET', '[1,2]', 42, null, undefined, deep]) {

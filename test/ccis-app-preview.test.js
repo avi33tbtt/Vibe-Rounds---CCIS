@@ -6,7 +6,7 @@ import { previewModel } from '../ccis-app-preview.js';
 
 const J = JSON.stringify;
 const SNAKE = JSON.parse(readFileSync(new URL('../ccis/examples/snake/snake-envenomation.element.json', import.meta.url), 'utf8'));
-const REFUSED = 'The preview needs a contextual element document.';
+const REFUSED = 'The preview needs a question set document.';
 const MANIFEST = { name: 'Demo', status: 'draft', type: 'contextual-element' };
 const F = (key, label, extra = {}) => ({ key, label, type: 'string', cardinality: { min: 0, max: 1 }, epistemic: ['absent'], ...extra });
 const doc = (more) => ({ manifest: MANIFEST, ...more });

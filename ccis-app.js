@@ -98,7 +98,7 @@ const savePage = ({ filename, text }) => {
 };
 const status = document.getElementById('status');
 const setStatus = (t) => { if (status) status.textContent = t; };
-setStatus('Ready. No market is loaded and nothing has been run.');
+setStatus('Ready. No shared library is loaded and nothing has been run.');
 
 // The run view is mounted first of all: every other view calls back at mount. Its state never sets the status line.
 const runRoot = document.getElementById('run');

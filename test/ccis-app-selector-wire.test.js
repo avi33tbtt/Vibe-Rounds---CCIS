@@ -37,7 +37,7 @@ async function pickEnvelope(w, text = ENV_TEXT) {
   const input = w.document.querySelector('#import input[type=file]');
   Object.defineProperty(input, 'files', { value: [{ name: 'e.json', size: text.length, text: async () => text }], configurable: true });
   input.dispatchEvent(new w.Event('change'));
-  await until(w, () => w.document.querySelector('#import p.refusal, #import p.muted'));
+  await until(w, () => w.document.querySelector('#import [aria-live] p.refusal, #import [aria-live] p.muted'));
 }
 const plain = (x) => JSON.parse(JSON.stringify(x));
 const sels = (w) => w.document.querySelectorAll('#select select');

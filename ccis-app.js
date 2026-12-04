@@ -5,7 +5,7 @@
 import { conceptLabels } from './ccis-concept-labels.js';
 import { checksumOf } from './ccis-compile.js';
 import { mountMarketView } from './ccis-app-market-view.js';
-import { sampleInfo, libraryItems } from './ccis-sample.js';
+import { sampleInfo, libraryItems, caseText } from './ccis-sample.js';
 import { mountRemoteView } from './ccis-app-remote-view.js';
 import { goodBase } from './ccis-remote.js';
 import { makeFetchText } from './ccis-app-fetch.js';
@@ -177,6 +177,8 @@ if (importRoot) {
     document,
     root: importRoot,
     getMarket: () => market,
+    // U3.3b4: the built-in sample case (same DM/CKD set as the sample library) goes through the same importer as a picked file.
+    sample: { info: sampleInfo('dm-ckd'), text: () => caseText('dm-ckd') },
     onState: (s) => {
       for (const k of Object.keys(imp)) imp[k] = s[k];
       if (selectorView) selectorView.setImport(s.applied);

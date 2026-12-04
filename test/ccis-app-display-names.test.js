@@ -68,3 +68,15 @@ test('4: ids stay: refusal ids, type ids and the market code paths are untouched
   assert.match(form + view, /artefactType/); // the request member name is a file-format name: never reworded
   assert.match(readFileSync(new URL('ccis-app-import-view.js', ROOT), 'utf8'), /v\.header\.version/); // header fields still read as before
 });
+
+const POINTER = 'Load the built-in sample library and sample case at the top of the page, choose a pathway and press Run to see this screen with data.';
+test('5: U3.3b5 the two empty result screens keep "No run yet." and add one pointer line with no old word', () => {
+  const w = new JSDOM(html, { runScripts: 'dangerously', beforeParse(win) { win.structuredClone = (x) => win.JSON.parse(win.JSON.stringify(x)); } }).window;
+  for (const id of ['#results', '#clinician']) {
+    const t = w.document.querySelector(id).textContent;
+    assert.ok(t.includes('No run yet.'), id);
+    assert.ok(t.includes(POINTER), id); // one wording in both views
+  }
+  assert.equal(OLD.test(POINTER), false);
+});
+

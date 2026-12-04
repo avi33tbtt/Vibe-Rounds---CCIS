@@ -9,6 +9,8 @@ import { resultsModel } from './ccis-app-results.js';
 import { makeDom } from './ccis-app-dom.js';
 
 const S_NONE = 'No run yet.';
+// Row U3.3b5: one pointer line after the empty sentence (same wording in the results and clinician views; test/ccis-app-display-names.test.js keeps them equal).
+const SAMPLE_POINTER = 'Load the built-in sample library and sample case at the top of the page, choose a pathway and press Run to see this screen with data.';
 const ROW_CAP = 50;
 const NODE_CAP = 100;
 
@@ -72,7 +74,7 @@ export function mountResultsView({ document, root, onState, getConceptLabel = ()
   }
 
   const reset = () => {
-    body.replaceChildren(el('p', S_NONE, 'muted'));
+    body.replaceChildren(el('p', S_NONE, 'muted'), el('p', SAMPLE_POINTER, 'muted'));
     state({});
   };
 

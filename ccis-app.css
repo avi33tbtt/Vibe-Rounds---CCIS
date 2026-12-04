@@ -1,2 +1,5 @@
 /* CCIS-only additions. The shared tokens and components are in ccis-design-tokens.css (a byte copy of Studio design/tokens.css, row U3.1b); the build puts that file first. */
 .table-wrap{margin:var(--vr-space-2) 0}
+/* U3.3b3: first-run card (ccis-app-first-run.js). Tokens only. */
+.first-run{border:1px solid var(--vr-border);border-left:4px solid var(--vr-accent);padding:var(--vr-space-2);margin:var(--vr-space-2) 0}
+button.primary{border:2px solid var(--vr-accent);font-weight:bold}

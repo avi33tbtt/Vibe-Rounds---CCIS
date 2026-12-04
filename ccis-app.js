@@ -5,6 +5,7 @@
 import { conceptLabels } from './ccis-concept-labels.js';
 import { checksumOf } from './ccis-compile.js';
 import { mountMarketView } from './ccis-app-market-view.js';
+import { sampleInfo, libraryItems } from './ccis-sample.js';
 import { mountRemoteView } from './ccis-app-remote-view.js';
 import { goodBase } from './ccis-remote.js';
 import { makeFetchText } from './ccis-app-fetch.js';
@@ -209,7 +210,8 @@ const onMarket = (s, from) => {
   setStatus(s.message);
 };
 const root = document.getElementById('market');
-if (root) folderHandle = mountMarketView({ document, root, onState: (s) => onMarket(s, 'folder') });
+// U3.3b3: the built-in sample (DM/CKD) goes through the same loader as a picked folder; the card shows only while no library is loaded.
+if (root) folderHandle = mountMarketView({ document, root, onState: (s) => onMarket(s, 'folder'), sample: { info: sampleInfo('dm-ckd'), items: () => libraryItems('dm-ckd') } });
 const remoteRoot = document.getElementById('remote');
 if (remoteRoot) {
   const base = marketBaseFromCsp();

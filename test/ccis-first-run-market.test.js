@@ -1,6 +1,7 @@
 // Row U3.3b2: the first-run card on the shared library (folder) screen. jsdom, view only (no page). Synthetic data only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { mountMarketView } from '../ccis-app-market-view.js';
 import { loadFromFiles, marketView } from '../ccis-app-market.js';
@@ -81,4 +82,23 @@ test('6 a throwing sample is a refusal, not a crash; the folder picker still wor
   assert.equal(r.root.querySelector('.first-run'), null);
   r.handle.reset();
   assert.ok(r.cardButton());
+});
+
+test('7 on the built page, with network and storage cut, the card loads the sample library', async () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const w = new JSDOM(html, {
+    runScripts: 'dangerously',
+    beforeParse(win) {
+      win.structuredClone = (x) => win.JSON.parse(win.JSON.stringify(x));
+      win.fetch = () => { throw new Error('network is cut'); };
+      for (const k of ['localStorage', 'sessionStorage', 'indexedDB']) Object.defineProperty(win, k, { get() { throw new Error(`${k} is cut`); }, configurable: true });
+    },
+  }).window;
+  const btn = w.document.querySelector('#market .first-run button');
+  assert.ok(btn, 'card is on the page');
+  assert.match(w.document.querySelector('#status').textContent, /No shared library is loaded/);
+  btn.click();
+  assert.equal(w.document.querySelector('#status').textContent, 'Shared library loaded: 22 entries. Nothing has been run.');
+  assert.equal(w.document.querySelectorAll('#market tbody tr').length, 22);
+  assert.equal(w.document.querySelector('#market .first-run'), null);
 });

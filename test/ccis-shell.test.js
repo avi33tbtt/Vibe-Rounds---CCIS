@@ -95,10 +95,10 @@ test('7 hostile strings in a config show as plain text and never become markup, 
   assert.equal(refused.stepsRoot.querySelectorAll('a, script').length, 0);
 });
 
-test('8 the page style is tokens, then shell, then CCIS-only; one inline style; CSP hash covers it; shell CSS is self-contained', () => {
+test('8 the page style is tokens, shell, tour, then CCIS-only; one inline style; CSP hash covers it; shell CSS is self-contained', () => {
   const page = buildApp();
   const m = page.match(/<style>([\s\S]*?)<\/style>/);
-  assert.equal(m[1], rd('ccis-design-tokens.css') + rd('ccis-design-shell.css') + rd('ccis-app.css'));
+  assert.equal(m[1], rd('ccis-design-tokens.css') + rd('ccis-design-shell.css') + rd('ccis-design-tour.css') + rd('ccis-app.css'));
   assert.ok(page.includes(`style-src 'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`));
   assert.equal((page.match(/<style>/g) ?? []).length, 1);
   const code = rd('ccis-design-shell.css').replace(/\/\*[\s\S]*?\*\//g, '');

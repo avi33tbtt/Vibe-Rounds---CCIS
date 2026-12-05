@@ -41,7 +41,7 @@ test('4 every var(--vr-x) used in either file is defined by the tokens', () => {
 test('5 the page is built from it: one inline style, copy first (then the shell copy and ccis-app.css), CSP hash matches, banner and refusal box kept', () => {
   const page = buildApp();
   const m = page.match(/<style>([\s\S]*?)<\/style>/);
-  assert.equal(m[1], rd('ccis-design-tokens.css') + rd('ccis-design-shell.css') + rd('ccis-app.css'));
+  assert.equal(m[1], rd('ccis-design-tokens.css') + rd('ccis-design-shell.css') + rd('ccis-design-tour.css') + rd('ccis-app.css'));
   assert.ok(m[1].startsWith('/* Vibe Rounds shared design tokens'));
   assert.ok(page.includes(`style-src 'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`));
   assert.equal((page.match(/<style>/g) ?? []).length, 1);

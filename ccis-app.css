@@ -3,3 +3,5 @@
 /* U3.3b3: first-run card (ccis-app-first-run.js). Tokens only. */
 .first-run{border:1px solid var(--vr-border);border-left:4px solid var(--vr-accent);padding:var(--vr-space-2);margin:var(--vr-space-2) 0}
 button.primary{border:2px solid var(--vr-accent);font-weight:bold}
+.vr-next{max-width:60rem;margin:var(--vr-space-4) auto;padding:0 var(--vr-space-4)}
+main>section[hidden]{display:none}

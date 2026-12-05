@@ -18,7 +18,7 @@ export const CCIS_SHELL = Object.freeze({
     lines: [
       'Work through the steps in order. Choosing a step shows only that step\'s sections.',
       'This page reads files on this device only and makes no network requests. Nothing is kept in the browser.',
-      'Guided tours are planned and will start from this button.',
+      'A short guided tour on how to read a result starts from the first card under Start here.',
     ],
     target: null,
   },

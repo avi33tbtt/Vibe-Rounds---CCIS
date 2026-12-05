@@ -158,7 +158,7 @@ test('committed page: no Load button and no request but the page file, even afte
   const { page, seen } = await openPage(COMMITTED);
   assert.equal(await page.$$eval('#remote button', (b) => b.length), 0);
   await pick(page, '#market input[type=file]', [MARKET_DIR], () => window.ccisApp.state().marketLoaded);
-  await (await page.$$('#market button'))[0].click();
+  await (await page.$$('#market button:not([data-term-help])'))[0].click();
   assert.deepEqual([seen.base, seen.leaks], [[], []]);
   assert.ok(seen.file.every((u) => u.startsWith('file:')));
   await page.close();

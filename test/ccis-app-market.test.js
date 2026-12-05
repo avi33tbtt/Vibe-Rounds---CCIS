@@ -111,7 +111,7 @@ test('page: picking the folder shows the market; Clear empties the view and the 
   assert.deepEqual(JSON.parse(JSON.stringify(w.ccisApp.state())), { marketLoaded: true, entries: 6, runs: 0, refused: false });
   assert.match(d.getElementById('status').textContent, /^Shared library loaded: 6 entries\. Nothing has been run\./);
   assert.match(d.getElementById('market').textContent, /not a trusted one/);
-  d.querySelector('#market button').click();
+  d.querySelector('#market button:not([data-term-help])').click();
   assert.equal(d.querySelectorAll('#market table').length, 0);
   assert.deepEqual(JSON.parse(JSON.stringify(w.ccisApp.state())), { marketLoaded: false, entries: 0, runs: 0, refused: false });
   assert.match(d.getElementById('status').textContent, /^Ready\./);

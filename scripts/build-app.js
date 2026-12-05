@@ -47,7 +47,7 @@ export function buildApp({ marketBase, aiOrigin } = {}) {
   const connect = [marketBase, aiOrigin].filter((x) => x !== undefined).join(' ') || "'none'";
   const script = bundleScript();
   // U3.1b, U3.2b: the shared design files (byte copies of Studio's: tokens, then the page shell) first, then the CCIS-only additions. One inline style, hashed into the CSP.
-  const style = ['ccis-design-tokens.css', 'ccis-design-shell.css', 'ccis-design-tour.css', 'ccis-app.css'].map((f) => readFileSync(here(f), 'utf8')).join('');
+  const style = ['ccis-design-tokens.css', 'ccis-design-shell.css', 'ccis-design-tour.css', 'ccis-design-term-help.css', 'ccis-app.css'].map((f) => readFileSync(here(f), 'utf8')).join('');
   const csp = `default-src 'none'; script-src 'sha256-${b64(script)}'; style-src 'sha256-${b64(style)}'; ` +
     CSP_DIRECTIVES.slice(1).map((d) => `${d} ${d === 'connect-src' ? connect : "'none'"}`).join('; ') + "; script-src-attr 'none'; style-src-attr 'none'";
   const template = readFileSync(here('ccis-app.template.html'), 'utf8');

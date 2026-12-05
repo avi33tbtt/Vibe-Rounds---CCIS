@@ -79,7 +79,7 @@ test('page: the import marks applied options, keeps the selection, and its Clear
   const names = (key) => applied.some((a) => `${a.id}@${a.version}` === key);
   for (const [i, key] of [[0, CTX], [1, PATH]]) assert.equal(sels(w)[i].options[1].textContent.includes('(applied by import)'), names(key), key);
   assert.equal(sels(w)[0].value, CTX);
-  w.document.querySelector('#import button').click();
+  w.document.querySelector('#import button:not([data-term-help])').click();
   for (const s of sels(w)) assert.ok(!s.options[1].textContent.includes('applied by import'));
   assert.equal(sels(w)[0].value, CTX);
 });
@@ -88,7 +88,7 @@ test('page: clearing the market, or replacing it with a refused one, empties the
   const w = page();
   await pickMarket(w, picked());
   choose(w, 0, CTX);
-  w.document.querySelector('#market button').click();
+  w.document.querySelector('#market button:not([data-term-help])').click();
   assert.deepEqual(plain(w.ccisApp.selectorState()), FALSE4);
   for (const s of sels(w)) { assert.equal(s.disabled, true); assert.equal(s.value, ''); }
   assert.match(status(w), /^Ready\./);

@@ -33,6 +33,13 @@ import { EPISTEMIC_STATES, SOURCE_CLASSES, TIME_SEMANTICS } from './ccis-sdk-ele
 import { makeDom } from './ccis-app-dom.js';
 import { mountShell } from './ccis-app-shell.js';
 import { mountStartHere } from './ccis-app-start-here-view.js';
+import { mountTour } from './ccis-tour-panel.js';
+import * as tourModel from './ccis-tour-model.js';
+import { READ_RESULT_TOUR } from './ccis-app-read-tour.js';
+import { mountTermHelp } from './ccis-term-help-panel.js';
+import * as termHelpModel from './ccis-term-help-model.js';
+import { GLOSSARY, describe as describeTerm } from './ccis-glossary-data.js';
+import { TERM_HELP } from './ccis-glossary-help-data.js';
 import { START_HERE } from './ccis-app-start-here-data.js';
 
 const app = { marketLoaded: false, entries: 0, runs: 0, refused: false };
@@ -104,9 +111,14 @@ const savePage = ({ filename, text }) => {
 const shellSteps = document.getElementById('shell-steps');
 const shellHelp = document.getElementById('shell-help');
 if (shellSteps && shellHelp) mountShell({ document, stepsRoot: shellSteps, helpRoot: shellHelp });
-// U4.1b: the Start here cards. No tour is wired in CCIS yet (U4.4 to U4.7), so no card offers one.
+// U4.1b, U4.7: the Start here cards. The one tour CCIS has (how to read a result) belongs to the first card; the other two cards say their tour is not ready.
 const startRoot = document.getElementById('start-here');
-if (startRoot) mountStartHere({ document, root: startRoot, config: START_HERE, ready: [], onTour() {} });
+const tour = mountTour({ document, el: makeDom(document).el, model: tourModel });
+const TOURS = { 'read-result': READ_RESULT_TOUR };
+if (startRoot) mountStartHere({ document, root: startRoot, config: START_HERE, ready: Object.keys(TOURS), onTour: (id) => { if (TOURS[id]) tour.start(TOURS[id]); } });
+// U4.8b: a "?" after the section headings that name a glossary term; the views redraw their headings, so the helper watches the page.
+const pageRoot = document.querySelector('main');
+if (pageRoot) mountTermHelp({ document, el: makeDom(document).el, root: pageRoot, items: TERM_HELP, describe: (name) => describeTerm(GLOSSARY, name), model: termHelpModel });
 const status = document.getElementById('status');
 const setStatus = (t) => { if (status) status.textContent = t; };
 setStatus('Ready. No shared library is loaded and nothing has been run.');

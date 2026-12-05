@@ -66,7 +66,7 @@ test('page: clearing the market clears the import report and the state', async (
   const w = page();
   await pickMarket(w, picked());
   await pickEnvelope(w);
-  w.document.querySelector('#market button').click();
+  w.document.querySelector('#market button:not([data-term-help])').click();
   assert.equal(w.document.querySelector('#import div[aria-live]').textContent, '');
   assert.deepEqual(plain(w.ccisApp.importState()), EMPTY);
   assert.match(w.document.getElementById('status').textContent, /^Ready\./);

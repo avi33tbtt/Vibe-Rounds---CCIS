@@ -73,13 +73,13 @@ test('(1) on load the clinician section holds the guidance, the draft sentence a
 test('(2) running normal-01-targets gives six rows and the documented value', async () => {
   const w = await runIt('normal-01-targets');
   assert.equal(rows(w).length, 6);
-  assert.ok(text(w, '#clinician').includes('sampleGap Documented in the record. 150 min'));
+  assert.ok(text(w, '#clinician').includes('sampleGap ✓ Documented Documented in the record. 150 min'));
 });
 
 test('(3) the window row says a setting is off and shows no value', async () => {
   const w = await runIt('normal-01-targets');
   const row = rows(w).find((li) => li.querySelector('strong').textContent === 'sampleWithinWindow');
-  assert.equal(row.textContent, 'sampleWithinWindow Needs a local setting that is switched off.');
+  assert.equal(row.textContent, 'sampleWithinWindow ○ Setting off Needs a local setting that is switched off.');
 });
 
 test('(4) out-of-scope-01 gives two needs-data rows and no value for them', async () => {

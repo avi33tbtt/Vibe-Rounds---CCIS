@@ -42,8 +42,8 @@ test('a completed run: six rows with their status texts and the documented value
   m.api.show(NORMAL);
   const lis = [...m.d.querySelectorAll('[aria-live] li')].filter((li) => li.querySelector('strong'));
   assert.equal(lis.length, 6);
-  assert.ok(m.text().includes('sampleGap Documented in the record. 150 min'));
-  assert.ok(m.text().includes('sampleWithinWindow Needs a local setting that is switched off.'));
+  assert.ok(m.text().includes('sampleGap ✓ Documented Documented in the record. 150 min'));
+  assert.ok(m.text().includes('sampleWithinWindow ○ Setting off Needs a local setting that is switched off.'));
   assert.deepEqual([m.last().rows, m.last().documented, m.last().shown], [6, 5, true]);
 });
 
@@ -51,8 +51,8 @@ test('needs-data and indeterminate rows show their status text and why, never a 
   const m = mount();
   m.api.show(rec([res({ outputId: 'n', state: 'needs-data', missingDataNotes: ['No bite time.'] }), res({ outputId: 'i', state: 'indeterminate', value: { amount: 9, unit: 'min' } })]));
   const t = m.text();
-  assert.ok(t.includes('n Needs data that is not in the record.') && t.includes('No bite time.'));
-  assert.ok(t.includes('i Cannot be given from the record.'));
+  assert.ok(t.includes('n … Needs data Needs data that is not in the record.') && t.includes('No bite time.'));
+  assert.ok(t.includes('i ? Cannot be given Cannot be given from the record.'));
   assert.equal(t.includes('9 min') || t.includes('No value shown.'), false);
   assert.deepEqual([m.last().needsData, m.last().indeterminate], [1, 1]);
 });
@@ -93,9 +93,9 @@ test('120 results show 100 rows and "and 20 more"', () => {
   assert.equal(m.last().rows, 120);
 });
 
-test('source scan: no innerHTML, storage, network, style, colour word or eval; exactly three imports', () => {
+test('source scan: no innerHTML, storage, network, style, colour word or eval; exactly four imports', () => {
   const src = readFileSync('ccis-app-clinician-view.js', 'utf8').replace(/\/\/.*$/gm, '');
   for (const w of ['innerHTML', 'localStorage', 'sessionStorage', 'fetch', 'XMLHttpRequest', 'style', 'eval', 'Date', 'Math.random']) assert.equal(new RegExp(`\\b${w}\\b`).test(src), false, w);
   assert.equal(/\b(red|green|amber|yellow|orange|blue|color|colour)\b/i.test(src), false);
-  assert.deepEqual([...src.matchAll(/^import .* from '(.*)';$/gm)].map((x) => x[1]), ['./ccis-app-dom.js', './ccis-app-clinician.js', './ccis-app-guidance.js']);
+  assert.deepEqual([...src.matchAll(/^import .* from '(.*)';$/gm)].map((x) => x[1]), ['./ccis-app-dom.js', './ccis-app-clinician.js', './ccis-app-guidance.js', './ccis-status-badge.js']);
 });

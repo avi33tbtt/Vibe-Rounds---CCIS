@@ -1,13 +1,14 @@
 // BROWSER APP, row 4.6c: the clinician view. Prototype. Synthetic data only. Not for clinical use.
 //
 // Draws clinicianModel and GUIDANCE with createElement and textContent only (CSP); no inline handlers, no storage,
-// no network, no colour. Status is always words. onState carries booleans and counts, never a value, id or text.
+// no network. Status is icon + word + colour (U3.5c), never colour alone. onState carries booleans and counts, never a value, id or text.
 // The draft-wording sentence stays until the frozen marker says reviewed; this view never changes the marker.
 // Not wired into the page yet (row 4.6d).
 
 import { makeDom } from './ccis-app-dom.js';
 import { clinicianModel } from './ccis-app-clinician.js';
 import { GUIDANCE } from './ccis-app-guidance.js';
+import { statusBadge } from './ccis-status-badge.js';
 
 const S_NONE = 'No run yet.';
 // Row U3.3b5: one pointer line after the empty sentence (same wording in the results and clinician views; test/ccis-app-display-names.test.js keeps them equal).
@@ -17,7 +18,7 @@ const S_NOTHING_MISSING = 'Nothing skipped or omitted.';
 const ROW_CAP = 100;
 
 export function mountClinicianView({ document, root, onState }) {
-  const { el } = makeDom(document);
+  const { el, text } = makeDom(document);
   const draft = GUIDANCE.wording.status !== 'reviewed';
   const body = el('div');
   body.setAttribute('aria-live', 'polite');
@@ -62,7 +63,8 @@ export function mountClinicianView({ document, root, onState }) {
       const ul = el('ul');
       for (const r of rows) {
         const li = el('li');
-        li.append(el('strong', r.outputId), el('span', ` ${r.statusText}`));
+        const b = statusBadge(r.status); // U3.5c: icon + word + colour, then the full sentence; never colour alone
+        li.append(el('strong', r.outputId), text(' '), el('span', `${b.icon} ${b.word}`, b.cls), el('span', ` ${r.statusText}`));
         if (r.status === 'documented') li.append(el('span', ` ${r.shown}`));
         if (r.why.length) li.append(list(r.why, 'small'));
         ul.append(li);

@@ -58,7 +58,8 @@ test('never by colour alone: every row carries its status sentence; only known c
   assert.equal(rows.length, 7);
   for (const li of rows) assert.ok(CLINICIAN_SENTENCES.some((s) => li.textContent.includes(s)), li.textContent);
   const classes = new Set([...m.root.querySelectorAll('[class]')].flatMap((e) => [...e.classList]));
-  for (const c of classes) assert.ok(['refusal', 'muted', 'small'].includes(c), c);
+  for (const c of classes) assert.ok(['refusal', 'muted', 'small', 'badge', 'badge-ok', 'badge-info', 'badge-warn', 'badge-bad'].includes(c), c);
+  for (const b of m.root.querySelectorAll('.badge')) assert.match(b.textContent, /^\S+ \S/, 'a badge has an icon and a word');
   assert.equal(m.root.querySelectorAll('[style]').length, 0);
 });
 

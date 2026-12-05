@@ -9,3 +9,12 @@ main>section[hidden]{display:none}
 .start-here>summary{font-weight:700;font-size:var(--vr-text-lg)}
 .start-here-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--vr-space-3);margin:var(--vr-space-2) 0}
 .actions{display:flex;flex-wrap:wrap;gap:var(--vr-space-2);align-items:center;margin:var(--vr-space-2) 0}
+/* U3.7b: the printable run summary. "Print summary" marks the body; only the banner and the summary print. */
+.run-summary{overflow-wrap:anywhere}
+@media print{
+body.printing-summary>:not(main):not(.banner){display:none}
+body.printing-summary main>:not(#clinician){display:none}
+body.printing-summary #clinician{display:block}
+body.printing-summary #clinician>:not(.run-summary){display:none}
+body.printing-summary .run-summary button{display:none}
+}

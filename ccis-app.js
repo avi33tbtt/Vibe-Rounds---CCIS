@@ -16,6 +16,7 @@ import { mountPathwayFilterView } from './ccis-app-pathway-filter-view.js';
 import { mountRunView } from './ccis-app-run-view.js';
 import { mountResultsView } from './ccis-app-results-view.js';
 import { mountClinicianView } from './ccis-app-clinician-view.js';
+import { mountSummaryView } from './ccis-app-summary-view.js';
 import { mountExportView } from './ccis-app-export-view.js';
 import { runForPage } from './ccis-app-run.js';
 import { compatibilityFor, catalogueModel, analyticsForPathway } from './ccis-app-catalogue.js';
@@ -57,6 +58,7 @@ let market = null;
 let exportView = null;
 let resultsView = null;
 let clinicianView = null;
+let summaryView = null;
 let runView = null; // declared before any mount: the other views call back at mount
 let lastRecord = null; // in this closure only, for row 3.9a; never on window
 let lastSkipped = [];
@@ -71,6 +73,7 @@ const refreshRun = () => {
   lastSkipped = [];
   resultsView?.reset();
   clinicianView?.reset();
+  summaryView?.reset();
   exportView?.reset();
   const result = compatibilityFor({ market, pathwayKey: selectorView?.selectedPathwayKey() ?? null, context: importView?.getContext() ?? null });
   const rows = result.ok === true
@@ -131,7 +134,7 @@ if (runRoot) {
     root: runRoot,
     onState: (s) => { for (const k of Object.keys(run)) run[k] = s[k]; },
     run: (a) => runForPage({ market, pathwayKey: selectorView?.selectedPathwayKey() ?? null, importResult: importView?.getResult() ?? null, supplied: {}, evaluationTime: a.evaluationTime, runNeedsData: a.runNeedsData, only: a.only }),
-    onRun: (record, skipped) => { lastRecord = record; lastSkipped = skipped; resultsView?.show({ ok: true, record, skipped }); clinicianView?.show({ ok: true, record, skipped }); exportView?.show(record); },
+    onRun: (record, skipped) => { lastRecord = record; lastSkipped = skipped; resultsView?.show({ ok: true, record, skipped }); clinicianView?.show({ ok: true, record, skipped }); summaryView?.show(record); exportView?.show(record); },
   });
 }
 const resultsRoot = document.getElementById('results');
@@ -145,6 +148,8 @@ if (resultsRoot) {
 }
 const clinicianRoot = document.getElementById('clinician');
 if (clinicianRoot) clinicianView = mountClinicianView({ document, root: clinicianRoot, onState: () => {} });
+// U3.7b: the printable summary sits under the clinician reading, so it shows on the same step.
+if (clinicianRoot) summaryView = mountSummaryView({ document, root: clinicianRoot, getConceptLabel: (c) => conceptLabels(market)(c) });
 const exportRoot = document.getElementById('export');
 if (exportRoot) {
   exportView = mountExportView({

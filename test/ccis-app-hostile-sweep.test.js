@@ -16,6 +16,7 @@ import { HOSTILE, inert } from './hostile-kit.js';
 
 // COVERED: every view file must be named here. Market and import are swept in the files test (row 3.10.1c).
 const COVERED = {
+  'ccis-app-summary-view.js': 'ccis-run-summary.test.js',
   'ccis-app-catalogue-view.js': 'here', 'ccis-app-export-view.js': 'here', 'ccis-app-results-view.js': 'here',
   'ccis-app-run-view.js': 'here', 'ccis-app-selector-view.js': 'here',
   'ccis-app-market-view.js': 'ccis-app-hostile-sweep-files.test.js', 'ccis-app-import-view.js': 'ccis-app-hostile-sweep-files.test.js',

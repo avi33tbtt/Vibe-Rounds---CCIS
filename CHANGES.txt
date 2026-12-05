@@ -1,9 +1,6 @@
-U3.8b (apply after the earlier zips)
+U3.9b (CCIS repo only)
 changed: CCIS_TASK_TRACKER.md
-changed: ccis-app-pathway-filter-view.js
-changed: ccis-app-start-here-view.js
-changed: ccis-app.template.html
+changed: ccis-app.css
 changed: index.html
-changed: test/ccis-start-here.test.js
-new: test/ccis-a11y.test.js
+new: test/ccis-narrow-layout.test.js
 changed: CHANGES.txt

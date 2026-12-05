@@ -18,3 +18,11 @@ body.printing-summary #clinician{display:block}
 body.printing-summary #clinician>:not(.run-summary){display:none}
 body.printing-summary .run-summary button{display:none}
 }
+/* U3.9b: tablet and phone widths (48rem = 768px and below). Layout only: long ids and fingerprints wrap, wide tables scroll inside their own box. */
+@media screen and (max-width:48rem){
+main{overflow-wrap:anywhere}
+main select,main input{max-width:100%}
+main table{display:block;max-width:100%;overflow-x:auto;overflow-wrap:normal}
+main th,main td{min-width:4.5rem}
+.badge{white-space:normal;overflow-wrap:normal}
+}

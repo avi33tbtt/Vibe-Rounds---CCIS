@@ -1,10 +1,9 @@
-U3.7a, U3.7b (apply after the earlier zips)
+U3.8b (apply after the earlier zips)
 changed: CCIS_TASK_TRACKER.md
-changed: ccis-app.css
-changed: ccis-app.js
+changed: ccis-app-pathway-filter-view.js
+changed: ccis-app-start-here-view.js
+changed: ccis-app.template.html
 changed: index.html
-changed: test/ccis-app-hostile-sweep.test.js
-new: ccis-app-summary-view.js
-new: ccis-run-summary.js
-new: test/ccis-run-summary.test.js
+changed: test/ccis-start-here.test.js
+new: test/ccis-a11y.test.js
 changed: CHANGES.txt

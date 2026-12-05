@@ -31,7 +31,7 @@ export function mountPathwayFilterView({ document, root, onState }) {
     const ul = el('ul');
     for (const t of items) ul.append(el('li', t));
     const box = el('div');
-    box.append(el('h4', title), ul);
+    box.append(el('h3', title), ul); // U3.8b: no skipped heading level
     return box;
   };
 

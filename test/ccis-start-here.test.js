@@ -50,7 +50,7 @@ test('5 hostile title and sentence stay text; a script link or bad card draws on
   const { dom, document, root } = setup();
   const h = '<img src=x onerror=alert(1)><script>window.__x=1</script>';
   mountStartHere({ document, root, config: { cards: [{ id: 'a', title: h, summary: h, section: 'market', tour: null }] } });
-  assert.equal(root.querySelector('h3').textContent, h);
+  assert.equal(root.querySelector('h2').textContent, h);
   assert.equal(root.querySelector('img'), null);
   assert.equal(root.querySelector('script'), null);
   assert.equal(dom.window.__x, undefined);

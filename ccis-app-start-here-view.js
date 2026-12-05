@@ -16,7 +16,7 @@ export function mountStartHere({ document, root, config, ready = [], onTour }) {
   for (const c of m.cards) {
     const card = el('div', undefined, 'card');
     card.setAttribute('data-card', c.id);
-    card.append(el('h3', c.title), el('p', c.summary));
+    card.append(el('h2', c.title), el('p', c.summary)); // U3.8b: the level under the page's h1
     const row = el('div', undefined, 'actions');
     if (c.href !== null) { const a = el('a', 'Go to this part'); a.setAttribute('href', c.href); row.append(a); }
     if (c.tour !== null && c.tour.ready) {

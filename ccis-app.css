@@ -5,3 +5,7 @@
 button.primary{border:2px solid var(--vr-accent);font-weight:bold}
 .vr-next{max-width:60rem;margin:var(--vr-space-4) auto;padding:0 var(--vr-space-4)}
 main>section[hidden]{display:none}
+.start-here{margin:var(--vr-space-3) 0}
+.start-here>summary{font-weight:700;font-size:var(--vr-text-lg)}
+.start-here-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--vr-space-3);margin:var(--vr-space-2) 0}
+.actions{display:flex;flex-wrap:wrap;gap:var(--vr-space-2);align-items:center;margin:var(--vr-space-2) 0}

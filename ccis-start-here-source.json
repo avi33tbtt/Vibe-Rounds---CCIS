@@ -1,0 +1,12 @@
+{
+  "form": "ccis-start-here-source/1",
+  "note": "Prototype. Synthetic data only. Not for clinical use. ccis-start-here-model.js is a byte copy of Studio src/start-here-model.js (plan row U4.1b). Change it in Studio and copy again; never edit it here. The data and the view are CCIS-only and are not copies.",
+  "from": "https://github.com/avi33tbtt/Vibe-Rounds---Clinical-Intelligence-Studio",
+  "studioHead": "264dc16+U4.1a",
+  "files": {
+    "ccis-start-here-model.js": {
+      "from": "src/start-here-model.js",
+      "sha256": "2f8503eafe4682c096b87dc9380411e8519273b730a2ee1f20357fd72cc95e2e"
+    }
+  }
+}

@@ -22,6 +22,7 @@ const COVERED = {
   'ccis-app-draft-view.js': 'ccis-app-draft-sweep.test.js', 'ccis-app-form-results-view.js': 'ccis-app-form-results-view.test.js', 'ccis-app-form-view.js': 'ccis-app-form-view.test.js',
   'ccis-app-remote-view.js': 'ccis-app-remote-view.test.js',
   'ccis-app-pathway-filter-view.js': 'ccis-app-pathway-filter-view.test.js', 'ccis-app-clinician-view.js': 'ccis-app-clinician-sweep.test.js',
+  'ccis-app-start-here-view.js': 'ccis-start-here.test.js',
 };
 
 const idx = JSON.parse(readFileSync('market/index.json', 'utf8'));

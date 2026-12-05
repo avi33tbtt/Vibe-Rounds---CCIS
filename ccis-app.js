@@ -32,6 +32,8 @@ import { diffArtefacts } from './ccis-app-diff.js';
 import { EPISTEMIC_STATES, SOURCE_CLASSES, TIME_SEMANTICS } from './ccis-sdk-element.js';
 import { makeDom } from './ccis-app-dom.js';
 import { mountShell } from './ccis-app-shell.js';
+import { mountStartHere } from './ccis-app-start-here-view.js';
+import { START_HERE } from './ccis-app-start-here-data.js';
 
 const app = { marketLoaded: false, entries: 0, runs: 0, refused: false };
 const imp = { imported: false, refused: false, accepted: 0, rejected: 0, unmapped: 0, ambiguous: 0 };
@@ -102,6 +104,9 @@ const savePage = ({ filename, text }) => {
 const shellSteps = document.getElementById('shell-steps');
 const shellHelp = document.getElementById('shell-help');
 if (shellSteps && shellHelp) mountShell({ document, stepsRoot: shellSteps, helpRoot: shellHelp });
+// U4.1b: the Start here cards. No tour is wired in CCIS yet (U4.4 to U4.7), so no card offers one.
+const startRoot = document.getElementById('start-here');
+if (startRoot) mountStartHere({ document, root: startRoot, config: START_HERE, ready: [], onTour() {} });
 const status = document.getElementById('status');
 const setStatus = (t) => { if (status) status.textContent = t; };
 setStatus('Ready. No shared library is loaded and nothing has been run.');

@@ -1,6 +1,2 @@
-U3.9b (CCIS repo only)
-changed: CCIS_TASK_TRACKER.md
-changed: ccis-app.css
-changed: index.html
-new: test/ccis-narrow-layout.test.js
-changed: CHANGES.txt
+U4.13b (CCIS)
+new: test/ccis-tour-targets.test.js

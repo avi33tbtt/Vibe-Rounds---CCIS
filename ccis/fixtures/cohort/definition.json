@@ -1,0 +1,26 @@
+{
+ "label": "Synthetic data only. Not for clinical use.",
+ "synthetic": true,
+ "definition": {
+  "id": "synthetic-dm-documentation",
+  "version": "0.1.0",
+  "combine": "all",
+  "criteria": [
+   {
+    "id": "k1",
+    "concept": "diabetesTypeStatement",
+    "test": "present"
+   },
+   {
+    "id": "k2",
+    "concept": "hba1cValue",
+    "test": "present"
+   },
+   {
+    "id": "k3",
+    "concept": "egfrValue",
+    "test": "present"
+   }
+  ]
+ }
+}

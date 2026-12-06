@@ -1,0 +1,856 @@
+{
+ "label": "Synthetic data only. Not for clinical use.",
+ "synthetic": true,
+ "results": [
+  {
+   "subject": "S-001",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-001-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-001-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-001-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-002",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-002-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-002-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-002-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-003",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-003-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-003-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-003-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-004",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-004-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-004-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-004-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-005",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-005-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-005-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-005-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-006",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-006-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-006-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-006-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-007",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-007-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-007-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-007-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-008",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-008-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-008-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-008-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-009",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-009-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-009-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-009-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-010",
+   "state": "eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-010-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-010-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-010-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-011",
+   "state": "not-eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "false",
+     "refs": [
+      "S-011-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-011-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-011-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-012",
+   "state": "not-eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-012-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "false",
+     "refs": [
+      "S-012-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-012-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-013",
+   "state": "not-eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-013-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-013-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "false",
+     "refs": [
+      "S-013-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-014",
+   "state": "not-eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "false",
+     "refs": [
+      "S-014-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "false",
+     "refs": [
+      "S-014-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "false",
+     "refs": [
+      "S-014-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-015",
+   "state": "not-eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "false",
+     "refs": [
+      "S-015-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-015-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-015-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-016",
+   "state": "not-eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-016-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "false",
+     "refs": [
+      "S-016-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "indeterminate",
+     "refs": [
+      "S-016-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-017",
+   "state": "not-eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "false",
+     "refs": [
+      "S-017-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "indeterminate",
+     "refs": []
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-017-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-018",
+   "state": "not-eligible",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-018-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-018-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "false",
+     "refs": [
+      "S-018-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-019",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "indeterminate",
+     "refs": []
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-019-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-019-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-020",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-020-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "indeterminate",
+     "refs": [
+      "S-020-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-020-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-021",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-021-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-021-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "indeterminate",
+     "refs": [
+      "S-021-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-022",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-022-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "indeterminate",
+     "refs": [
+      "S-022-r2a",
+      "S-022-r2b"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-022-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-023",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "indeterminate",
+     "refs": []
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-023-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-023-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-024",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "indeterminate",
+     "refs": []
+    },
+    {
+     "criterion": "k2",
+     "state": "indeterminate",
+     "refs": []
+    },
+    {
+     "criterion": "k3",
+     "state": "indeterminate",
+     "refs": []
+    }
+   ]
+  },
+  {
+   "subject": "S-025",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "indeterminate",
+     "refs": [
+      "S-025-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "indeterminate",
+     "refs": [
+      "S-025-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "indeterminate",
+     "refs": [
+      "S-025-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-026",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-026-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-026-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "indeterminate",
+     "refs": []
+    }
+   ]
+  },
+  {
+   "subject": "S-027",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "indeterminate",
+     "refs": [
+      "S-027-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "true",
+     "refs": [
+      "S-027-r2"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-027-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-028",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "indeterminate",
+     "refs": [
+      "S-028-r1a",
+      "S-028-r1b"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "indeterminate",
+     "refs": [
+      "S-028-r2a",
+      "S-028-r2b"
+     ]
+    },
+    {
+     "criterion": "k3",
+     "state": "true",
+     "refs": [
+      "S-028-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-029",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "true",
+     "refs": [
+      "S-029-r1"
+     ]
+    },
+    {
+     "criterion": "k2",
+     "state": "indeterminate",
+     "refs": []
+    },
+    {
+     "criterion": "k3",
+     "state": "indeterminate",
+     "refs": [
+      "S-029-r3"
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "S-030",
+   "state": "indeterminate",
+   "reasons": [
+    {
+     "criterion": "k1",
+     "state": "indeterminate",
+     "refs": []
+    },
+    {
+     "criterion": "k2",
+     "state": "indeterminate",
+     "refs": []
+    },
+    {
+     "criterion": "k3",
+     "state": "indeterminate",
+     "refs": []
+    }
+   ]
+  }
+ ],
+ "manifest": {
+  "definition": {
+   "id": "synthetic-dm-documentation",
+   "version": "0.1.0"
+  },
+  "counts": {
+   "eligible": 10,
+   "notEligible": 8,
+   "indeterminate": 12,
+   "total": 30
+  },
+  "byReason": [
+   {
+    "criterion": "k1",
+    "state": "false",
+    "count": 4
+   },
+   {
+    "criterion": "k1",
+    "state": "indeterminate",
+    "count": 7
+   },
+   {
+    "criterion": "k1",
+    "state": "true",
+    "count": 19
+   },
+   {
+    "criterion": "k2",
+    "state": "false",
+    "count": 3
+   },
+   {
+    "criterion": "k2",
+    "state": "indeterminate",
+    "count": 8
+   },
+   {
+    "criterion": "k2",
+    "state": "true",
+    "count": 19
+   },
+   {
+    "criterion": "k3",
+    "state": "false",
+    "count": 3
+   },
+   {
+    "criterion": "k3",
+    "state": "indeterminate",
+    "count": 7
+   },
+   {
+    "criterion": "k3",
+    "state": "true",
+    "count": 20
+   }
+  ]
+ }
+}

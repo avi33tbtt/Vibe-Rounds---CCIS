@@ -1,0 +1,1360 @@
+{
+ "label": "Synthetic data only. Not for clinical use.",
+ "synthetic": true,
+ "subjects": [
+  {
+   "key": "S-001",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-001-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 10
+     },
+     {
+      "id": "S-001-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 11
+     },
+     {
+      "id": "S-001-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 12
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-002",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-002-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 20
+     },
+     {
+      "id": "S-002-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 21
+     },
+     {
+      "id": "S-002-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 22
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-003",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-003-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 30
+     },
+     {
+      "id": "S-003-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 31
+     },
+     {
+      "id": "S-003-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 32
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-004",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-004-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 40
+     },
+     {
+      "id": "S-004-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 41
+     },
+     {
+      "id": "S-004-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 42
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-005",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-005-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 50
+     },
+     {
+      "id": "S-005-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 51
+     },
+     {
+      "id": "S-005-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 52
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-006",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-006-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 60
+     },
+     {
+      "id": "S-006-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 61
+     },
+     {
+      "id": "S-006-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 62
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-007",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-007-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 70
+     },
+     {
+      "id": "S-007-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 71
+     },
+     {
+      "id": "S-007-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 72
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-008",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-008-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 80
+     },
+     {
+      "id": "S-008-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 81
+     },
+     {
+      "id": "S-008-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 82
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-009",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-009-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 90
+     },
+     {
+      "id": "S-009-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 91
+     },
+     {
+      "id": "S-009-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 92
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-010",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-010-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 100
+     },
+     {
+      "id": "S-010-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 101
+     },
+     {
+      "id": "S-010-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 102
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-011",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-011-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "state": "absent"
+     },
+     {
+      "id": "S-011-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 111
+     },
+     {
+      "id": "S-011-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 112
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-012",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-012-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 120
+     },
+     {
+      "id": "S-012-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "state": "explicitly-negative"
+     },
+     {
+      "id": "S-012-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 122
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-013",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-013-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 130
+     },
+     {
+      "id": "S-013-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 131
+     },
+     {
+      "id": "S-013-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "state": "not-applicable"
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-014",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-014-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "state": "absent"
+     },
+     {
+      "id": "S-014-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "state": "absent"
+     },
+     {
+      "id": "S-014-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "state": "absent"
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-015",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-015-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "state": "explicitly-negative"
+     },
+     {
+      "id": "S-015-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 151
+     },
+     {
+      "id": "S-015-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 152
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-016",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-016-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 160
+     },
+     {
+      "id": "S-016-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "state": "absent"
+     },
+     {
+      "id": "S-016-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "state": "unknown"
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-017",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-017-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "state": "not-applicable"
+     },
+     {
+      "id": "S-017-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 172
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-018",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-018-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 180
+     },
+     {
+      "id": "S-018-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 181
+     },
+     {
+      "id": "S-018-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "state": "absent"
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-019",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-019-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 191
+     },
+     {
+      "id": "S-019-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 192
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-020",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-020-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 200
+     },
+     {
+      "id": "S-020-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "state": "unknown"
+     },
+     {
+      "id": "S-020-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 202
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-021",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-021-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 210
+     },
+     {
+      "id": "S-021-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 211
+     },
+     {
+      "id": "S-021-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "state": "not-collected"
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-022",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-022-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 220
+     },
+     {
+      "id": "S-022-r2a",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 221
+     },
+     {
+      "id": "S-022-r2b",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "state": "explicitly-negative"
+     },
+     {
+      "id": "S-022-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 222
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-023",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-023-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "status": "entered-in-error",
+      "kind": "integer",
+      "value": 230
+     },
+     {
+      "id": "S-023-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 231
+     },
+     {
+      "id": "S-023-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 232
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-024",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": []
+   }
+  },
+  {
+   "key": "S-025",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-025-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "state": "unknown"
+     },
+     {
+      "id": "S-025-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "state": "unknown"
+     },
+     {
+      "id": "S-025-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "state": "unknown"
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-026",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-026-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 260
+     },
+     {
+      "id": "S-026-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 261
+     },
+     {
+      "id": "S-026-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "status": "entered-in-error",
+      "kind": "integer",
+      "value": 262
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-027",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-027-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "state": "not-collected"
+     },
+     {
+      "id": "S-027-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 271
+     },
+     {
+      "id": "S-027-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 272
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-028",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-028-r1a",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 280
+     },
+     {
+      "id": "S-028-r1b",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "state": "explicitly-negative"
+     },
+     {
+      "id": "S-028-r2a",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 281
+     },
+     {
+      "id": "S-028-r2b",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "state": "explicitly-negative"
+     },
+     {
+      "id": "S-028-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 282
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-029",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-029-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "kind": "integer",
+      "value": 290
+     },
+     {
+      "id": "S-029-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "state": "unknown"
+     }
+    ]
+   }
+  },
+  {
+   "key": "S-030",
+   "context": {
+    "contextForm": "ccis-context/1",
+    "observations": [
+     {
+      "id": "S-030-r1",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "diabetesTypeStatement"
+        }
+       ]
+      },
+      "status": "entered-in-error",
+      "kind": "integer",
+      "value": 300
+     },
+     {
+      "id": "S-030-r2",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "hba1cValue"
+        }
+       ]
+      },
+      "status": "entered-in-error",
+      "kind": "integer",
+      "value": 301
+     },
+     {
+      "id": "S-030-r3",
+      "concept": {
+       "codes": [
+        {
+         "system": "local",
+         "code": "egfrValue"
+        }
+       ]
+      },
+      "status": "entered-in-error",
+      "kind": "integer",
+      "value": 302
+     }
+    ]
+   }
+  }
+ ]
+}

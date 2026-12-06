@@ -65,3 +65,18 @@ export function evaluateCohort(input) {
   }).sort((a, b) => cmp(a.subject, b.subject));
   return { ok: true, results };
 }
+
+// Counts only: no subject key, no record id, no value, and no masking (masking is row 5.6a).
+export function cohortManifest(definition, evaluated) {
+  if (!definitionOk(definition) || !isObj(evaluated) || evaluated.ok !== true || !Array.isArray(evaluated.results)) return { ok: false, code: 'CO-001' };
+  const counts = { eligible: 0, notEligible: 0, indeterminate: 0, total: evaluated.results.length };
+  const cell = new Map();
+  for (const r of evaluated.results) {
+    counts[r.state === 'not-eligible' ? 'notEligible' : r.state] += 1;
+    for (const x of r.reasons) cell.set(`${x.criterion}|${x.state}`, (cell.get(`${x.criterion}|${x.state}`) || 0) + 1);
+  }
+  const byReason = [];
+  for (const c of definition.criteria) for (const s of ['false', 'indeterminate', 'true']) byReason.push({ criterion: c.id, state: s, count: cell.get(`${c.id}|${s}`) || 0 });
+  byReason.sort((a, b) => cmp(a.criterion, b.criterion) || cmp(a.state, b.state));
+  return { ok: true, manifest: { definition: { id: definition.id, version: definition.version }, counts, byReason } };
+}

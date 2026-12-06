@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { validateArtefact } from '../ccis-validator.js';
 import { cycleChecks } from '../ccis-validator-graph.js';
-import { cyclicGroups } from '../ccis-validator-semantic.js';
+import { cyclicGroups } from '../ccis-cycles.js';
 import { pathway } from '../ccis-sdk-pathway.js';
 import { compareRoutes } from '../ccis-compile.js';
 

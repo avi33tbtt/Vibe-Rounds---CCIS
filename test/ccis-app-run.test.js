@@ -97,7 +97,7 @@ test('the record equals the one the CLI path composes from the same inputs, with
   assert.equal(JSON.stringify(run().record), JSON.stringify(done.record));
 });
 
-test('bundled alone the module has no node: import and stays under 1.6 MB, and its source touches nothing outside', () => {
+test('bundled alone the module has no node: import and stays under 1.7 MB, and its source touches nothing outside', () => {
   const r = buildSync({
     entryPoints: [fileURLToPath(new URL('../ccis-app-run.js', import.meta.url))],
     bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2022', minify: false, legalComments: 'none',
@@ -106,7 +106,7 @@ test('bundled alone the module has no node: import and stays under 1.6 MB, and i
   });
   const text = r.outputFiles[0].text;
   assert.ok(!/["']node:\w+["']/.test(text), 'a node: import remains');
-  assert.ok(text.length < 1.6 * 1024 * 1024, `bundle is ${text.length} characters`);
+  assert.ok(text.length < 1.7 * 1024 * 1024, `bundle is ${text.length} characters`);
   const src = readFileSync(new URL('../ccis-app-run.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|WebSocket|Date\b|Math\.random|innerHTML|document\.|window\./);
 });

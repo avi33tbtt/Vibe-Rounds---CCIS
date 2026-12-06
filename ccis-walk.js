@@ -22,6 +22,7 @@
 // - Same input gives byte-identical output; nothing passed in is changed.
 
 import { pathway as vPathway, runResult as vResult } from './ccis/validators/ccis-validators.js';
+import { cyclicGroups } from './ccis-cycles.js';
 
 export const WALKER_VERSION = '0.1.0';
 const CONTEXT_FORM = 'ccis-context/1';
@@ -35,6 +36,7 @@ export const WALK_REFUSALS = Object.freeze([
   ['W-006', 'The stages of the pathway loop back.'],
   ['W-007', 'More than one outcome of a node matches the same record.'],
   ['W-008', 'An outcome leads to a stage that no transition allows.'],
+  ['W-009', 'A stage was entered more often than its declared limit.'],
 ].map(([id, meaning]) => Object.freeze({ id, meaning })));
 const MEANING = new Map(WALK_REFUSALS.map((r) => [r.id, r.meaning]));
 
@@ -117,12 +119,13 @@ function nodeResult(pathway, node, outcome, reads) {
   return res;
 }
 
-function traceEntry(node, reads, tested, outcome) {
+function traceEntry(node, reads, tested, outcome, visit) {
   return {
     node: node.id,
     inputs: node.inputs.map((i) => { const r = reads.get(i.key); return { key: i.key, concept: r.concept, state: r.state, records: r.records, recordIds: [...r.recordIds] }; }),
     outcomes: tested,
     taken: outcome === null ? null : outcome.id,
+    ...(visit === undefined ? {} : { visit }),
   };
 }
 
@@ -134,17 +137,28 @@ export function walkPathway({ pathway, context } = {}) {
     const route = [];
     const results = [];
     const trace = [];
-    const seen = new Set();
+    const visits = new Map();
+    // Every stage of a cycle that holds a declared `maxVisits` takes the smallest declared bound of that cycle (the loop ends, never runs on).
+    const limits = new Map();
+    for (const g of cyclicGroups(pathway.stages, pathway.transitions)) {
+      const caps = g.map((id) => pathway.stages.find((x) => x.id === id).maxVisits).filter(Number.isInteger);
+      if (caps.length > 0) for (const id of g) limits.set(id, Math.min(...caps));
+    }
     let stage = pathway.stages[0].id;
     for (;;) {
-      if (seen.has(stage)) fail('W-006');
-      seen.add(stage);
+      // Row 5.3c: a stage with a declared `maxVisits` (A-020) may be re-entered up to that many times; any other revisit is W-006.
+      const limit = limits.get(stage);
+      const bounded = limit !== undefined;
+      const n = (visits.get(stage) ?? 0) + 1;
+      if (bounded ? n > limit : n > 1) fail(bounded ? 'W-009' : 'W-006');
+      visits.set(stage, n);
+      const at = (extra = {}) => ({ stage, ...(bounded ? { visit: n } : {}), ...extra });
       const out = transitions.filter((t) => t.from === stage);
-      if (out.length === 0) { route.push({ stage }); break; }
+      if (out.length === 0) { route.push(at()); break; }
       const via = new Set(out.map((t) => t.via));
       if (via.has(undefined)) {
         if (out.length !== 1) fail('W-005');
-        route.push({ stage }); stage = out[0].to; continue;
+        route.push(at()); stage = out[0].to; continue;
       }
       if (via.size !== 1) fail('W-005');
       const node = nodes.get(out[0].via);
@@ -156,9 +170,9 @@ export function walkPathway({ pathway, context } = {}) {
       const hit = node.outcomes.filter((o, i) => tested[i].matched);
       if (hit.length > 1) fail('W-007');
       const outcome = hit[0] ?? null;
-      route.push({ stage, node: node.id, outcome: outcome === null ? null : outcome.id });
+      route.push(at({ node: node.id, outcome: outcome === null ? null : outcome.id }));
       results.push(nodeResult(pathway, node, outcome, reads));
-      trace.push(traceEntry(node, reads, tested, outcome));
+      trace.push(traceEntry(node, reads, tested, outcome, bounded ? n : undefined));
       if (outcome === null) { const gap = pathway.stages.find((s) => s.kind === 'report'); if (gap) route.push({ stage: gap.id }); break; }
       if ('end' in outcome.next) { route.push({ end: true }); break; }
       if (!out.some((t) => t.to === outcome.next.stage)) fail('W-008');

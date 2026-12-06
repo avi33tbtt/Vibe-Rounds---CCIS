@@ -172,7 +172,7 @@ test('(c) the trace holds states, counts and ids only: no record value appears a
 // =============================================================================================
 
 test('(d) every refusal id is reached once, with a fixed sentence and nothing echoed', () => {
-  assert.deepEqual(WALK_REFUSALS.map((x) => x.id), ['W-001', 'W-002', 'W-003', 'W-004', 'W-005', 'W-006', 'W-007', 'W-008']);
+  assert.deepEqual(WALK_REFUSALS.map((x) => x.id), ['W-001', 'W-002', 'W-003', 'W-004', 'W-005', 'W-006', 'W-007', 'W-008', 'W-009']);
   const c = ctx('normal-01');
   const reached = new Map();
   const note = (r, id) => { refusedWith(r, id); reached.set(id, (reached.get(id) ?? 0) + 1); };
@@ -188,6 +188,7 @@ test('(d) every refusal id is reached once, with a fixed sentence and nothing ec
   note(walk(c, mut((p) => { p.transitions.push({ from: 'clotting-documentation', to: 'gap-report' }); })), 'W-005');
   note(walk(c, mut((p) => { p.transitions.find((t) => t.from === 'clotting-documentation').via = ANTI; })), 'W-005');
   note(walk(ctx('missing-05'), mut((p) => { p.transitions.push({ from: 'gap-report', to: 'presentation' }); })), 'W-006');
+  note(walk(ctx('missing-05'), mut((p) => { p.stages[0].maxVisits = 1; p.transitions.push({ from: 'gap-report', to: 'presentation' }); })), 'W-009');
   note(walk(c, mut((p) => p.nodes[0].outcomes.push({ id: 'duplicate', kind: 'answer', when: [{ input: 'clottingTestStatus', is: 'present' }], next: { stage: 'antivenom-documentation' } }))), 'W-007');
   note(walk(c, mut((p) => { p.nodes[0].outcomes[0].next = { stage: 'gap-report' }; p.transitions = p.transitions.filter((t) => !(t.from === 'clotting-documentation' && t.to === 'gap-report')); })), 'W-008');
   assert.deepEqual([...reached.keys()].sort(), WALK_REFUSALS.map((x) => x.id));
@@ -202,7 +203,7 @@ test('(e) the module is pure: it imports only the validators', () => {
   const src = readFileSync(new URL('../ccis-walk.js', import.meta.url), 'utf8');
   const code = src.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
   const imports = [...code.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]);
-  assert.deepEqual(imports, ['./ccis/validators/ccis-validators.js']);
+  assert.deepEqual(imports, ['./ccis/validators/ccis-validators.js', './ccis-cycles.js']);
   for (const banned of [/\beval\s*\(/, /\bnew Function\b/, /\bFunction\s*\(/, /\bimport\s*\(/, /\bDate\b/, /Math\.random/, /\bprocess\b/, /\bfs\b/, /\brequire\b/, /\bfetch\s*\(/, /setTimeout/, /performance\./, /crypto\.random/]) {
     assert.equal(banned.test(code), false, String(banned));
   }

@@ -145,7 +145,7 @@ Concepts the book contains that the specification does not yet require. "When" s
 | G-06 | Marketplace layout and index | Ch6 s3.2 and s3.3: repository organisation, index, mandatory manifest. | Add with row 3.6 or 4.1. | Phase 3 and 4 |
 | G-07 | Result ranking | Ch7 s11.3: how compatible packages are ordered. Must not rely on text similarity (REQ-060). | Add with row 3.2. | Phase 3 |
 | G-08 | Analytics templates and composition | Ch8 s2, s4; Ch10 s2. | Add with rows 5.1 and 5.2. | Phase 5 |
-| G-09 | Decision-graph static checks | Ch8 s3.2; Ch10 s3: dead ends, bounded cycles, every missing, stale or conflicting input routed. Only the node contract (REQ-026) exists. | Add with row 5.3. | Phase 5 |
+| G-09 | Decision-graph static checks | Ch8 s3.2; Ch10 s3: dead ends, bounded cycles, every missing, stale or conflicting input routed. | Partly closed 2026-12-06: bounded cycles by `maxVisits` (A-020; V5-056, V5-057; walker W-009, rows 5.3b, 5.3c). Missing and conflicting inputs routed (V5-054, V5-055) is built but off by default (5.3a1, 5.3a2). "Stale" is not a state in the standard. | Phase 5 |
 | G-10 | Research-to-package traceability | Ch8 s5: every rule traceable to a source passage; human confirms mappings. | Add with row 5.4. | Phase 5 |
 | G-11 | Cohorts | Ch8 s6, s11; Ch10 s4, s5: cohort rules, three-valued eligibility, cohort package contract, small-cell masking, access and purpose. | Add with rows 5.5 to 5.7 and 6.4. | Phase 5 and 6 |
 | G-12 | Evaluation measures | Ch10 s8: reliability measures kept separate from clinical measures. | Add with row 6.3. | Phase 6 |

@@ -1,6 +1,6 @@
 // CCIS VALIDATOR, row 5.3a: layer 5 checks that every input of a decision node has its missing states routed. Prototype. Synthetic data only.
 // Pure. A node or input that is not an object is skipped, never guessed. Layout and logic only: no clinical number, no recommendation.
-import { cyclicGroups } from './ccis-validator-semantic.js';
+import { cyclicGroups } from './ccis-cycles.js';
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const arr = (x) => (Array.isArray(x) ? x : []);
 const diag = (severity, ruleId, path, message, hint) => ({ severity, ruleId, path, message, hint });

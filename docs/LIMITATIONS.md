@@ -49,6 +49,18 @@ Each line names where it comes from. A line with no source is not here.
 - **LIM-31** Form authoring (rows 4.4 to 4.4e): an element built in the form is a draft and the form never validates it; the validator rows are structural findings, not clinical ones. The kept version for comparison lives in page memory only and is lost on reload. A form cannot make a `code` field or set a status. Diff values show their JSON quotes. (D-266, D-268, D-270)
 - **LIM-32** Clinician view (rows 4.6a to 4.6e): the guidance wording is a draft until the owner marks it reviewed. The reading follows the record's per-result state and shows an unknown state as unreadable. Accessibility was checked by script only (structure, keyboard semantics, contrast), not by a person with a screen reader. Descriptive only, not for clinical use. (rows 4.6a to 4.6e)
 
+## Screens and tutorials (added 2026-12-06; not part of the 0.1.0 approval)
+
+The lines above are the 0.1.0 freeze and stay as approved. Since then the page and the ecosystem have changed, so some of them (LIM-08 "one pathway only", the 0.1.0-only version lines, LIM-22's test count) no longer describe the current head. These lines say what is true of the screens and tutorials now. They need your approval like the others.
+
+- **LIM-33** The four-step bar, first-run cards, "Before you run" sentences, status badges, plain-language error blocks, printable summary and the "How to read a result" tour are all `draft-unreviewed`. No clinician has read them. (plan rows U2.2, U2.6, U3.x, U4.7)
+- **LIM-34** None of it has been used by a person in a test session, and the page was not looked at in a real browser by the build sessions. Accessibility was checked by script (jsdom); focus order, zoom and screen readers are manual and not done; `axe-core` is not added. (rows U3.8b, U5.3; Studio `docs/A11Y-CHECKLIST.md`)
+- **LIM-35** The page has one tour (`read-result`). The "builder" and "reviewer" Start here cards say their tours are not ready. Tours keep no progress. (rows U4.1b, U4.7, D-U3)
+- **LIM-36** The printable summary lists names only, never values, and each list stops at 40 items. It was not checked in a real print preview, and a long run may not fit one page. (row U3.7b)
+- **LIM-37** Plain error text covers `M-`, `S-`, `CCIS-V` and `CCIS-C-` codes. The CCIS `R-` codes (remote load, run planner) share ids with different Studio codes, so they show no plain block. Some command-line refusals and the run view's rule sentence are not covered. (rows U2.5d, U2.5g)
+- **LIM-38** Plain concept labels come from the loaded shared library's field labels; with none, the page shows the key alone. The key is plain text after the label, not a separately styled element. (row U1.7a)
+- **LIM-39** The four apps point at four different CCIS commits. Nothing blocks a push on that yet. (row U0.4, U1.8; Studio `docs/COMPATIBILITY.md`)
+
 ## Decisions only you can make
 
 - **LIM-24** Name the clinician owner. Affects LIM-03. (plan section 11 item 1)

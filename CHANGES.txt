@@ -1,2 +1,4 @@
-U4.13b (CCIS)
-new: test/ccis-tour-targets.test.js
+Phase 6 limitations page (CCIS) and U4.13b tour test
+changed: docs/LIMITATIONS.md
+new: test/ccis-limitations.test.js
+new: test/ccis-tour-targets.test.js (from the U4.13b round; skip if already applied)

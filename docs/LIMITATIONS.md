@@ -60,6 +60,7 @@ The lines above are the 0.1.0 freeze and stay as approved. Since then the page a
 - **LIM-37** Plain error text covers `M-`, `S-`, `CCIS-V` and `CCIS-C-` codes. The CCIS `R-` codes (remote load, run planner) share ids with different Studio codes, so they show no plain block. Some command-line refusals and the run view's rule sentence are not covered. (rows U2.5d, U2.5g)
 - **LIM-38** Plain concept labels come from the loaded shared library's field labels; with none, the page shows the key alone. The key is plain text after the label, not a separately styled element. (row U1.7a)
 - **LIM-39** The four apps point at four different CCIS commits. Nothing blocks a push on that yet. (row U0.4, U1.8; Studio `docs/COMPATIBILITY.md`)
+- **LIM-40** Cohort small-cell masking (row 5.6a): cells from 1 to 4 are hidden and a second cell is hidden so a single subtraction cannot reveal one, but this is a prototype rule, not a privacy guarantee. It does not stop someone comparing several runs or several definitions. The threshold 5 is a placeholder until the clinical owner confirms it (D-393). Synthetic cohorts only.
 
 ## Decisions only you can make
 

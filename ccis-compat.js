@@ -196,7 +196,16 @@ export function executionPolicy(entry, request) {
   return { mayRun, banners };
 }
 
-function assuranceFindings(manifest, mode) {
+// A replacement pointer (A-019) is documentation only: it names the artefact, it never redirects a run (D-380, D-381).
+function replacementText(manifest, docs) {
+  const r = manifest.replacedBy;
+  if (!isObj(r) || typeof r.id !== 'string' || typeof r.version !== 'string') return null;
+  if (r.id === manifest.id && r.version === manifest.version) return null;
+  const held = arr(docs).some((d) => isObj(d) && isObj(d.manifest) && d.manifest.id === r.id && d.manifest.version === r.version);
+  const note = typeof r.note === 'string' && r.note.length > 0 && r.note.length <= 200 ? ` Note from the author: ${r.note}` : '';
+  return `Move to "${r.id}" ${r.version}. This version is ${held ? '' : 'not '}held here.${note}`;
+}
+function assuranceFindings(manifest, mode, docs = []) {
   const f = [];
   const st = manifest.status;
   if (mode !== 'preview' && mode !== 'governed') {
@@ -204,8 +213,9 @@ function assuranceFindings(manifest, mode) {
   } else if (!STATUSES.includes(st)) {
     f.push(finding('CMP-6-05', 'The status is not one this runtime knows.', 'Use a status from the lifecycle list.'));
   } else if (mode === 'preview') {
-    if (st === 'rejected' || st === 'withdrawn') f.push(finding('CMP-6-01', `The status "${st}" does not permit any use.`, 'Use a version with another status.'));
-    if (st === 'deprecated') f.push(finding('CMP-6-02', 'The status is "deprecated".', 'Move to a newer version.'));
+    const to = st === 'deprecated' || st === 'withdrawn' ? replacementText(manifest, docs) : null;
+    if (st === 'rejected' || st === 'withdrawn') f.push(finding('CMP-6-01', `The status "${st}" does not permit any use.`, to || 'Use a version with another status.'));
+    if (st === 'deprecated') f.push(finding('CMP-6-02', 'The status is "deprecated".', to || 'Move to a newer version.'));
     if (VALIDATED.includes(st) && !(isObj(manifest.validation) && manifest.validation.version === manifest.version)) {
       f.push(finding('CMP-6-06', `The status "${st}" has no validation scope for version ${manifest.version}, so it is not credited.`, 'Record a validation scope that names this exact version.'));
     }
@@ -467,7 +477,7 @@ export function resolveCompatibility(input) {
     // checks 5 and 6
     const r5 = runtimePart(m, doc);
     const c5 = mk(5, r5.sat, r5.f);
-    const a6 = assuranceFindings(m, mode);
+    const a6 = assuranceFindings(m, mode, docs);
     const c6 = mk(6, a6.length === 0 ? [`status "${m.status}" permits ${mode} use`] : [], a6);
     return finish(ref, requirement, [c1, c2, c3, c4, c5, c6], assuranceOf(m), missingData);
   }
@@ -552,7 +562,7 @@ export function resolveCompatibility(input) {
   for (const p of [schemaPart(pathway, `The pathway "${pm.id}"`, 'pathway'), ...[...pathwayElems.values()].filter((e) => e.ok).map((e) => schemaPart(e.doc, `The element "${e.doc.manifest.id}"`)), contextPart()]) { c3f.push(...p.f); c3s.push(...p.sat); }
   // check 5 and 6
   const r5 = runtimePart(pm, null);
-  const a6 = assuranceFindings(pm, mode);
+  const a6 = assuranceFindings(pm, mode, docs);
 
   const own = [mk(1, c1s, c1f), mk(2, c2s, c2f), mk(3, c3s, c3f), mk(4, [], []), mk(5, r5.sat, r5.f), mk(6, a6.length === 0 ? [`status "${pm.status}" permits ${mode} use`] : [], a6)];
   // Fold in the packages: a required package counts in full; an optional package can only lower a check to "limited".

@@ -388,3 +388,5 @@ Max 3 rows per task. Append at the bottom.
 | 2026-12-01 | 5.2d3a | D-377 Refusal codes are CAT-F-011 and -012, not -008 and -009 as the chunk said, because 5.2d2 already uses -008 to -010. |
 | 2026-12-01 | 5.2e2 | D-378 Row split: 5.2e2a is the schema field, validator rule V8-003 and CHANGELOG A-019; 5.2e2b is the compat warning. The pointer is documentation only and is not checked against a market in the validator. |
 | 2026-12-01 | 5.2e2a | D-379 Rule id is CCIS-V8-008 (V8-003 to 007 were taken). The note limit is a pattern, not maxLength, because maxLength makes the generated validator call require(). The governance test rule count went 10 to 11; the generated validators file was rebuilt. |
+| 2026-12-06 | 5.2e2b | D-380 The warning changes only the `needs` text of `CMP-6-02` and `CMP-6-01`; no new reason id, so the words and plain-error catalogues stay untouched. |
+| 2026-12-06 | 5.2e2b | D-381 "Held" means a document with the exact id and version is in `held`; the warning says nothing about its status or fit. `index.html` must be rebuilt because it embeds the compat module. |

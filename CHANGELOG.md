@@ -8,6 +8,14 @@ Newest first. The standard follows semantic versioning (CCIS-REQ-012 in `SPEC.md
 - **Contains:** the snake slice (one pathway, two analytics), the CLI, the browser page, `npm run accept` and the negative tests.
 - **Version:** `package.json` is 0.1.0. The tag `v0.1.0` is made by the owner (`git tag v0.1.0`).
 
+## A-020 (2026-12-06): stage `maxVisits`, bounded cycles (0.2.0)
+
+- **Requirements affected:** none changed; no requirement text is edited (CCIS-REQ-019, the amendment rule, applied).
+- **Change:** a pathway stage may carry the optional member `maxVisits`, an integer from 1 to 20. It is a technical bound, not a clinical number. A cycle of transitions that holds a stage with `maxVisits` is bounded and no longer gets the warning CCIS-V5-007. New rows: CCIS-V5-056 (error: `maxVisits` on a stage that no cycle passes through) and CCIS-V5-057 (warning: the bound is declared only; a run does not count visits yet). Existing packages stay valid.
+- **Reason:** a bound cannot be inferred from data, so a loop must declare one before the checker can call it bounded (gap G-09).
+- **Raised by:** row 5.3b (`plan-chunks/chunk-5.3b-bounded-cycles.md`).
+- **Approved:** by the project owner on 2026-12-06, by approving `plan-chunks/chunk-5.3b-bounded-cycles.md` ("do next").
+
 ## A-019 (2026-12-01): manifest `replacedBy` pointer (0.2.0)
 
 - **Requirements affected:** none changed; no requirement text is edited (CCIS-REQ-019, the amendment rule, applied).

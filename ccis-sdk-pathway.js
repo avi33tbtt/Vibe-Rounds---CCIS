@@ -15,8 +15,9 @@ export const elementRange = (v, p) => {
   if (!('range' in r)) throw new SdkError('S-004', p); // a pathway names elements by range
   return r;
 };
+const visits = (x, p) => { need(Number.isInteger(x) && x >= 1 && x <= 20, p); return x; }; // technical bound (A-020), not clinical
 const stage = (v, p) => shape(v, {
-  allowed: { id: idText, label: textOf, kind: oneOf(STAGE_KINDS), entry: texts(1), exit: texts(1), needs: (x, q) => list(x, q, 0, keyText) },
+  allowed: { id: idText, label: textOf, kind: oneOf(STAGE_KINDS), entry: texts(1), exit: texts(1), needs: (x, q) => list(x, q, 0, keyText), maxVisits: visits },
   required: ['id', 'label', 'kind', 'entry', 'exit'],
 }, p);
 const transition = (v, p) => shape(v, { allowed: { from: idText, to: idText, via: idText }, required: ['from', 'to'] }, p);

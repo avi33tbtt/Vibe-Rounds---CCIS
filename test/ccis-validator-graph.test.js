@@ -43,10 +43,10 @@ test('7 malformed nodes, inputs, outcomes and documents are skipped without thro
   assert.deepEqual(rows({}), []);
   assert.deepEqual(rows({ nodes: 'no' }), []);
 });
-test('8 runs are byte-identical, the input is unchanged and the rule table lists both rules', () => {
+test('8 runs are byte-identical, the input is unchanged and the rule table lists its rules', () => {
   const d = pathway(node(['a', 'b'], covering('a')));
   const before = JSON.stringify(d);
   assert.equal(JSON.stringify(nodeCoverageChecks(d)), JSON.stringify(nodeCoverageChecks(d)));
   assert.equal(JSON.stringify(d), before);
-  assert.deepEqual(GRAPH_RULES.map((r) => r.ruleId), ['CCIS-V5-054', 'CCIS-V5-055']);
+  assert.deepEqual(GRAPH_RULES.map((r) => r.ruleId), ['CCIS-V5-054', 'CCIS-V5-055', 'CCIS-V5-056', 'CCIS-V5-057']);
 });

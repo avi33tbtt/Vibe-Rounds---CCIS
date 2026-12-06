@@ -17,7 +17,7 @@ const RECORD_STATES = new Set(['absent', 'unknown', 'not-collected', 'not-applic
 const UNKNOWN = new Set(['unknown', 'not-collected']);
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-const ID = /^[A-Za-z0-9._-]{1,64}$/;
+const ID = { test: (x) => typeof x === 'string' && /^[A-Za-z0-9._-]{1,64}$/.test(x) };
 
 function definitionOk(d) {
   if (!isObj(d) || !ID.test(d.id) || typeof d.version !== 'string' || d.version.trim() === '') return false;

@@ -40,7 +40,7 @@ test('5.5a: two disagreeing records are indeterminate; two agreeing records are 
 
 test('5.5a: refusals CO-001 (definition) and CO-002 (subject), hostile strings never echoed', () => {
   const h = '<script>SECRET</script>';
-  const bad = [null, { ...def(['present']), id: h }, { ...def(['present']), combine: 'some' }, { ...def([]), criteria: [] }, def(Array(9).fill('present'))];
+  const bad = [null, { ...def(['present']), id: h }, { ...def(['present']), id: undefined }, { ...def(['present']), criteria: [{ id: undefined, concept: 'c1', test: 'present' }] }, { ...def(['present']), combine: 'some' }, { ...def([]), criteria: [] }, def(Array(9).fill('present'))];
   for (const d of bad) assert.deepEqual(evaluateCohort({ definition: d, subjects: [] }), { ok: false, code: 'CO-001' });
   for (const s of [[{ key: h, context: { contextForm: 'x' } }], [{ key: '', context: ctx() }], [{ key: 'a', context: ctx() }, { key: 'a', context: ctx() }], null]) {
     const r = evaluateCohort({ definition: def(['present']), subjects: s });

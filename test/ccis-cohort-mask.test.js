@@ -52,7 +52,7 @@ test('5.6a: a threshold below 2 or not a whole number is CM-001; a custom thresh
 
 test('5.6a: an unreadable manifest is CM-002 and never echoed; the output holds no subject key', () => {
   const h = '<script>SECRET</script>';
-  for (const m of [null, { ...man([6, 6, 6]), definition: { id: h, version: '1' } }, { ...man([6, 6, 6]), byReason: [{ criterion: h, state: 'true', count: 6 }] }, man([6, 6, -1])]) {
+  for (const m of [null, { ...man([6, 6, 6]), definition: { id: h, version: '1' } }, { ...man([6, 6, 6]), definition: { version: '1' } }, { ...man([6, 6, 6]), byReason: [{ criterion: h, state: 'true', count: 6 }] }, man([6, 6, -1])]) {
     const r = maskCounts({ manifest: m });
     assert.deepEqual(r, { ok: false, code: 'CM-002' });
     assert.ok(!JSON.stringify(r).includes('SECRET'));

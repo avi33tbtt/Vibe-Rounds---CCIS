@@ -15,8 +15,8 @@ export const DEFAULT_THRESHOLD = 5;
 
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const count = (x) => Number.isInteger(x) && x >= 0;
-const ID = /^[A-Za-z0-9._-]{1,64}$/;
-const VERSION = /^[A-Za-z0-9.+-]{1,64}$/;
+const ID = { test: (x) => typeof x === 'string' && /^[A-Za-z0-9._-]{1,64}$/.test(x) };
+const VERSION = { test: (x) => typeof x === 'string' && /^[A-Za-z0-9.+-]{1,64}$/.test(x) };
 const CELLS = ['eligible', 'notEligible', 'indeterminate'];
 const STATES = new Set(['false', 'indeterminate', 'true']);
 const MASKED = Object.freeze({ masked: true });
@@ -57,4 +57,18 @@ export function maskCounts(input) {
     idx.forEach((i, j) => { if (flags[j]) byReason[i].count = MASKED; });
   }
   return { ok: true, masking: { threshold, applied: true }, definition: { id: m.definition.id, version: m.definition.version }, counts, byReason };
+}
+
+// Row 5.6b: the same rule for one tally of states, for example { within: 40, beyond: 3, indeterminate: 7 }. The group total is their sum.
+export function maskTally(counts, threshold = DEFAULT_THRESHOLD) {
+  if (!Number.isInteger(threshold) || threshold < 2) return { ok: false, code: 'CM-001' };
+  const keys = isObj(counts) ? Object.keys(counts).sort() : [];
+  if (keys.length < 1 || keys.length > 8 || !keys.every((k) => /^[a-z][a-z-]{0,31}$/.test(k) && count(counts[k]))) return { ok: false, code: 'CM-002' };
+  const cells = keys.map((k) => counts[k]);
+  const total = cells.reduce((a, b) => a + b, 0);
+  const flags = maskedFlags(cells, total, threshold);
+  const out = {};
+  keys.forEach((k, i) => { out[k] = flags[i] ? MASKED : counts[k]; });
+  out.total = total > 0 && total < threshold ? MASKED : total;
+  return { ok: true, counts: out };
 }

@@ -318,3 +318,8 @@ A small demo runner (rows DS0 to DS7) shows the EMR and CCIS working end to end 
 | Demo runner hardens into the standard by accident | `ccis-demo-` prefix, header comment, replacement noted on rows 3.x |
 | Placeholder parameters mistaken for clinical values | Disabled by default; `--demo-parameters` flag; banner on every view |
 | Staged cohort view mistaken for the cohort engine | Persistent "staged" label (D-040) |
+
+---
+
+## FHIR EMR plan (added 2026-12-08)
+A FHIR R4 EMR is planned beside this work. See [`FHIR_EMR_INTEGRATION.md`](FHIR_EMR_INTEGRATION.md). It does not change the task order in this file.
